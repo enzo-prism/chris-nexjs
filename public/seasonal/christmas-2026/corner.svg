@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64">
+  <!-- Card corner (top-right anchored): holly leaves and berries. -->
+  <defs><symbol id="h" viewBox="0 0 20 40"><path d="M10 1Q12 5 17 7Q14 11 19 15Q15 19.5 19 24Q14 27 17 31Q12 33.5 10 39Q8 33.5 3 31Q6 27 1 24Q5 19.5 1 15Q6 11 3 7Q8 5 10 1Z"/><path d="M10 5V36" fill="none" stroke="#0E3526" stroke-width="1" stroke-linecap="round" opacity=".55"/></symbol></defs>
+  <use href="#h" xlink:href="#h" x="39" y="2" width="14" height="28" fill="#2E7A57" transform="rotate(64 46 16)"/>
+  <use href="#h" xlink:href="#h" x="46" y="10" width="12" height="24" fill="#1F5A45" transform="rotate(-6 52 22)"/>
+  <g stroke="#8E1B2B" stroke-width=".8"><circle cx="39.6" cy="22.4" r="3.6" fill="#C8323F"/><circle cx="45.6" cy="25.6" r="3.6" fill="#D43A47"/><circle cx="39.4" cy="29" r="3.6" fill="#C8323F"/></g>
+  <g fill="#fff" opacity=".65"><circle cx="38.4" cy="21.2" r="1"/><circle cx="44.4" cy="24.4" r="1"/><circle cx="38.2" cy="27.8" r="1"/></g>
+</svg>

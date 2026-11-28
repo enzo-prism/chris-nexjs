@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Christopher B. Wong, DDS · December 2026: a red ornament (favicon). -->
+  <circle cx="24" cy="5.6" r="2.6" fill="none" stroke="#A8741F" stroke-width="1.6"/>
+  <rect x="19" y="7.6" width="10" height="6.4" rx="1.6" fill="#E0B65E" stroke="#A8741F" stroke-width="1"/>
+  <circle cx="24" cy="29" r="16" fill="#C8323F" stroke="#8E1B2B" stroke-width="1.2"/>
+  <path d="M8.8 26c5-3.2 10.1-3.2 15.2 0s10.2 3.2 15.2 0" fill="none" stroke="#EBCB83" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M9.4 33.4c4.9 2.8 9.8 2.8 14.6 0s9.7-2.8 14.6 0" fill="none" stroke="#EBCB83" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+  <ellipse cx="16.8" cy="20.4" rx="3.2" ry="5.2" transform="rotate(38 16.8 20.4)" fill="#fff" opacity=".38"/>
+</svg>

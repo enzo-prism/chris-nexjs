@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48">
+  <!-- Christopher B. Wong, DDS · December 2026: holly leaves and berries. -->
+  <defs><symbol id="h" viewBox="0 0 20 40"><path d="M10 1Q12 5 17 7Q14 11 19 15Q15 19.5 19 24Q14 27 17 31Q12 33.5 10 39Q8 33.5 3 31Q6 27 1 24Q5 19.5 1 15Q6 11 3 7Q8 5 10 1Z"/><path d="M10 5V36" fill="none" stroke="#0E3526" stroke-width="1" stroke-linecap="round" opacity=".55"/></symbol></defs>
+  <use href="#h" xlink:href="#h" x="6.5" y="7" width="15" height="30" fill="#2E7A57" transform="rotate(-48 14 22)"/>
+  <use href="#h" xlink:href="#h" x="26.5" y="7" width="15" height="30" fill="#1F5A45" transform="rotate(42 34 22)"/>
+  <g stroke="#8E1B2B" stroke-width=".8"><circle cx="20.5" cy="31" r="3.9" fill="#C8323F"/><circle cx="27.6" cy="31.2" r="3.9" fill="#D43A47"/><circle cx="24" cy="37" r="3.9" fill="#C8323F"/></g><g fill="#fff" opacity=".65"><circle cx="19.2" cy="29.6" r="1.1"/><circle cx="26.3" cy="29.8" r="1.1"/><circle cx="22.7" cy="35.6" r="1.1"/></g>
+</svg>

@@ -9,30 +9,35 @@ import {
   SEASON_PREVIEW_KEY,
   activeSeason,
   buildSeasonScript,
-  halloween2026,
+  christmas2026,
   thanksgiving2026,
   isSeasonInRange,
 } from "../shared/seasonal";
 
-// November 1, 2026 starts on Pacific Daylight Time (UTC-7); clocks fall back
-// at 2am, so November 30 ends on Pacific Standard Time (UTC-8).
-const BEFORE_LAST_MINUTE = "2026-11-01T06:59:00Z"; // Oct 31, 11:59pm PDT
-const START_MIDNIGHT = "2026-11-01T07:00:00Z"; // Nov 1, 12:00am PDT
-const END_LAST_MINUTE = "2026-12-01T07:59:00Z"; // Nov 30, 11:59pm PST
-const AFTER_MIDNIGHT = "2026-12-01T08:00:00Z"; // Dec 1, 12:00am PST
+// The whole Christmas season is on Pacific Standard Time (UTC-8), and it
+// ends on New Year's Eve, so the last minute falls on January 1 in UTC.
+const BEFORE_LAST_MINUTE = "2026-11-27T07:59:00Z"; // Nov 26 (Thanksgiving), 11:59pm PST
+const START_MIDNIGHT = "2026-11-27T08:00:00Z"; // Nov 27, 12:00am PST
+const END_LAST_MINUTE = "2027-01-01T07:59:00Z"; // Dec 31, 11:59pm PST
+const AFTER_MIDNIGHT = "2027-01-01T08:00:00Z"; // Jan 1, 12:00am PST
 
 describe("isSeasonInRange", () => {
   it("follows the practice's Pacific calendar day, not UTC", () => {
-    assert.equal(isSeasonInRange(thanksgiving2026, new Date(BEFORE_LAST_MINUTE)), false);
-    assert.equal(isSeasonInRange(thanksgiving2026, new Date(START_MIDNIGHT)), true);
-    assert.equal(isSeasonInRange(thanksgiving2026, new Date(END_LAST_MINUTE)), true);
-    assert.equal(isSeasonInRange(thanksgiving2026, new Date(AFTER_MIDNIGHT)), false);
+    assert.equal(isSeasonInRange(christmas2026, new Date(BEFORE_LAST_MINUTE)), false);
+    assert.equal(isSeasonInRange(christmas2026, new Date(START_MIDNIGHT)), true);
+    assert.equal(isSeasonInRange(christmas2026, new Date(END_LAST_MINUTE)), true);
+    assert.equal(isSeasonInRange(christmas2026, new Date(AFTER_MIDNIGHT)), false);
   });
 
-  it("hands over from Halloween to Thanksgiving at Pacific midnight on November 1", () => {
-    assert.equal(activeSeason, thanksgiving2026);
-    assert.equal(isSeasonInRange(halloween2026, new Date(BEFORE_LAST_MINUTE)), true);
-    assert.equal(isSeasonInRange(halloween2026, new Date(START_MIDNIGHT)), false);
+  it("hands over from Thanksgiving to Christmas at Pacific midnight on November 27", () => {
+    assert.equal(activeSeason, christmas2026);
+    assert.equal(isSeasonInRange(thanksgiving2026, new Date(BEFORE_LAST_MINUTE)), true);
+    assert.equal(isSeasonInRange(thanksgiving2026, new Date(START_MIDNIGHT)), false);
+  });
+
+  it("is on for the rest of the season from launch day (November 28)", () => {
+    assert.equal(isSeasonInRange(christmas2026, new Date("2026-11-28T20:00:00Z")), true);
+    assert.equal(isSeasonInRange(christmas2026, new Date("2026-12-25T08:00:00Z")), true);
   });
 });
 
@@ -93,7 +98,7 @@ function runScript({
     },
   };
 
-  runInNewContext(buildSeasonScript(thanksgiving2026), {
+  runInNewContext(buildSeasonScript(christmas2026), {
     window,
     document,
     Date: FixedDate,
@@ -118,16 +123,16 @@ function fakeLink(href: string) {
 describe("buildSeasonScript", () => {
   it("turns the season on only inside the date range", () => {
     assert.equal(runScript({ now: BEFORE_LAST_MINUTE }), null);
-    assert.equal(runScript({ now: START_MIDNIGHT }), "thanksgiving");
-    assert.equal(runScript({ now: END_LAST_MINUTE }), "thanksgiving");
+    assert.equal(runScript({ now: START_MIDNIGHT }), "christmas");
+    assert.equal(runScript({ now: END_LAST_MINUTE }), "christmas");
     assert.equal(runScript({ now: AFTER_MIDNIGHT }), null);
   });
 
-  it("previews out of season with ?season=thanksgiving for the rest of the session", () => {
+  it("previews out of season with ?season=christmas for the rest of the session", () => {
     const session = new Map<string, string>();
-    assert.equal(runScript({ now: AFTER_MIDNIGHT, search: "?season=thanksgiving", session }), "thanksgiving");
+    assert.equal(runScript({ now: AFTER_MIDNIGHT, search: "?season=christmas", session }), "christmas");
     assert.equal(session.get(SEASON_PREVIEW_KEY), "1");
-    assert.equal(runScript({ now: AFTER_MIDNIGHT, session }), "thanksgiving");
+    assert.equal(runScript({ now: AFTER_MIDNIGHT, session }), "christmas");
   });
 
   it("opts a browser out with ?season=off and resets with ?season=auto", () => {
@@ -135,7 +140,7 @@ describe("buildSeasonScript", () => {
     assert.equal(runScript({ now: START_MIDNIGHT, search: "?season=off", local }), null);
     assert.equal(local.get(SEASON_OPT_OUT_KEY), "off");
     assert.equal(runScript({ now: START_MIDNIGHT, local }), null);
-    assert.equal(runScript({ now: START_MIDNIGHT, search: "?season=auto", local }), "thanksgiving");
+    assert.equal(runScript({ now: START_MIDNIGHT, search: "?season=auto", local }), "christmas");
     assert.equal(local.has(SEASON_OPT_OUT_KEY), false);
   });
 
@@ -146,30 +151,30 @@ describe("buildSeasonScript", () => {
   });
 
   it("still follows the calendar (and honors ?season=) when storage is blocked", () => {
-    assert.equal(runScript({ now: START_MIDNIGHT, local: "throws", session: "throws" }), "thanksgiving");
+    assert.equal(runScript({ now: START_MIDNIGHT, local: "throws", session: "throws" }), "christmas");
     assert.equal(runScript({ now: AFTER_MIDNIGHT, local: "throws", session: "throws" }), null);
     assert.equal(
-      runScript({ now: AFTER_MIDNIGHT, search: "?season=thanksgiving", local: "throws", session: "throws" }),
-      "thanksgiving",
+      runScript({ now: AFTER_MIDNIGHT, search: "?season=christmas", local: "throws", session: "throws" }),
+      "christmas",
     );
   });
 
   it("swaps the favicon only while the season is on", () => {
     runScript({ now: START_MIDNIGHT });
-    assert.deepEqual(lastIconHrefs, [thanksgiving2026.icon, thanksgiving2026.icon]);
+    assert.deepEqual(lastIconHrefs, [christmas2026.icon, christmas2026.icon]);
     runScript({ now: AFTER_MIDNIGHT });
     assert.deepEqual(lastIconHrefs, ["/favicon/favicon-32x32.png", "/favicon.ico"]);
   });
 
   it("re-applies the attribute when React resets <html> after a hydration error", () => {
     assert.match(
-      buildSeasonScript(thanksgiving2026),
+      buildSeasonScript(christmas2026),
       /MutationObserver\(function\(\)\{if\(d\.getAttribute\(c\.attribute\)!==c\.name\)d\.setAttribute\(c\.attribute,c\.name\)\}\)\.observe\(d,\{attributes:true,attributeFilter:\[c\.attribute\]\}\)/,
     );
   });
 
   it("escapes markup in the inlined config", () => {
-    assert.doesNotMatch(buildSeasonScript(thanksgiving2026), /<\/?script/i);
+    assert.doesNotMatch(buildSeasonScript(christmas2026), /<\/?script/i);
   });
 });
 

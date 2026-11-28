@@ -11,9 +11,9 @@ import {
   SEASON_ATTRIBUTE,
   activeSeason,
   buildSeasonScript,
-  leafFallStorageKey,
   seasonalMotionAllowed,
   seasonIsOn,
+  snowFlurryStorageKey,
 } from "@shared/seasonal";
 
 /*
@@ -83,45 +83,59 @@ export function SeasonPlay({
   );
 }
 
-const FALL_MS = 4_700;
+const FLURRY_MS = 4_800;
 
-// Three leaves let go of the hero sprig on staggered, slightly different
-// paths. Total fall (delay + duration) stays under 5s (WCAG 2.2.2).
-const leaves = [
-  { size: "2.4rem", fall: "cw-leaf-fall-a", duration: "3.7s", delay: "0s", color: "#E08A2E" },
-  { size: "1.9rem", fall: "cw-leaf-fall-b", duration: "3.8s", delay: "0.4s", color: "#C0602A" },
-  { size: "1.5rem", fall: "cw-leaf-fall-c", duration: "3.6s", delay: "0.8s", color: "#D9A441" },
+// One flurry of snow over the hero photo: a few six-armed crystals and soft
+// flakes on staggered columns. Every flake (delay + duration) lands within
+// 5s (WCAG 2.2.2). `left` is a percentage of the photo's width.
+const flakes = [
+  { left: 6, size: 12, duration: 3.6, delay: 0, crystal: true },
+  { left: 14, size: 6, duration: 3.2, delay: 0.5, crystal: false },
+  { left: 22, size: 9, duration: 4.0, delay: 0.2, crystal: false },
+  { left: 31, size: 15, duration: 3.9, delay: 0.7, crystal: true },
+  { left: 39, size: 7, duration: 3.4, delay: 0.1, crystal: false },
+  { left: 47, size: 11, duration: 4.2, delay: 0.4, crystal: true },
+  { left: 55, size: 5, duration: 3.3, delay: 0.9, crystal: false },
+  { left: 62, size: 10, duration: 3.8, delay: 0.3, crystal: false },
+  { left: 70, size: 14, duration: 4.0, delay: 0.6, crystal: true },
+  { left: 78, size: 6, duration: 3.5, delay: 0.15, crystal: false },
+  { left: 85, size: 12, duration: 3.7, delay: 0.8, crystal: true },
+  { left: 92, size: 8, duration: 4.1, delay: 0.35, crystal: false },
+  { left: 18, size: 10, duration: 3.6, delay: 1.1, crystal: true },
+  { left: 51, size: 8, duration: 3.5, delay: 1.2, crystal: false },
+  { left: 74, size: 7, duration: 3.4, delay: 1.3, crystal: false },
 ] as const;
 
-function Leaf() {
+function Crystal() {
   return (
-    <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-      <path d="M24 2 27.2 9.2 31 7.4 29.6 17.6 35.6 11.6 37.2 15.4 44 14 41.2 21.2 45 23.4 35.4 31 36.6 35 26 33.6 25.2 34 25.6 45 22.4 45 22.8 34 22 33.6 11.4 35 12.6 31 3 23.4 6.8 21.2 4 14 10.8 15.4 12.4 11.6 18.4 17.6 17 7.4 20.8 9.2Z" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 1.5v21M2.9 6.75l18.2 10.5M2.9 17.25l18.2-10.5M12 5.5 9.6 3.4M12 5.5l2.4-2.1M12 18.5l-2.4 2.1M12 18.5l2.4 2.1" />
     </svg>
   );
 }
 
 /**
- * Leaves falling from the hero's autumn sprig. Plays once per session, only
- * in season, only when the sprig is on screen, and never for reduced-motion
- * or Save-Data visitors. `className` must place this box over the sprig.
+ * A single snow flurry drifting down over the hero photo. Plays once per
+ * session, only in season, only when the photo is on screen, and never for
+ * reduced-motion or Save-Data visitors. `className` must place this box over
+ * the photo (it fills its positioned parent by default).
  */
-export function FallingLeaves({ className = "" }: { readonly className?: string }) {
+export function SnowFlurry({ className = "absolute inset-0" }: { readonly className?: string }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const [falling, setFalling] = useState(false);
+  const [snowing, setSnowing] = useState(false);
 
   useEffect(() => {
     const layer = layerRef.current;
     if (!layer || !activeSeason || !seasonIsOn() || !seasonalMotionAllowed()) return;
     if (typeof IntersectionObserver === "undefined") return;
 
-    const key = leafFallStorageKey(activeSeason);
+    const key = snowFlurryStorageKey(activeSeason);
     let session: Storage | null = null;
     try {
       session = window.sessionStorage;
       if (session.getItem(key) === "1") return;
     } catch {
-      // Storage is blocked: still fall once for this page view.
+      // Storage is blocked: still snow once for this page view.
     }
 
     let timer: number | undefined;
@@ -134,8 +148,8 @@ export function FallingLeaves({ className = "" }: { readonly className?: string 
         } catch {
           // Best effort only.
         }
-        setFalling(true);
-        timer = window.setTimeout(() => setFalling(false), FALL_MS + 200);
+        setSnowing(true);
+        timer = window.setTimeout(() => setSnowing(false), FLURRY_MS + 200);
       },
       { threshold: 0.6 },
     );
@@ -150,24 +164,25 @@ export function FallingLeaves({ className = "" }: { readonly className?: string 
     <div
       ref={layerRef}
       aria-hidden="true"
-      className={`cw-season-only pointer-events-none absolute z-[2] ${className}`}
+      className={`cw-season-only cw-flurry pointer-events-none overflow-hidden ${className}`}
     >
-      {falling
-        ? leaves.map((leaf) => (
+      {snowing
+        ? flakes.map((flake, index) => (
             <span
-              key={leaf.fall}
-              className="cw-leaf"
+              key={index}
+              className="cw-flake"
               style={
                 {
-                  "--size": leaf.size,
-                  "--fall": leaf.fall,
-                  "--duration": leaf.duration,
-                  "--delay": leaf.delay,
-                  color: leaf.color,
+                  left: `${flake.left}%`,
+                  "--size": `${flake.size}px`,
+                  "--duration": `${flake.duration}s`,
+                  "--delay": `${flake.delay}s`,
                 } as CSSProperties
               }
             >
-              <Leaf />
+              <span className={flake.crystal ? "cw-flake-crystal" : "cw-flake-dot"}>
+                {flake.crystal ? <Crystal /> : null}
+              </span>
             </span>
           ))
         : null}

@@ -36,11 +36,11 @@ const NotFoundPanel = () => {
 
         <div className="flex flex-1 items-center py-10">
           <div className="card w-full p-6 text-center sm:p-10">
-            {/* November seasonal art (AGENTS.md "Seasonal layer"): a tooth in
-                turkey feathers bobbing in front of a golden afternoon. */}
+            {/* December seasonal art (AGENTS.md "Seasonal layer"): a tooth in
+                a Santa hat bobbing in front of a snowy Christmas night. */}
             <div aria-hidden="true" className="cw-season-only mb-8">
               <div className="cw-porthole mx-auto grid h-36 w-36 place-items-center overflow-hidden rounded-full shadow-xl ring-4 ring-white">
-                <span className="cw-art cw-art-turkey cw-float w-24" />
+                <span className="cw-art cw-art-santa cw-float relative w-24" />
               </div>
             </div>
             <p className="eyebrow justify-center">Error 404</p>

@@ -16,7 +16,7 @@ import {
   TeamSection,
   VisitSection,
 } from "@/components/home/HomeSections";
-import { CtaBandLeaves, FeastTipsSection } from "@/components/seasonal/HomeSeasonal";
+import { CtaBandSnow, HolidayTipsSection } from "@/components/seasonal/HomeSeasonal";
 import {
   buildFAQSchema,
   buildOrganizationSchema,
@@ -76,7 +76,7 @@ const Home = () => {
       <FeaturedQuote />
       <OfficeSection />
       <CostSection />
-      <FeastTipsSection />
+      <HolidayTipsSection />
       <VisitSection />
       <Section id="faq" tone="cream" labelledBy="faq-title">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -93,7 +93,7 @@ const Home = () => {
           <FaqList items={homeFaqs} />
         </div>
       </Section>
-      <CtaBand analyticsContext="home-cta" decor={<CtaBandLeaves />} />
+      <CtaBand analyticsContext="home-cta" decor={<CtaBandSnow />} />
     </>
   );
 };

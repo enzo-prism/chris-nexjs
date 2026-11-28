@@ -8,14 +8,13 @@ import { GoogleReviewProof } from "@/components/reviews/GoogleReviewProof";
 import { team } from "@/data/team";
 import { homeRibbonQuotes } from "@/data/reviewHighlights";
 import {
-  HarvestRow,
+  GiftRow,
+  HeroSantaTooth,
   HeroSprig,
-  HeroTurkey,
   SeasonalGreeting,
   SeasonalUnderline,
-  heroSprigBox,
 } from "@/components/seasonal/HomeSeasonal";
-import { FallingLeaves } from "@/components/seasonal/SeasonalClient";
+import { SnowFlurry } from "@/components/seasonal/SeasonalClient";
 
 const HERO_IMAGE = "/images/hero/dr-wong-hero.webp";
 const faces = team.filter((m) => m.group !== "dentist").slice(0, 4);
@@ -105,7 +104,7 @@ export function HomeHero() {
 
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
           <HeroSprig />
-          <HeroTurkey />
+          <HeroSantaTooth />
           <div
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[2.75rem] bg-[conic-gradient(from_200deg,rgba(176,209,193,0.55),rgba(243,224,176,0.6),rgba(176,209,193,0.55))] opacity-60 blur-2xl"
@@ -125,6 +124,7 @@ export function HomeHero() {
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-evergreen-950/70 to-transparent"
             />
+            <SnowFlurry />
             <Link
               href="#story"
               className="group absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full bg-cream-50/95 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink shadow-lg backdrop-blur transition-transform hover:-translate-y-0.5 sm:bottom-5 sm:left-5"
@@ -145,7 +145,6 @@ export function HomeHero() {
             </blockquote>
             <figcaption className="mt-2 text-xs font-semibold text-ink-muted">{heroQuote.name} · Google review</figcaption>
           </figure>
-          <FallingLeaves className={heroSprigBox} />
         </div>
       </div>
 
@@ -154,7 +153,7 @@ export function HomeHero() {
         aria-hidden="true"
         className="pointer-events-none relative -mt-2 h-[120px] bg-[url('/brand/roots-ink.svg')] bg-[length:1100px_275px] bg-[position:center_-28px] bg-no-repeat sm:h-[150px] sm:bg-[length:1440px_360px] sm:bg-[position:center_-40px]"
       >
-        <HarvestRow />
+        <GiftRow />
       </div>
     </section>
   );
