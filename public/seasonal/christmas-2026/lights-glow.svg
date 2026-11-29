@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
-  <!-- Glow halos for lights.svg (same tile). -->
-  <defs><filter id="b" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-  <g filter="url(#b)" opacity=".8"><circle cx="13.56" cy="20.98" r="7.5" fill="#E8475A"/><circle cx="28.44" cy="23.88" r="7.5" fill="#F7C948"/><circle cx="49.56" cy="20.98" r="7.5" fill="#3FB37F"/><circle cx="70.44" cy="20.98" r="7.5" fill="#5AB6E8"/><circle cx="91.56" cy="23.88" r="7.5" fill="#E8475A"/><circle cx="106.44" cy="20.98" r="7.5" fill="#F7C948"/></g>
+  <!-- Glow halos for lights.svg (same tile): pre-rendered radial gradients, no live blur. Odd bulbs; lights-glow-b.svg has the even ones so the two layers can twinkle out of step. -->
+  <defs>
+    <radialGradient id="r"><stop offset="0" stop-color="#ff7a82" stop-opacity=".9"/><stop offset=".35" stop-color="#e8475a" stop-opacity=".45"/><stop offset="1" stop-color="#e8475a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g"><stop offset="0" stop-color="#9af0c0" stop-opacity=".85"/><stop offset=".35" stop-color="#3fb37f" stop-opacity=".4"/><stop offset="1" stop-color="#3fb37f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="o"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset=".35" stop-color="#f7c948" stop-opacity=".45"/><stop offset="1" stop-color="#f7c948" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="13.5" cy="20.5" r="11" fill="url(#r)"/>
+  <circle cx="49.5" cy="20.5" r="11" fill="url(#g)"/>
+  <circle cx="91.5" cy="23.4" r="11" fill="url(#r)"/>
 </svg>

@@ -15,45 +15,139 @@ import { SeasonPlay } from "./SeasonalClient";
  * visibility on an inner wrapper instead.
  */
 
-const SPRIG_BOX =
-  "-right-3 -top-9 h-20 w-20 sm:-right-8 sm:-top-12 sm:h-28 sm:w-28 lg:-right-12 lg:-top-14 lg:h-36 lg:w-36";
+type Bulb = { readonly x: number; readonly y: number; readonly r: number; readonly c: BulbColor };
+type BulbColor = "warm" | "red" | "gold" | "green";
 
-/**
- * A snowy pine bough with holly and a red ornament tucked behind the
- * top-right corner of the hero photo. Render before the photo frame so the
- * photo paints over it.
- */
-export function HeroSprig() {
-  return (
+// Where the bulbs hang on public/seasonal/christmas-2026/garland.svg, as a
+// percent of the garland box (600 x 130), with a slight hang angle.
+const garlandBulbs: readonly Bulb[] = [
+  { x: 11.3, y: 46.3, r: 4, c: "warm" },
+  { x: 19.4, y: 54.3, r: 2, c: "red" },
+  { x: 27.5, y: 55.7, r: -1, c: "gold" },
+  { x: 35.6, y: 50.5, r: -3, c: "green" },
+  { x: 43.7, y: 38.5, r: -6, c: "warm" },
+  { x: 56.3, y: 38.5, r: 6, c: "red" },
+  { x: 64.4, y: 50.5, r: 3, c: "gold" },
+  { x: 72.5, y: 55.7, r: 1, c: "warm" },
+  { x: 80.6, y: 54.3, r: -2, c: "green" },
+  { x: 88.7, y: 46.3, r: -4, c: "red" },
+];
+
+// The phone/tablet strand: eight shallow scallops, a bulb in each dip.
+const strandBulbs: readonly Bulb[] = (["red", "gold", "green", "warm", "red", "gold", "green", "warm"] as const).map(
+  (c, i) => ({ x: 6.25 + i * 12.5, y: 48, r: i % 2 ? 5 : -5, c }),
+);
+
+function Bulbs({ bulbs }: { readonly bulbs: readonly Bulb[] }) {
+  return bulbs.map((bulb, i) => (
     <span
-      aria-hidden="true"
-      className={`cw-season-only cw-art cw-art-sprig cw-sprig pointer-events-none absolute ${SPRIG_BOX}`}
-    />
-  );
+      key={i}
+      className={`cw-bulb cw-bulb-${bulb.c}`}
+      style={{ left: `${bulb.x}%`, top: `${bulb.y}%`, rotate: `${bulb.r}deg`, "--i": i } as CSSProperties}
+    >
+      <i className="cw-bulb-halo" />
+      <i className="cw-bulb-glass" />
+    </span>
+  ));
 }
 
-/** A tooth in a Santa hat and scarf peeking out from behind the hero photo
- *  (desktop only). Hovering it shows a little note (CSS only). */
-export function HeroSantaTooth() {
+/**
+ * The hero photo is the stage: a pine garland hung from its two top corners
+ * and tied up with a velvet bow in the middle (so it never crosses Dr. Wong's
+ * face), with a strand of lit bulbs woven through it. Tapping the garland
+ * plucks the strand. Render inside the photo's positioned wrapper, after the
+ * photo frame.
+ */
+export function HeroGarland() {
   return (
-    <div
-      aria-hidden="true"
-      className="cw-season-only absolute -left-14 bottom-24 z-10 w-24"
-    >
-      <div className="hidden lg:block">
-        <span className="cw-art cw-art-santa cw-mascot-peek cw-mascot-note w-full" />
+    <div aria-hidden="true" className="cw-season-only cw-garland-box pointer-events-none absolute -left-[3%] -right-[3%] top-0 z-[4]">
+      <div className="cw-garland" data-cw-tap="pluck">
+        <span className="cw-garland-art" />
+        <Bulbs bulbs={garlandBulbs} />
+        <span className="cw-tree-star" />
       </div>
     </div>
   );
 }
 
-/** "Merry Christmas" chip above the hero chips (frosted hero). */
+/** Faint pools of coloured light the garland bulbs cast on the photo
+ *  (screen-blended), and a soft evening fall-off at dusk and night so the
+ *  bulbs read as the light source. Render inside the photo frame, above the
+ *  image. */
+export function HeroLightPools() {
+  return (
+    <>
+      <span aria-hidden="true" className="cw-season-only cw-photo-evening pointer-events-none absolute inset-0" />
+      <span aria-hidden="true" className="cw-season-only cw-pools pointer-events-none absolute inset-x-0 top-0 h-1/2" />
+    </>
+  );
+}
+
+/** A warm glow that comes up over the cream hero at dusk and after dark. */
+export function HeroGlow() {
+  return <span aria-hidden="true" className="cw-season-only cw-hero-glow pointer-events-none absolute inset-0 -z-10" />;
+}
+
+/** Phones and tablets: a light strand along the hero's top edge, inside the
+ *  padding above the greeting, so the first screen opens on lights. */
+export function HeroStrand() {
+  return (
+    <div aria-hidden="true" className="cw-season-only pointer-events-none absolute inset-x-0 top-0 z-[11]">
+      <div className="cw-strand lg:hidden" data-cw-tap="pluck">
+        <Bulbs bulbs={strandBulbs} />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The tooth in a Santa hat. Desktop: peeking over the photo's top-left corner
+ * from behind the garland. Phones and tablets: in the hero's empty top-right
+ * corner under the light strand. Tap or hover for a wave and a note.
+ */
+export function HeroSantaTooth({ placement }: { readonly placement: "photo" | "corner" }) {
+  return placement === "photo" ? (
+    <div aria-hidden="true" className="cw-season-only pointer-events-none absolute bottom-full left-[2%] z-[3] -mb-9 w-[25%] max-w-[9.5rem]">
+      <div className="hidden lg:block">
+        <span className="cw-mascot cw-mascot-note" data-cw-tap="wave">
+          <span className="cw-art cw-art-santa cw-mascot-peek block w-full" />
+        </span>
+      </div>
+    </div>
+  ) : (
+    <div aria-hidden="true" className="cw-season-only pointer-events-none absolute -right-1 -top-5 z-[12] w-11 min-[380px]:w-16 sm:-top-6 sm:w-20">
+      <div className="lg:hidden">
+        <span className="cw-mascot cw-mascot-note cw-mascot-note-left" data-cw-tap="wave">
+          <span className="cw-art cw-art-santa cw-mascot-peek block w-full" />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** "Merry Christmas" chip above the hero chips, set in the display face with
+ *  a foil sheen. Eve adds a flourish; Dec 26 on it wishes a happy New Year. */
 export function SeasonalGreeting() {
+  const greetings = [
+    { phase: "christmas", lead: "Merry Christmas", rest: "from Cambridge Ave" },
+    { phase: "newyear", lead: "Happy New Year", rest: "from Cambridge Ave" },
+  ] as const;
   return (
     <div className="cw-season-only mb-3">
-      <p className="inline-flex items-center gap-2 rounded-full border border-cranberry/25 bg-[#FBEDEE] py-1 pl-1.5 pr-3.5 text-xs font-semibold text-[#8E1B2B] sm:text-sm">
-        <span aria-hidden="true" className="cw-art cw-art-holly w-5 shrink-0 sm:w-6" />
-        Merry Christmas from Cambridge Ave
+      <p className="cw-greeting inline-flex items-center gap-2 rounded-full border py-1 pl-1.5 pr-3.5 text-xs font-semibold sm:text-sm">
+        <span aria-hidden="true" className="cw-art cw-art-holly cw-greeting-holly w-5 shrink-0 sm:w-6" />
+        {greetings.map(({ phase, lead, rest }) => (
+          <span key={phase} className={`cw-greet cw-greet-${phase}`}>
+            <span className="cw-foil">
+              {lead}
+              <span aria-hidden="true" className="cw-foil-sheen">
+                {lead}
+              </span>
+            </span>{" "}
+            {rest}
+          </span>
+        ))}
+        <span aria-hidden="true" className="cw-greeting-spark" />
       </p>
     </div>
   );
@@ -81,11 +175,11 @@ export function GiftRow() {
 }
 
 /** A red ornament that drops in on its thread once it scrolls into view,
- *  swings to rest, and sways when hovered. */
+ *  swings to rest, and sways when hovered or tapped. */
 export function OrnamentDrop({ className = "" }: { readonly className?: string }) {
   return (
     <SeasonPlay ariaHidden className={`cw-season-only cw-ornament-wrap pointer-events-none absolute z-10 ${className}`}>
-      <span className="cw-ornament pointer-events-auto block">
+      <span className="cw-ornament pointer-events-auto block" data-cw-tap="swing">
         <span className="cw-art cw-art-bauble block w-8 sm:w-9" />
       </span>
     </SeasonPlay>
@@ -97,7 +191,7 @@ export function SeasonalUnderline() {
   return (
     <span
       aria-hidden="true"
-      className="cw-season-only cw-underline pointer-events-none absolute -bottom-[0.14em] left-0 h-[0.2em] w-full"
+      className="cw-season-only cw-underline pointer-events-none absolute bottom-[0.02em] left-0 h-[0.17em] w-full"
     />
   );
 }
@@ -163,7 +257,10 @@ export function HolidayTipsSection() {
             className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-cranberry/35 blur-3xl"
           />
           <div aria-hidden="true" className="cw-snowfield pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="cw-lights pointer-events-none absolute inset-x-0 top-0 h-10" />
+          <div aria-hidden="true" className="cw-lights-pool pointer-events-none absolute inset-x-0 top-0 h-24" />
+          <div aria-hidden="true" className="cw-lights pointer-events-none absolute inset-x-0 top-0 h-10">
+            <span className="cw-lights-b absolute inset-0" />
+          </div>
           <div className="relative grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.6fr)] lg:items-center lg:gap-12">
             <div>
               <div aria-hidden="true" className="flex items-end gap-1.5">
@@ -172,7 +269,8 @@ export function HolidayTipsSection() {
                 <span className="cw-art cw-art-santa cw-hop w-14" style={{ animationDelay: "0.36s" }} />
               </div>
               <p className="mt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-gold-300">
-                Merry Christmas
+                <span className="cw-greet cw-greet-christmas">Merry Christmas</span>
+                <span className="cw-greet cw-greet-newyear">Happy New Year</span>
               </p>
               <h2 id="holiday-tips-title" className="mt-2 text-balance font-heading text-[1.9rem] font-medium leading-tight text-cream-50 sm:text-[2.3rem]">
                 Tooth-friendly tips for a <em className="text-candle">merry</em> holiday season

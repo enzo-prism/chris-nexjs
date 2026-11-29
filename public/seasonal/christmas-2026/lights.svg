@@ -1,5 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
-  <!-- Christopher B. Wong, DDS · December 2026: a string of lights (tiles across). -->
-  <path d="M0 6Q30 22 60 6T120 6" fill="none" stroke="#1F3A2E" stroke-width="1.4"/>
-  <g transform="rotate(-9 12 11.1)"><rect x="10.2" y="11.1" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M12 14.5c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#E8475A"/><ellipse cx="11" cy="19.7" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g><g transform="rotate(9 30 14)"><rect x="28.2" y="14" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M30 17.4c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#F7C948"/><ellipse cx="29" cy="22.6" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g><g transform="rotate(-9 48 11.1)"><rect x="46.2" y="11.1" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M48 14.5c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#3FB37F"/><ellipse cx="47" cy="19.7" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g><g transform="rotate(9 72 11.1)"><rect x="70.2" y="11.1" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M72 14.5c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#5AB6E8"/><ellipse cx="71" cy="19.7" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g><g transform="rotate(-9 90 14)"><rect x="88.2" y="14" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M90 17.4c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#E8475A"/><ellipse cx="89" cy="22.6" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g><g transform="rotate(9 108 11.1)"><rect x="106.2" y="11.1" width="3.6" height="4" rx=".8" fill="#1F3A2E"/><path d="M108 14.5c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z" fill="#F7C948"/><ellipse cx="107" cy="19.7" rx=".8" ry="1.8" fill="#fff" opacity=".55"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 40">
+  <!-- Christopher B. Wong, DDS · December 2026: a string of lights (tiles across). Each bulb has a hot core, a coloured glass body and a darker underside. -->
+  <defs>
+    <path id="b" d="M0 3.4c-3.4 2.6-4.4 7-2.4 10.4.9 1.6 3.9 1.6 4.8 0 2-3.4 1-7.8-2.4-10.4Z"/>
+    <radialGradient id="r" cx=".45" cy=".62" r=".7"><stop offset="0" stop-color="#fff4e6"/><stop offset=".3" stop-color="#ff8a8e"/><stop offset=".75" stop-color="#e2404f"/><stop offset="1" stop-color="#8e1b2b"/></radialGradient>
+    <radialGradient id="y" cx=".45" cy=".62" r=".7"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffe38a"/><stop offset=".75" stop-color="#f2b53a"/><stop offset="1" stop-color="#a8741f"/></radialGradient>
+    <radialGradient id="g" cx=".45" cy=".62" r=".7"><stop offset="0" stop-color="#f1fff6"/><stop offset=".3" stop-color="#8fe8b5"/><stop offset=".75" stop-color="#34a874"/><stop offset="1" stop-color="#1b5a40"/></radialGradient>
+    <radialGradient id="w" cx=".45" cy=".62" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff0cf"/><stop offset=".75" stop-color="#f6cf86"/><stop offset="1" stop-color="#b98a3a"/></radialGradient>
+  </defs>
+  <path d="M0 6Q30 22 60 6T120 6" fill="none" stroke="#0f2a20" stroke-width="1.4"/>
+  <g transform="translate(12 11.1) rotate(-9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#r)"/></g>
+  <g transform="translate(30 14) rotate(9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#y)"/></g>
+  <g transform="translate(48 11.1) rotate(-9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#g)"/></g>
+  <g transform="translate(72 11.1) rotate(9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#w)"/></g>
+  <g transform="translate(90 14) rotate(-9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#r)"/></g>
+  <g transform="translate(108 11.1) rotate(9)"><rect x="-1.8" width="3.6" height="4" rx=".8" fill="#2b2216"/><use href="#b" xlink:href="#b" fill="url(#y)"/></g>
 </svg>

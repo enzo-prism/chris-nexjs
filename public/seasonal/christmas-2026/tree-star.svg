@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Christopher B. Wong, DDS · December 2026: a faceted gold star that tops the hero garland on Christmas Eve and Day (lit from the top left). -->
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#f0c95e"/><stop offset="1" stop-color="#a8741f"/></linearGradient>
+    <linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b65e"/><stop offset="1" stop-color="#8f6220"/></linearGradient>
+  </defs>
+  <path d="M24 3.5 29.4 17.3 44.2 18.1 32.7 27.4 36.6 41.8 24 33.6 11.4 41.8 15.3 27.4 3.8 18.1 18.6 17.3Z" fill="url(#a)" stroke="#8f6220" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M24 3.5V24l5.4-6.7ZM44.2 18.1 24 24l8.7 3.4ZM36.6 41.8 24 24v9.6ZM11.4 41.8 24 24l-8.7 3.4ZM3.8 18.1 24 24l-5.4-6.7Z" fill="url(#b)" opacity=".55"/>
+  <path d="M24 8.5 26.8 17" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+</svg>

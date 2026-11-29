@@ -9,11 +9,13 @@ import {
 } from "react";
 import {
   SEASON_ATTRIBUTE,
+  SEASON_MOTION_ATTRIBUTE,
+  SEASON_PAUSE_KEY,
   activeSeason,
   buildSeasonScript,
+  seasonalLoopsPaused,
   seasonalMotionAllowed,
   seasonIsOn,
-  snowFlurryStorageKey,
 } from "@shared/seasonal";
 
 /*
@@ -83,80 +85,82 @@ export function SeasonPlay({
   );
 }
 
-const FLURRY_MS = 4_800;
+type Flake = {
+  readonly layer: "far" | "mid" | "near";
+  readonly left: number;
+  readonly size: number;
+  readonly duration: number;
+  readonly delay: number;
+  readonly sway: number;
+  readonly drift: number;
+};
 
-// One flurry of snow over the hero photo: a few six-armed crystals and soft
-// flakes on staggered columns. Every flake (delay + duration) lands within
-// 5s (WCAG 2.2.2). `left` is a percentage of the photo's width.
-const flakes = [
-  { left: 6, size: 12, duration: 3.6, delay: 0, crystal: true },
-  { left: 14, size: 6, duration: 3.2, delay: 0.5, crystal: false },
-  { left: 22, size: 9, duration: 4.0, delay: 0.2, crystal: false },
-  { left: 31, size: 15, duration: 3.9, delay: 0.7, crystal: true },
-  { left: 39, size: 7, duration: 3.4, delay: 0.1, crystal: false },
-  { left: 47, size: 11, duration: 4.2, delay: 0.4, crystal: true },
-  { left: 55, size: 5, duration: 3.3, delay: 0.9, crystal: false },
-  { left: 62, size: 10, duration: 3.8, delay: 0.3, crystal: false },
-  { left: 70, size: 14, duration: 4.0, delay: 0.6, crystal: true },
-  { left: 78, size: 6, duration: 3.5, delay: 0.15, crystal: false },
-  { left: 85, size: 12, duration: 3.7, delay: 0.8, crystal: true },
-  { left: 92, size: 8, duration: 4.1, delay: 0.35, crystal: false },
-  { left: 18, size: 10, duration: 3.6, delay: 1.1, crystal: true },
-  { left: 51, size: 8, duration: 3.5, delay: 1.2, crystal: false },
-  { left: 74, size: 7, duration: 3.4, delay: 1.3, crystal: false },
+const LAYERS = [
+  // far: tiny, slow, faint · mid · near: large soft sprites, faster, drifting
+  { layer: "far", desktop: 15, phone: 7, size: [2, 3.4], duration: [17, 24], sway: [3.4, 5], drift: 6 },
+  { layer: "mid", desktop: 15, phone: 8, size: [4, 6.5], duration: [11, 15], sway: [2.6, 4], drift: 12 },
+  { layer: "near", desktop: 10, phone: 5, size: [9, 15], duration: [7, 9.5], sway: [2, 3], drift: 22 },
 ] as const;
 
-function Crystal() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <path d="M12 1.5v21M2.9 6.75l18.2 10.5M2.9 17.25l18.2-10.5M12 5.5 9.6 3.4M12 5.5l2.4-2.1M12 18.5l-2.4 2.1M12 18.5l2.4 2.1" />
-    </svg>
-  );
+/** A deterministic, evenly spread snowfall (no Math.random: stable renders). */
+function makeFlakes(phone: boolean): Flake[] {
+  const flakes: Flake[] = [];
+  let n = 0;
+  for (const spec of LAYERS) {
+    const count = phone ? spec.phone : spec.desktop;
+    for (let i = 0; i < count; i++, n++) {
+      // golden-ratio spacing keeps columns apart without clumping
+      const a = (n * 0.618034 + 0.13) % 1;
+      const b = (n * 0.414214 + 0.37) % 1;
+      const c = (n * 0.732051 + 0.71) % 1;
+      const duration = spec.duration[0] + (spec.duration[1] - spec.duration[0]) * b;
+      flakes.push({
+        layer: spec.layer,
+        left: 2 + a * 96,
+        size: spec.size[0] + (spec.size[1] - spec.size[0]) * c,
+        duration,
+        delay: -duration * ((a + b) % 1),
+        sway: spec.sway[0] + (spec.sway[1] - spec.sway[0]) * a,
+        drift: spec.drift * (0.6 + 0.4 * b) * (n % 2 ? 1 : -1),
+      });
+    }
+  }
+  return flakes;
 }
 
 /**
- * A single snow flurry drifting down over the hero photo. Plays once per
- * session, only in season, only when the photo is on screen, and never for
- * reduced-motion or Save-Data visitors. `className` must place this box over
- * the photo (it fills its positioned parent by default).
+ * Layered snow over the homepage hero (40 flakes on desktop, 20 on phones,
+ * CSS-animated transforms only). It loops while the hero is on screen and the
+ * tab is visible, pauses with the "Pause holiday animations" control, and
+ * never renders out of season, for reduced motion, or for Save-Data. In the
+ * New Year week the nearest flakes turn to gold glints.
  */
-export function SnowFlurry({ className = "absolute inset-0" }: { readonly className?: string }) {
+export function HeroSnow({ className = "absolute inset-0" }: { readonly className?: string }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const [snowing, setSnowing] = useState(false);
+  const [flakes, setFlakes] = useState<Flake[] | null>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
-    if (!layer || !activeSeason || !seasonIsOn() || !seasonalMotionAllowed()) return;
-    if (typeof IntersectionObserver === "undefined") return;
+    if (!layer || !seasonIsOn() || !seasonalMotionAllowed()) return;
+    setFlakes(makeFlakes(window.matchMedia("(max-width: 639px)").matches));
 
-    const key = snowFlurryStorageKey(activeSeason);
-    let session: Storage | null = null;
-    try {
-      session = window.sessionStorage;
-      if (session.getItem(key) === "1") return;
-    } catch {
-      // Storage is blocked: still snow once for this page view.
-    }
-
-    let timer: number | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        try {
-          session?.setItem(key, "1");
-        } catch {
-          // Best effort only.
-        }
-        setSnowing(true);
-        timer = window.setTimeout(() => setSnowing(false), FLURRY_MS + 200);
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(layer);
+    let onScreen = true;
+    const sync = () => {
+      if (onScreen && document.visibilityState === "visible") layer.removeAttribute("data-idle");
+      else layer.setAttribute("data-idle", "");
+    };
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            onScreen = Boolean(entry?.isIntersecting);
+            sync();
+          });
+    observer?.observe(layer);
+    document.addEventListener("visibilitychange", sync);
     return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
@@ -164,28 +168,107 @@ export function SnowFlurry({ className = "absolute inset-0" }: { readonly classN
     <div
       ref={layerRef}
       aria-hidden="true"
-      className={`cw-season-only cw-flurry pointer-events-none overflow-hidden ${className}`}
+      className={`cw-season-only cw-snow pointer-events-none overflow-hidden ${className}`}
     >
-      {snowing
-        ? flakes.map((flake, index) => (
-            <span
-              key={index}
-              className="cw-flake"
-              style={
-                {
-                  left: `${flake.left}%`,
-                  "--size": `${flake.size}px`,
-                  "--duration": `${flake.duration}s`,
-                  "--delay": `${flake.delay}s`,
-                } as CSSProperties
-              }
-            >
-              <span className={flake.crystal ? "cw-flake-crystal" : "cw-flake-dot"}>
-                {flake.crystal ? <Crystal /> : null}
-              </span>
-            </span>
-          ))
-        : null}
+      {flakes?.map((flake, index) => (
+        <span
+          key={index}
+          className={`cw-flake cw-flake-${flake.layer}`}
+          style={
+            {
+              left: `${flake.left.toFixed(2)}%`,
+              "--size": `${flake.size.toFixed(1)}px`,
+              "--duration": `${flake.duration.toFixed(2)}s`,
+              "--delay": `${flake.delay.toFixed(2)}s`,
+              "--sway": `${flake.sway.toFixed(2)}s`,
+              "--drift": `${flake.drift.toFixed(1)}px`,
+            } as CSSProperties
+          }
+        >
+          <span />
+        </span>
+      ))}
     </div>
+  );
+}
+
+const REACTION_MS = 1_400;
+
+/**
+ * The hero's "Pause holiday animations" control (WCAG 2.2.2), plus the tap
+ * and click reactions on the homepage's seasonal pieces (`data-cw-tap`: the
+ * light strands pluck, the Santa tooth waves, the ornament swings). Hidden,
+ * and inert, under reduced motion and Save-Data, where nothing loops.
+ */
+export function SeasonControls({ className = "" }: { readonly className?: string }) {
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!seasonIsOn()) return;
+    // React can reset <html> after a hydration error: re-read the choice.
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(SEASON_PAUSE_KEY);
+    } catch {
+      // Storage is blocked: run, but the toggle still works for this page.
+    }
+    const root = document.documentElement;
+    if (stored === "paused" && root.getAttribute(SEASON_MOTION_ATTRIBUTE) !== "still") {
+      root.setAttribute(SEASON_MOTION_ATTRIBUTE, "paused");
+    }
+    setPaused(seasonalLoopsPaused());
+
+    const timers = new Map<Element, number>();
+    const onPointerDown = (event: PointerEvent) => {
+      const target = (event.target as Element | null)?.closest?.("[data-cw-tap]");
+      if (!target || !seasonalMotionAllowed()) return;
+      if (root.getAttribute(SEASON_MOTION_ATTRIBUTE) === "still") return;
+      window.clearTimeout(timers.get(target));
+      target.removeAttribute("data-cw-react");
+      // Restart the CSS reaction even mid-swing.
+      void (target as HTMLElement).offsetWidth;
+      target.setAttribute("data-cw-react", "");
+      timers.set(
+        target,
+        window.setTimeout(() => target.removeAttribute("data-cw-react"), REACTION_MS),
+      );
+    };
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  const toggle = () => {
+    const next = !paused;
+    const root = document.documentElement;
+    if (next) root.setAttribute(SEASON_MOTION_ATTRIBUTE, "paused");
+    else if (root.getAttribute(SEASON_MOTION_ATTRIBUTE) === "paused") root.removeAttribute(SEASON_MOTION_ATTRIBUTE);
+    try {
+      if (next) window.localStorage.setItem(SEASON_PAUSE_KEY, "paused");
+      else window.localStorage.removeItem(SEASON_PAUSE_KEY);
+    } catch {
+      // Best effort only: the choice still applies to this page.
+    }
+    setPaused(next);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={paused}
+      aria-label="Pause holiday animations"
+      title={paused ? "Resume holiday animations" : "Pause holiday animations"}
+      className={`cw-season-only cw-pause ${className}`}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="cw-pause-flake">
+        <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M12 6 9.8 4M12 6l2.2-2M12 18l-2.2 2M12 18l2.2 2" />
+      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="cw-pause-play">
+        <path d="M8.5 6.2v11.6L18 12Z" />
+      </svg>
+    </button>
   );
 }
