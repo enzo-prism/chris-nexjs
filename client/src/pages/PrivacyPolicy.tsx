@@ -155,8 +155,9 @@ const sections: readonly LegalSection[] = [
     content: (
       <>
         <p>
-          {SMS_BRAND_NAME} may send text messages for appointment reminders and a
-          short post-visit request for a review. Message frequency varies.
+          {SMS_BRAND_NAME} offers one optional text inviting an honest Google review after a visit.
+          To opt in, check the box and sign and date the paper form at checkout.
+          The office keeps your signed form. One review invitation.
           Message and data rates may apply.
         </p>
         <p>

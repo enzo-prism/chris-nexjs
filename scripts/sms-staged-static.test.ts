@@ -11,7 +11,7 @@ import {
 import {
   SMS_COPY_EFFECTIVE_DATE_ISO,
   SMS_COPY_EFFECTIVE_DATE_LABEL,
-  SMS_FIRST_CONFIRMATION,
+  SMS_REVIEW_INVITATION,
   SMS_HELP_AUTO_REPLY,
   SMS_OPT_IN_CHECKBOX,
   SMS_STOP_AUTO_REPLY,
@@ -41,7 +41,7 @@ const skipBuild =
 
 const STAGED_CONSTANTS = {
   SMS_OPT_IN_CHECKBOX,
-  SMS_FIRST_CONFIRMATION,
+  SMS_REVIEW_INVITATION,
   SMS_HELP_AUTO_REPLY,
   SMS_STOP_AUTO_REPLY,
   SMS_COPY_EFFECTIVE_DATE_ISO,
@@ -54,8 +54,8 @@ const STAGED_CONSTANTS = {
  * plus the raw constant values.
  */
 const STAGED_FRAGMENTS = [
-  "Yes, text me appointment reminders and a short request to review my visit",
-  "Thanks for signing up for visit texts!",
+  "Yes, I agree to receive one text from",
+  "Thank you for visiting. If you'd like to share your experience",
   "You are unsubscribed and will not receive more texts",
   "For help call",
   "Consent isn't required to receive care",

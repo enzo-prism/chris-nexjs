@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { PNG } from "pngjs";
 
 export const CONSENT_OCR_PHRASES = [
-  "message frequency varies",
+  "one review invitation",
   "message and data rates may apply",
   "reply stop to opt out",
   "reply help for help",

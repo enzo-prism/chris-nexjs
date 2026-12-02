@@ -166,7 +166,7 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
   "/insurance": {
     title: "Dental Insurance & Payment | Christopher B. Wong, DDS",
     description:
-      "How PPO insurance works at our Palo Alto office: out-of-network benefits verified first, an in-house plan if uninsured, plus Visa, MasterCard, FSA/HSA.",
+      "Learn how our Palo Alto dental office checks out-of-network PPO benefits, explains costs before treatment, and accepts Visa, MasterCard, and FSA/HSA funds.",
     canonicalPath: "/insurance",
     ogImage: "/images/og/office-entrance.jpg",
     seoCluster: "trust",
@@ -174,7 +174,6 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     secondaryKeywords: [
       "out-of-network ppo dentist",
       "dentist without insurance palo alto",
-      "in-house dental plan",
     ],
   },
   "/testimonials": {
@@ -241,9 +240,9 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     ogImage: "/images/og/operatory-room.jpg",
   },
   "/invisalign": {
-    title: "Invisalign in Palo Alto, CA | Christopher B. Wong, DDS",
+    title: "Invisalign in Palo Alto | Cost & Consultation | Dr. Wong",
     description:
-      "Invisalign clear aligners for teens and adults in Palo Alto: 3D scan, a clear plan, and checkups that fit busy schedules. Ask how PPO ortho benefits apply.",
+      "Considering Invisalign in Palo Alto? Review your 3D scan and written treatment estimate with Dr. Wong. Ask about PPO benefits, refinements and retainers.",
     canonicalPath: "/invisalign",
     ogImage: "/images/og/invisalign-itero-scan.jpg",
     primaryKeyword: "invisalign palo alto",
@@ -505,7 +504,7 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
   "/sms-terms": {
     title: "SMS Terms | Christopher B. Wong, DDS",
     description:
-      `Read the texting terms for ${SMS_BRAND_NAME}, including appointment reminders, a short post-visit review request, STOP, HELP, and mobile-number privacy.`,
+      `Read the texting terms for ${SMS_BRAND_NAME}, including one optional post-visit Google review invitation, STOP, HELP, and mobile-number privacy.`,
     canonicalPath: "/sms-terms",
     ogImage: DEFAULT_OG_IMAGE,
   },
@@ -576,39 +575,39 @@ const CHANGEFREQ_OVERRIDES: Partial<
 // lastmod — they never appear in a sitemap.
 const REDESIGN_LAUNCH_DATE = "2026-10-16";
 const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
-  "/": "2026-11-01",
+  "/": "2026-11-25",
   "/about": "2026-10-28",
-  "/services": REDESIGN_LAUNCH_DATE,
-  "/preventive-dentistry": REDESIGN_LAUNCH_DATE,
-  "/restorative-dentistry": REDESIGN_LAUNCH_DATE,
-  "/pediatric-dentistry": REDESIGN_LAUNCH_DATE,
-  "/patient-resources": "2026-10-20",
-  "/insurance": REDESIGN_LAUNCH_DATE,
+  "/services": "2026-11-25",
+  "/preventive-dentistry": "2026-11-25",
+  "/restorative-dentistry": "2026-11-25",
+  "/pediatric-dentistry": "2026-11-25",
+  "/patient-resources": "2026-11-25",
+  "/insurance": "2026-11-25",
   "/testimonials": "2026-11-03",
   "/patient-stories": REDESIGN_LAUNCH_DATE,
   "/blog": REDESIGN_LAUNCH_DATE,
   "/gallery": "2026-10-26",
   "/office-tour": "2026-10-26",
-  "/contact": REDESIGN_LAUNCH_DATE,
+  "/contact": "2026-11-25",
   "/schedule": REDESIGN_LAUNCH_DATE,
-  "/invisalign": REDESIGN_LAUNCH_DATE,
-  "/emergency-dental": REDESIGN_LAUNCH_DATE,
-  "/teeth-whitening-palo-alto": REDESIGN_LAUNCH_DATE,
-  "/dental-cleaning-palo-alto": REDESIGN_LAUNCH_DATE,
-  "/cavity-fillings-palo-alto": REDESIGN_LAUNCH_DATE,
-  "/crowns-palo-alto": REDESIGN_LAUNCH_DATE,
+  "/invisalign": "2026-11-25",
+  "/emergency-dental": "2026-11-25",
+  "/teeth-whitening-palo-alto": "2026-11-25",
+  "/dental-cleaning-palo-alto": "2026-11-25",
+  "/cavity-fillings-palo-alto": "2026-11-25",
+  "/crowns-palo-alto": "2026-11-25",
   "/dentist-menlo-park": "2026-10-26",
   "/dentist-stanford": REDESIGN_LAUNCH_DATE,
   "/dentist-mountain-view": REDESIGN_LAUNCH_DATE,
   "/locations": REDESIGN_LAUNCH_DATE,
-  "/dental-implants": REDESIGN_LAUNCH_DATE,
-  "/dental-veneers": REDESIGN_LAUNCH_DATE,
+  "/dental-implants": "2026-11-25",
+  "/dental-veneers": "2026-11-25",
   "/accessibility": REDESIGN_LAUNCH_DATE,
   "/hipaa": REDESIGN_LAUNCH_DATE,
   // Pending Dr. Wong's approval of SMS copy: do not stamp today's date.
   "/privacy-policy": REDESIGN_LAUNCH_DATE,
   "/sms-terms": REDESIGN_LAUNCH_DATE,
-  "/terms": REDESIGN_LAUNCH_DATE,
+  "/terms": "2026-11-25",
 };
 
 function resolveIndexable(entry: SeoDefinitionInput): boolean {

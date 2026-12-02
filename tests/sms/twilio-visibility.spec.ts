@@ -499,7 +499,7 @@ test("the required SMS consent passages are painted and readable", async ({ page
     page,
     page.locator("section#frequency-and-rates"),
     "SMS Terms #frequency-and-rates",
-    ["message frequency varies", "message and data rates may apply"],
+    ["one review invitation", "message and data rates may apply"],
     "terms-frequency",
   );
   await assertPassagePainted(

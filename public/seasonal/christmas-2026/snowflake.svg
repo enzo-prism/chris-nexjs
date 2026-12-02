@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48">
+  <!-- Christopher B. Wong, DDS · December 2026: a snowflake for dark bands. -->
+  <defs><path id="a" d="M24 24V4.5M24 10.5l-4.6-4.2M24 10.5l4.6-4.2M24 17l-3.6-3.2M24 17l3.6-3.2"/></defs>
+  <g fill="none" stroke="#F4FAFD" stroke-width="2.4" stroke-linecap="round">
+    <use href="#a" xlink:href="#a"/>
+    <use href="#a" xlink:href="#a" transform="rotate(60 24 24)"/>
+    <use href="#a" xlink:href="#a" transform="rotate(120 24 24)"/>
+    <use href="#a" xlink:href="#a" transform="rotate(180 24 24)"/>
+    <use href="#a" xlink:href="#a" transform="rotate(240 24 24)"/>
+    <use href="#a" xlink:href="#a" transform="rotate(300 24 24)"/>
+  </g>
+  <circle cx="24" cy="24" r="2.6" fill="#F4FAFD"/>
+</svg>

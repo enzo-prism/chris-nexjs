@@ -26,23 +26,23 @@ export const SMS_COPY_EFFECTIVE_DATE_ISO = "PENDING-APPROVAL";
 export const SMS_COPY_EFFECTIVE_DATE_LABEL = "Pending approval";
 
 /**
- * Staged website opt-in checkbox label. Unused by any form yet.
- * When wired, the control must stay unchecked until the patient opts in.
+ * Staged paper opt-in checkbox label. Unused by any form yet.
+ * The printed box starts unchecked.
  */
 export const SMS_OPT_IN_DEFAULT_CHECKED = false;
 
 /**
- * Staged website opt-in checkbox copy. Unused by any form yet.
+ * Staged paper opt-in checkbox copy. Unused by any form yet.
  * Uses absolute Privacy Policy and SMS Terms URLs.
  */
 export const SMS_OPT_IN_CHECKBOX =
-  `Yes, text me appointment reminders and a short request to review my visit from ${STAGED_BRAND_NAME}. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help. Consent isn't required to receive care. Privacy Policy: ${SMS_PRIVACY_URL}. SMS Terms: ${SMS_TERMS_URL}.`;
+  `Yes, I agree to receive one text from ${STAGED_BRAND_NAME} inviting me to review my visit on Google. This is optional. My choice does not affect my care. Message and data rates may apply. Reply STOP to opt out or HELP for help. Privacy Policy: ${SMS_PRIVACY_URL}. SMS Terms: ${SMS_TERMS_URL}.`;
 
 /**
- * Staged first confirmation text after a successful opt-in. Unused by any form yet.
+ * Staged review invitation after a documented opt-in. Unused by any form yet.
  */
-export const SMS_FIRST_CONFIRMATION =
-  `${STAGED_BRAND_NAME}: Thanks for signing up for visit texts! Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.`;
+export const SMS_REVIEW_INVITATION =
+  `${STAGED_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: https://g.page/r/CTLUrPkj5V9PEAE/review. Reply STOP to opt out.`;
 
 /**
  * Staged HELP auto-reply. Unused by any sender yet.

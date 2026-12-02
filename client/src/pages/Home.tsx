@@ -1,3 +1,4 @@
+import { PatientDecisionGuides } from "@/components/common/PatientDecisionGuides";
 import StructuredData from "@/components/seo/StructuredData";
 import { CtaBand } from "@/components/ds/CtaBand";
 import { FaqList } from "@/components/ds/FaqList";
@@ -15,8 +16,14 @@ import {
   TeamSection,
   VisitSection,
 } from "@/components/home/HomeSections";
-import { CtaBandLeaves, FeastTipsSection } from "@/components/seasonal/HomeSeasonal";
-import { buildFAQSchema, type FAQEntry } from "@/lib/structuredData";
+import { CtaBandSnow, HolidayTipsSection } from "@/components/seasonal/HomeSeasonal";
+import {
+  buildFAQSchema,
+  buildOrganizationSchema,
+  buildPersonSchema,
+  buildWebSiteSchema,
+  type FAQEntry,
+} from "@/lib/structuredData";
 
 const homeFaqs: FAQEntry[] = [
   {
@@ -46,17 +53,30 @@ const Home = () => {
 
   return (
     <>
+      {/* The practice, Dr. Wong and WebSite graph is rendered by the homepage
+          itself, never by a pathname check in the shell: Vercel's background
+          ISR regeneration renders "/" with usePathname() === "/index", which
+          silently dropped this graph from production (November 2026). */}
+      <StructuredData
+        data={[
+          buildOrganizationSchema(),
+          buildPersonSchema(),
+          buildWebSiteSchema(),
+        ]}
+        id="homepage-entity-schema"
+      />
       <StructuredData data={faqSchema ? [faqSchema] : []} />
       <HomeHero />
       <CurrentPatientStrip />
       <ReviewRibbon />
       <CareFinder />
+      <PatientDecisionGuides id="home-decision-guides" />
       <StorySection />
       <TeamSection />
       <FeaturedQuote />
       <OfficeSection />
       <CostSection />
-      <FeastTipsSection />
+      <HolidayTipsSection />
       <VisitSection />
       <Section id="faq" tone="cream" labelledBy="faq-title">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -73,7 +93,7 @@ const Home = () => {
           <FaqList items={homeFaqs} />
         </div>
       </Section>
-      <CtaBand analyticsContext="home-cta" decor={<CtaBandLeaves />} />
+      <CtaBand analyticsContext="home-cta" decor={<CtaBandSnow />} />
     </>
   );
 };

@@ -22,7 +22,7 @@ import {
 import {
   SMS_COPY_EFFECTIVE_DATE_ISO,
   SMS_COPY_EFFECTIVE_DATE_LABEL,
-  SMS_FIRST_CONFIRMATION,
+  SMS_REVIEW_INVITATION,
   SMS_HELP_AUTO_REPLY,
   SMS_OPT_IN_CHECKBOX,
   SMS_OPT_IN_DEFAULT_CHECKED,
@@ -39,7 +39,7 @@ const HTML_GUARD_MODULE = "scripts/sms-html-guard.ts";
 
 const STAGED_IDENTIFIERS = [
   "SMS_OPT_IN_CHECKBOX",
-  "SMS_FIRST_CONFIRMATION",
+  "SMS_REVIEW_INVITATION",
   "SMS_OPT_IN_DEFAULT_CHECKED",
   "SMS_HELP_AUTO_REPLY",
   "SMS_STOP_AUTO_REPLY",
@@ -50,8 +50,8 @@ const STAGED_IDENTIFIERS = [
 ] as const;
 
 const STAGED_STRING_MARKERS = [
-  "Yes, text me appointment reminders and a short request to review my visit",
-  "Thanks for signing up for visit texts!",
+  "Yes, I agree to receive one text from",
+  "Thank you for visiting. If you'd like to share your experience",
   "You are unsubscribed and will not receive more texts",
   "For help call",
   "Consent isn't required to receive care",
@@ -484,14 +484,14 @@ assert.equal(SMS_COPY_EFFECTIVE_DATE_LABEL, "Pending approval");
 
 assert.equal(
   SMS_OPT_IN_CHECKBOX,
-  `Yes, text me appointment reminders and a short request to review my visit from ${SMS_BRAND_NAME}. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help. Consent isn't required to receive care. Privacy Policy: ${SMS_PRIVACY_URL}. SMS Terms: ${SMS_TERMS_URL}.`,
+  `Yes, I agree to receive one text from ${SMS_BRAND_NAME} inviting me to review my visit on Google. This is optional. My choice does not affect my care. Message and data rates may apply. Reply STOP to opt out or HELP for help. Privacy Policy: ${SMS_PRIVACY_URL}. SMS Terms: ${SMS_TERMS_URL}.`,
 );
 assert.match(SMS_OPT_IN_CHECKBOX, new RegExp(`Privacy Policy: https://${CANONICAL_HOST}/privacy-policy`));
 assert.match(SMS_OPT_IN_CHECKBOX, new RegExp(`SMS Terms: https://${CANONICAL_HOST}/sms-terms`));
 
 assert.equal(
-  SMS_FIRST_CONFIRMATION,
-  `${SMS_BRAND_NAME}: Thanks for signing up for visit texts! Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.`,
+  SMS_REVIEW_INVITATION,
+  `${SMS_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: https://g.page/r/CTLUrPkj5V9PEAE/review. Reply STOP to opt out.`,
 );
 
 assert.equal(
@@ -577,7 +577,7 @@ const CONSENT_SOURCE_MARKERS = [
   "SMS_PRIVACY_SUBCONTRACTOR_SHARING",
   "SMS_PRIVACY_SHARING_EXCLUSION",
   "Consent to receive text messages",
-  "Message frequency varies",
+  "One review invitation",
   "Reply <strong>STOP</strong>",
 ] as const;
 

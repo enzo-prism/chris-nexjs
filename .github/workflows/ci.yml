@@ -43,6 +43,7 @@ jobs:
           pnpm run test:analytics:mutants
           pnpm run test:routes
           pnpm run test:seo
+          pnpm run test:seo:aeo
           pnpm run test:design-system
 
       - name: Focused source and content guards
@@ -94,6 +95,8 @@ jobs:
           SEO_AUDIT_BASE_URL=http://localhost:3200 pnpm run test:seo:onpage
           SEO_AUDIT_BASE_URL=http://localhost:3200 pnpm run test:seo:links
           SEO_AUDIT_BASE_URL=http://localhost:3200 pnpm run test:seo:schema
+          SEO_AUDIT_BASE_URL=http://localhost:3200 pnpm run test:seo:browser
+          SEO_AUDIT_BASE_URL=http://localhost:3200 pnpm --silent run seo:indexing
           # Pixel-truth + OCR of SMS consent passages at 390 and 1440.
           PLAYWRIGHT_BASE_URL=http://localhost:3200 pnpm run test:sms-visibility
           FIXTURE_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3200/cache/sms-scan-fixture.txt)

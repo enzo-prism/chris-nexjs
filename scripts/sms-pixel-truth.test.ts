@@ -19,18 +19,18 @@ assert.ok(normalizedPhraseDistance("Reply STOP to opt out of further texts.", "r
 assert.equal(isCriticalOcrPhrase("will not be shared with any third parties"), true);
 assert.equal(isCriticalOcrPhrase("consent to receive text messages is not required to receive care"), true);
 assert.equal(isCriticalOcrPhrase("No mobile information will be shared"), true);
-assert.equal(isCriticalOcrPhrase("message frequency varies"), false);
+assert.equal(isCriticalOcrPhrase("one review invitation"), false);
 assert.deepEqual(
   phrasesRecognized(
-    "Message frequency varies. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent to receive text messages is not required to receive care.",
+    "One review invitation. Message and data rates may apply. Reply STOP to opt out. Reply HELP for help. Consent to receive text messages is not required to receive care.",
     CONSENT_OCR_PHRASES,
   ).missed,
   [],
 );
 assert.ok(
   phrasesRecognized(
-    "Message frequency varies. Message and data rates may apply.",
-    ["message frequency varies"],
+    "One review invitation. Message and data rates may apply.",
+    ["one review invitation"],
   ).missed.length === 0,
 );
 assert.ok(

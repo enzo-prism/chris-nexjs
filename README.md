@@ -35,8 +35,8 @@ The app runs on Next.js App Router with API route handlers, centralized SEO meta
   `/office-tour` page pairs the film with four real office clips.
 - `/changelog` ("Site updates") merges update history from current and legacy
   repositories.
-- Seasonal layer (Thanksgiving through November 30, 2026; Halloween ran in
-  October) that switches itself on and off by date; see the AGENTS.md
+- Seasonal layer (Christmas from November 27 through December 31, 2026;
+  Halloween and Thanksgiving ran before it) that switches itself on and off by date; see the AGENTS.md
   "Seasonal layer" section.
 - `/schedule` request funnel starts in the first phone screen and shows the
   insurance field with out-of-network guidance.
@@ -269,8 +269,7 @@ Person schema `name` is `Christopher B. Wong` with separate honorifics — do no
 duplicate `Dr.` in the name string. Do not put SEO phrases into Person **or**
 WebSite `alternateName`.
 
-Payment copy must match accepted methods (Visa, MasterCard, FSA/HSA, in-house
-plan); keep Insurance UI and the `data.ts` payment FAQ in lockstep. Keep body
+Payment copy must match accepted methods (Visa, MasterCard, FSA/HSA); keep Insurance UI and the `data.ts` payment FAQ in lockstep. Keep body
 copy free of SEO keyword stuffing. After substantive copy changes, update
 `LASTMOD_OVERRIDES` in `shared/seo.ts`. Full standing rules:
 `docs/seo-growth-plan.md` Editorial guardrails.

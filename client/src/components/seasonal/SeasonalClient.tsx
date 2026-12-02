@@ -9,9 +9,11 @@ import {
 } from "react";
 import {
   SEASON_ATTRIBUTE,
+  SEASON_MOTION_ATTRIBUTE,
+  SEASON_PAUSE_KEY,
   activeSeason,
   buildSeasonScript,
-  leafFallStorageKey,
+  seasonalLoopsPaused,
   seasonalMotionAllowed,
   seasonIsOn,
 } from "@shared/seasonal";
@@ -83,66 +85,82 @@ export function SeasonPlay({
   );
 }
 
-const FALL_MS = 4_700;
+type Flake = {
+  readonly layer: "far" | "mid" | "near";
+  readonly left: number;
+  readonly size: number;
+  readonly duration: number;
+  readonly delay: number;
+  readonly sway: number;
+  readonly drift: number;
+};
 
-// Three leaves let go of the hero sprig on staggered, slightly different
-// paths. Total fall (delay + duration) stays under 5s (WCAG 2.2.2).
-const leaves = [
-  { size: "2.4rem", fall: "cw-leaf-fall-a", duration: "3.7s", delay: "0s", color: "#E08A2E" },
-  { size: "1.9rem", fall: "cw-leaf-fall-b", duration: "3.8s", delay: "0.4s", color: "#C0602A" },
-  { size: "1.5rem", fall: "cw-leaf-fall-c", duration: "3.6s", delay: "0.8s", color: "#D9A441" },
+const LAYERS = [
+  // far: tiny, slow, faint · mid · near: large soft sprites, faster, drifting
+  { layer: "far", desktop: 15, phone: 7, size: [2, 3.4], duration: [17, 24], sway: [3.4, 5], drift: 6 },
+  { layer: "mid", desktop: 15, phone: 8, size: [4, 6.5], duration: [11, 15], sway: [2.6, 4], drift: 12 },
+  { layer: "near", desktop: 10, phone: 5, size: [9, 15], duration: [7, 9.5], sway: [2, 3], drift: 22 },
 ] as const;
 
-function Leaf() {
-  return (
-    <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
-      <path d="M24 2 27.2 9.2 31 7.4 29.6 17.6 35.6 11.6 37.2 15.4 44 14 41.2 21.2 45 23.4 35.4 31 36.6 35 26 33.6 25.2 34 25.6 45 22.4 45 22.8 34 22 33.6 11.4 35 12.6 31 3 23.4 6.8 21.2 4 14 10.8 15.4 12.4 11.6 18.4 17.6 17 7.4 20.8 9.2Z" />
-    </svg>
-  );
+/** A deterministic, evenly spread snowfall (no Math.random: stable renders). */
+function makeFlakes(phone: boolean): Flake[] {
+  const flakes: Flake[] = [];
+  let n = 0;
+  for (const spec of LAYERS) {
+    const count = phone ? spec.phone : spec.desktop;
+    for (let i = 0; i < count; i++, n++) {
+      // golden-ratio spacing keeps columns apart without clumping
+      const a = (n * 0.618034 + 0.13) % 1;
+      const b = (n * 0.414214 + 0.37) % 1;
+      const c = (n * 0.732051 + 0.71) % 1;
+      const duration = spec.duration[0] + (spec.duration[1] - spec.duration[0]) * b;
+      flakes.push({
+        layer: spec.layer,
+        left: 2 + a * 96,
+        size: spec.size[0] + (spec.size[1] - spec.size[0]) * c,
+        duration,
+        delay: -duration * ((a + b) % 1),
+        sway: spec.sway[0] + (spec.sway[1] - spec.sway[0]) * a,
+        drift: spec.drift * (0.6 + 0.4 * b) * (n % 2 ? 1 : -1),
+      });
+    }
+  }
+  return flakes;
 }
 
 /**
- * Leaves falling from the hero's autumn sprig. Plays once per session, only
- * in season, only when the sprig is on screen, and never for reduced-motion
- * or Save-Data visitors. `className` must place this box over the sprig.
+ * Layered snow over the homepage hero (40 flakes on desktop, 20 on phones,
+ * CSS-animated transforms only). It loops while the hero is on screen and the
+ * tab is visible, pauses with the "Pause holiday animations" control, and
+ * never renders out of season, for reduced motion, or for Save-Data. In the
+ * New Year week the nearest flakes turn to gold glints.
  */
-export function FallingLeaves({ className = "" }: { readonly className?: string }) {
+export function HeroSnow({ className = "absolute inset-0" }: { readonly className?: string }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const [falling, setFalling] = useState(false);
+  const [flakes, setFlakes] = useState<Flake[] | null>(null);
 
   useEffect(() => {
     const layer = layerRef.current;
-    if (!layer || !activeSeason || !seasonIsOn() || !seasonalMotionAllowed()) return;
-    if (typeof IntersectionObserver === "undefined") return;
+    if (!layer || !seasonIsOn() || !seasonalMotionAllowed()) return;
+    setFlakes(makeFlakes(window.matchMedia("(max-width: 639px)").matches));
 
-    const key = leafFallStorageKey(activeSeason);
-    let session: Storage | null = null;
-    try {
-      session = window.sessionStorage;
-      if (session.getItem(key) === "1") return;
-    } catch {
-      // Storage is blocked: still fall once for this page view.
-    }
-
-    let timer: number | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        try {
-          session?.setItem(key, "1");
-        } catch {
-          // Best effort only.
-        }
-        setFalling(true);
-        timer = window.setTimeout(() => setFalling(false), FALL_MS + 200);
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(layer);
+    let onScreen = true;
+    const sync = () => {
+      if (onScreen && document.visibilityState === "visible") layer.removeAttribute("data-idle");
+      else layer.setAttribute("data-idle", "");
+    };
+    const observer =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            onScreen = Boolean(entry?.isIntersecting);
+            sync();
+          });
+    observer?.observe(layer);
+    document.addEventListener("visibilitychange", sync);
     return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
 
@@ -150,27 +168,107 @@ export function FallingLeaves({ className = "" }: { readonly className?: string 
     <div
       ref={layerRef}
       aria-hidden="true"
-      className={`cw-season-only pointer-events-none absolute z-[2] ${className}`}
+      className={`cw-season-only cw-snow pointer-events-none overflow-hidden ${className}`}
     >
-      {falling
-        ? leaves.map((leaf) => (
-            <span
-              key={leaf.fall}
-              className="cw-leaf"
-              style={
-                {
-                  "--size": leaf.size,
-                  "--fall": leaf.fall,
-                  "--duration": leaf.duration,
-                  "--delay": leaf.delay,
-                  color: leaf.color,
-                } as CSSProperties
-              }
-            >
-              <Leaf />
-            </span>
-          ))
-        : null}
+      {flakes?.map((flake, index) => (
+        <span
+          key={index}
+          className={`cw-flake cw-flake-${flake.layer}`}
+          style={
+            {
+              left: `${flake.left.toFixed(2)}%`,
+              "--size": `${flake.size.toFixed(1)}px`,
+              "--duration": `${flake.duration.toFixed(2)}s`,
+              "--delay": `${flake.delay.toFixed(2)}s`,
+              "--sway": `${flake.sway.toFixed(2)}s`,
+              "--drift": `${flake.drift.toFixed(1)}px`,
+            } as CSSProperties
+          }
+        >
+          <span />
+        </span>
+      ))}
     </div>
+  );
+}
+
+const REACTION_MS = 1_400;
+
+/**
+ * The hero's "Pause holiday animations" control (WCAG 2.2.2), plus the tap
+ * and click reactions on the homepage's seasonal pieces (`data-cw-tap`: the
+ * light strands pluck, the Santa tooth waves, the ornament swings). Hidden,
+ * and inert, under reduced motion and Save-Data, where nothing loops.
+ */
+export function SeasonControls({ className = "" }: { readonly className?: string }) {
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!seasonIsOn()) return;
+    // React can reset <html> after a hydration error: re-read the choice.
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(SEASON_PAUSE_KEY);
+    } catch {
+      // Storage is blocked: run, but the toggle still works for this page.
+    }
+    const root = document.documentElement;
+    if (stored === "paused" && root.getAttribute(SEASON_MOTION_ATTRIBUTE) !== "still") {
+      root.setAttribute(SEASON_MOTION_ATTRIBUTE, "paused");
+    }
+    setPaused(seasonalLoopsPaused());
+
+    const timers = new Map<Element, number>();
+    const onPointerDown = (event: PointerEvent) => {
+      const target = (event.target as Element | null)?.closest?.("[data-cw-tap]");
+      if (!target || !seasonalMotionAllowed()) return;
+      if (root.getAttribute(SEASON_MOTION_ATTRIBUTE) === "still") return;
+      window.clearTimeout(timers.get(target));
+      target.removeAttribute("data-cw-react");
+      // Restart the CSS reaction even mid-swing.
+      void (target as HTMLElement).offsetWidth;
+      target.setAttribute("data-cw-react", "");
+      timers.set(
+        target,
+        window.setTimeout(() => target.removeAttribute("data-cw-react"), REACTION_MS),
+      );
+    };
+    document.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  const toggle = () => {
+    const next = !paused;
+    const root = document.documentElement;
+    if (next) root.setAttribute(SEASON_MOTION_ATTRIBUTE, "paused");
+    else if (root.getAttribute(SEASON_MOTION_ATTRIBUTE) === "paused") root.removeAttribute(SEASON_MOTION_ATTRIBUTE);
+    try {
+      if (next) window.localStorage.setItem(SEASON_PAUSE_KEY, "paused");
+      else window.localStorage.removeItem(SEASON_PAUSE_KEY);
+    } catch {
+      // Best effort only: the choice still applies to this page.
+    }
+    setPaused(next);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={paused}
+      aria-label="Pause holiday animations"
+      title={paused ? "Resume holiday animations" : "Pause holiday animations"}
+      className={`cw-season-only cw-pause ${className}`}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="cw-pause-flake">
+        <path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M12 6 9.8 4M12 6l2.2-2M12 18l-2.2 2M12 18l2.2 2" />
+      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="cw-pause-play">
+        <path d="M8.5 6.2v11.6L18 12Z" />
+      </svg>
+    </button>
   );
 }

@@ -19,10 +19,10 @@ const sections: readonly LegalSection[] = [
     title: "What these texts are for",
     content: (
       <p>
-        {SMS_BRAND_NAME} may send text messages about appointment reminders and a
-        short post-visit request for a review. These messages are about your
-        visits with our Palo Alto office. They are not used for advertising
-        unrelated products or services.
+        {SMS_BRAND_NAME} offers adults who visit our Palo Alto office one optional text inviting
+        an honest Google review. To opt in, check the box and sign and date
+        the paper form at checkout. The office keeps your signed form.{" "}
+        <a href="/forms/review-text-permission.pdf">View the blank permission form (PDF)</a>.
       </p>
     ),
   },
@@ -31,7 +31,7 @@ const sections: readonly LegalSection[] = [
     title: "How often we text, and rates",
     content: (
       <p>
-        Message frequency varies. Message and data rates may apply, depending on
+        One review invitation. Message and data rates may apply, depending on
         your mobile carrier and plan.
       </p>
     ),
@@ -102,7 +102,7 @@ const SmsTerms = () => (
     meta={null}
     sections={sections}
     contactTitle="Questions about texts"
-    contactIntro="If you have questions about these SMS Terms or need help with visit texts, please contact us:"
+    contactIntro="If you have questions about these SMS Terms or need help with a review invitation, please contact us:"
   />
 );
 

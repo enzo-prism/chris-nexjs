@@ -1078,8 +1078,9 @@ svg.lucide {
   stroke-width: 1.5;
 }
 
+
 /* ==========================================================================
-   Seasonal layer (November: Thanksgiving). See AGENTS.md "Seasonal layer".
+   Seasonal layer (December: Christmas). See AGENTS.md "Seasonal layer".
    Everything here is keyed off <html data-cw-season>, which the inline head
    script in shared/seasonal.ts sets before first paint, so none of it
    renders out of season. Decorative art only: no layout shift, transform /
@@ -1089,7 +1090,7 @@ svg.lucide {
    ========================================================================== */
 :root {
   /* Reserved for seasonal art, never for UI, text, or CTAs. */
-  --cw-harvest-glow: #fbe6b3;
+  --cw-candle-glow: #fbe6b3;
   --cw-season-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1101,29 +1102,35 @@ svg.lucide {
   aspect-ratio: 1;
   background: center / contain no-repeat;
 }
-.cw-art-leaf {
-  background-image: url("/seasonal/thanksgiving-2026/leaf.svg");
+.cw-art-holly {
+  background-image: url("/seasonal/christmas-2026/holly.svg");
 }
-.cw-art-leaf-gold {
-  background-image: url("/seasonal/thanksgiving-2026/leaf-gold.svg");
+.cw-art-snowflake {
+  background-image: url("/seasonal/christmas-2026/snowflake.svg");
 }
-.cw-art-oak {
-  aspect-ratio: 32 / 48;
-  background-image: url("/seasonal/thanksgiving-2026/oak-leaf.svg");
+.cw-art-star {
+  background-image: url("/seasonal/christmas-2026/star.svg");
 }
-.cw-art-acorn {
+.cw-art-gift {
+  background-image: url("/seasonal/christmas-2026/gift.svg");
+}
+.cw-art-gift-green {
+  background-image: url("/seasonal/christmas-2026/gift-green.svg");
+}
+.cw-art-pinecone {
   aspect-ratio: 24 / 32;
-  background-image: url("/seasonal/thanksgiving-2026/acorn.svg");
+  background-image: url("/seasonal/christmas-2026/pinecone.svg");
 }
-.cw-art-pumpkin {
-  aspect-ratio: 48 / 44;
-  background-image: url("/seasonal/thanksgiving-2026/pumpkin.svg");
+.cw-art-snowman {
+  aspect-ratio: 40 / 52;
+  background-image: url("/seasonal/christmas-2026/snowman.svg");
 }
-.cw-art-turkey {
-  background-image: url("/seasonal/thanksgiving-2026/turkey-tooth.svg");
+.cw-art-santa {
+  background-image: url("/seasonal/christmas-2026/santa-tooth.svg");
 }
-.cw-art-sprig {
-  background-image: url("/seasonal/thanksgiving-2026/sprig.svg");
+.cw-art-bauble {
+  aspect-ratio: 40 / 72;
+  background-image: url("/seasonal/christmas-2026/bauble.svg");
 }
 
 .cw-season-only {
@@ -1133,38 +1140,20 @@ html[data-cw-season] .cw-season-only {
   display: block;
 }
 
-/* Homepage hero: a low, golden afternoon wash (copy stays on cream). */
+/* Homepage hero: a frosty winter morning with a warm glow behind the photo
+   (copy stays on cream). */
 html[data-cw-season] .cw-hero-tint {
-  background-color: #f8efe1;
+  background-color: #f4f4ef;
   background-image:
-    radial-gradient(42rem 22rem at 80% 16%, rgba(235, 197, 107, 0.28), transparent 62%),
-    radial-gradient(36rem 22rem at 0% 100%, rgba(224, 138, 46, 0.12), transparent 60%),
-    linear-gradient(180deg, #f5e8d5 0%, #f8f4ec 72%);
+    radial-gradient(42rem 22rem at 80% 16%, rgba(235, 197, 107, 0.24), transparent 62%),
+    radial-gradient(34rem 24rem at 6% 0%, rgba(184, 214, 228, 0.34), transparent 64%),
+    radial-gradient(36rem 22rem at 0% 100%, rgba(200, 50, 63, 0.06), transparent 60%),
+    linear-gradient(180deg, #eef2f0 0%, #f8f4ec 72%);
 }
 
-/* Hero: autumn leaves tucked behind the photo's top-right corner, swinging
-   in from the corner once. */
-.cw-sprig {
-  transform-origin: 20% 80%;
-  filter: drop-shadow(0 6px 14px rgba(160, 82, 24, 0.22));
-}
-html[data-cw-season] .cw-sprig {
-  animation: cw-sprig-in 1.6s 0.2s var(--cw-season-ease) both;
-}
-@keyframes cw-sprig-in {
-  from {
-    opacity: 0;
-    transform: translate(-0.75rem, 1rem) rotate(-14deg) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* "Palo Alto" gets a harvest-amber underline that draws itself in. */
+/* "Palo Alto" gets a candy-cane ribbon that draws itself in. */
 .cw-underline {
-  background: url("/seasonal/thanksgiving-2026/underline.svg") 0 0 / 100% 100% no-repeat;
+  background: url("/seasonal/christmas-2026/underline.svg") 0 0 / 100% 100% no-repeat;
 }
 html[data-cw-season] .cw-underline {
   animation: cw-draw 1.3s 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
@@ -1178,50 +1167,281 @@ html[data-cw-season] .cw-underline {
   }
 }
 
-/* A tooth in turkey feathers waddles out from behind the hero photo and
-   settles (4.6s). */
-.cw-turkey-peek {
-  transform: rotate(-4deg);
-  transform-origin: 50% 100%;
+/* --------------------------------------------------------------------------
+   December arc. The head script sets data-cw-phase (advent | eve | newyear),
+   data-cw-daypart (day | dusk | night) and, for Save-Data or a paused
+   visitor, data-cw-motion (still | paused). Light levels come from these
+   three variables: softer by day, fully lit at dusk and after dark.
+   -------------------------------------------------------------------------- */
+html[data-cw-season] {
+  --cw-halo: 0.6;
+  --cw-pool: 0.3;
+  --cw-glow: 0.16;
 }
-html[data-cw-season] .cw-turkey-peek {
-  animation: cw-turkey-peek 4s 0.6s var(--cw-season-ease) both;
+html[data-cw-season][data-cw-daypart="dusk"] {
+  --cw-halo: 0.85;
+  --cw-pool: 0.62;
+  --cw-glow: 0.7;
 }
-@keyframes cw-turkey-peek {
-  0% {
-    opacity: 0;
-    transform: translateX(2.75rem) rotate(8deg);
-  }
-  25% {
-    opacity: 1;
-    transform: translateX(0) rotate(-7deg);
-  }
-  42% {
-    transform: rotate(5deg);
-  }
-  58% {
-    transform: rotate(-6deg);
-  }
-  74% {
-    transform: rotate(3deg);
-  }
-  100% {
-    opacity: 1;
-    transform: rotate(-4deg);
+html[data-cw-season][data-cw-daypart="night"] {
+  --cw-halo: 1;
+  --cw-pool: 0.85;
+  --cw-glow: 1;
+}
+
+/* A warm glow comes up over the cream hero at dusk and after dark (it sits
+   behind every word, so text contrast is untouched). */
+.cw-hero-glow {
+  background:
+    radial-gradient(44rem 30rem at 76% 26%, rgba(255, 190, 104, 0.34), transparent 66%),
+    radial-gradient(34rem 12rem at 50% 0%, rgba(255, 206, 140, 0.32), transparent 72%);
+  opacity: var(--cw-glow);
+  transition: opacity 3s ease;
+}
+html[data-cw-daypart="dusk"] .cw-hero-glow {
+  background:
+    radial-gradient(42rem 32rem at 76% 28%, rgba(255, 184, 100, 0.4), transparent 66%),
+    radial-gradient(34rem 12rem at 50% 0%, rgba(255, 200, 140, 0.34), transparent 72%),
+    linear-gradient(165deg, rgba(226, 150, 128, 0.14) 0%, transparent 48%);
+}
+html[data-cw-daypart="night"] .cw-hero-glow {
+  background:
+    radial-gradient(40rem 32rem at 76% 30%, rgba(255, 178, 88, 0.46), transparent 66%),
+    radial-gradient(34rem 12rem at 50% 0%, rgba(255, 204, 136, 0.38), transparent 72%),
+    linear-gradient(165deg, rgba(44, 74, 104, 0.12) 0%, transparent 46%),
+    radial-gradient(140% 100% at 50% 30%, transparent 58%, rgba(16, 44, 33, 0.09));
+}
+
+/* Phones and tablets: the photo sits below the copy, so the glow follows the
+   light strand along the top and pools around the photo instead. */
+@media (max-width: 1023px) {
+  .cw-hero-glow,
+  html[data-cw-daypart] .cw-hero-glow {
+    background:
+      radial-gradient(28rem 9rem at 50% 0%, rgba(255, 200, 128, 0.36), transparent 72%),
+      radial-gradient(30rem 22rem at 50% 100%, rgba(255, 186, 100, 0.3), transparent 70%);
   }
 }
 
-/* The hero turkey-tooth has a note on hover (desktop). */
-.cw-turkey-note {
+/* Dusk and night on the photo: a gentle fall-off toward the lower corners so
+   the garland reads as the light source (the face stays fully lit). */
+.cw-photo-evening {
+  background: radial-gradient(120% 90% at 50% 18%, transparent 52%, rgba(8, 22, 34, 0.42));
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+html[data-cw-daypart="dusk"] .cw-photo-evening {
+  opacity: 0.55;
+}
+html[data-cw-daypart="night"] .cw-photo-evening {
+  opacity: 1;
+}
+html[data-cw-daypart="night"] .cw-garland .cw-bulb-halo {
+  width: 760%;
+}
+
+/* Bulbs (hero garland and phone strand): a socket, a coloured glass body
+   with a hot core and a specular glint (light from the top left), and a
+   pre-rendered additive halo. Nothing here uses a live blur. */
+.cw-bulb {
+  position: absolute;
+  width: clamp(7px, 1.8%, 12px);
+  aspect-ratio: 10 / 17;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+}
+.cw-bulb-warm {
+  --c: #ffcf72;
+  --hot: #fffbea;
+  --deep: #b7792a;
+  --glow: rgba(255, 210, 130, 0.78);
+}
+.cw-bulb-red {
+  --c: #ff4d5c;
+  --hot: #ffe1da;
+  --deep: #7d1424;
+  --glow: rgba(255, 84, 96, 0.72);
+}
+.cw-bulb-gold {
+  --c: #ffbd38;
+  --hot: #fff3c8;
+  --deep: #9a6410;
+  --glow: rgba(255, 190, 70, 0.74);
+}
+.cw-bulb-green {
+  --c: #35cf86;
+  --hot: #e2ffef;
+  --deep: #0f5c3b;
+  --glow: rgba(70, 226, 146, 0.6);
+}
+.cw-bulb::before {
+  content: "";
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  top: 0;
+  height: 28%;
+  border-radius: 1.5px;
+  background: linear-gradient(90deg, #6d5a36, #2b2214 70%);
+}
+.cw-bulb-glass,
+.cw-bulb-halo {
+  position: absolute;
+  pointer-events: none;
+}
+.cw-bulb-glass {
+  left: 0;
+  right: 0;
+  top: 22%;
+  bottom: 0;
+  border-radius: 46% 46% 50% 50% / 36% 36% 64% 64%;
+  background: radial-gradient(ellipse 70% 60% at 46% 62%, var(--c), var(--deep) 100%);
+  box-shadow: 0 1px 1.5px rgba(8, 24, 18, 0.35);
+}
+/* the lit core */
+.cw-bulb-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 62% 56% at 46% 64%, var(--hot) 0 20%, var(--c) 62%, transparent 100%);
+}
+/* specular glint */
+.cw-bulb-glass::after {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 14%;
+  width: 22%;
+  height: 34%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  rotate: 18deg;
+}
+.cw-bulb-halo {
+  left: 50%;
+  top: 64%;
+  width: 640%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: var(--cw-halo);
+  mix-blend-mode: screen;
+  transition: opacity 3s ease;
+}
+.cw-bulb-halo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0, rgba(255, 255, 255, 0) 64%);
+}
+
+.cw-garland .cw-bulb {
+  width: clamp(8px, 2.25%, 15px);
+}
+
+/* Hero garland: hung from the photo's top corners (the SVG's rope meets the
+   photo's top edge 23% down its box). */
+.cw-garland-box {
+  translate: 0 -23%;
+}
+.cw-garland {
+  position: relative;
+  aspect-ratio: 600 / 130;
+  pointer-events: auto;
+  transform-origin: 50% 20%;
+}
+.cw-garland-art {
+  position: absolute;
+  inset: 0;
+  background: url("/seasonal/christmas-2026/garland.svg") 0 0 / 100% 100% no-repeat;
+}
+/* faint pools of light from the bulbs, on the photo */
+.cw-pools {
+  background:
+    linear-gradient(180deg, rgba(255, 206, 140, 0.16), transparent 42%),
+    radial-gradient(12% 20% at 9% 13%, rgba(255, 210, 130, 0.6), transparent 72%),
+    radial-gradient(12% 20% at 17.6% 18%, rgba(255, 84, 96, 0.5), transparent 72%),
+    radial-gradient(12% 20% at 26.2% 19%, rgba(255, 190, 70, 0.55), transparent 72%),
+    radial-gradient(12% 20% at 34.7% 16%, rgba(70, 226, 146, 0.4), transparent 72%),
+    radial-gradient(12% 20% at 43.3% 9%, rgba(255, 210, 130, 0.5), transparent 72%),
+    radial-gradient(12% 20% at 56.7% 9%, rgba(255, 84, 96, 0.45), transparent 72%),
+    radial-gradient(12% 20% at 65.3% 16%, rgba(255, 190, 70, 0.55), transparent 72%),
+    radial-gradient(12% 20% at 73.9% 19%, rgba(255, 210, 130, 0.6), transparent 72%),
+    radial-gradient(12% 20% at 82.4% 18%, rgba(70, 226, 146, 0.4), transparent 72%),
+    radial-gradient(12% 20% at 91% 13%, rgba(255, 84, 96, 0.5), transparent 72%);
+  mix-blend-mode: screen;
+  opacity: var(--cw-pool);
+  transition: opacity 3s ease;
+}
+/* Christmas Eve and Day: a gold star tops the garland. */
+.cw-tree-star {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: -7%;
+  width: 8.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url("/seasonal/christmas-2026/tree-star.svg") center / contain no-repeat;
+}
+.cw-tree-star::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 150, 0.85) 0, rgba(255, 200, 90, 0.3) 30%, transparent 64%);
+  mix-blend-mode: screen;
+  z-index: -1;
+  opacity: var(--cw-halo);
+}
+html[data-cw-phase="eve"] .cw-tree-star {
+  display: block;
+}
+
+/* Phones and tablets: a light strand inside the hero's top padding. */
+.cw-strand {
+  position: relative;
+  height: 1.5rem;
+  pointer-events: auto;
+  background: url("/seasonal/christmas-2026/strand.svg") 0 0 / 100% 100% no-repeat;
+}
+.cw-strand .cw-bulb {
+  width: 7px;
+}
+.cw-strand .cw-bulb-halo {
+  width: 520%;
+  mix-blend-mode: normal;
+  opacity: calc(var(--cw-halo) * 0.55);
+}
+@media (min-width: 640px) {
+  .cw-strand {
+    height: 2.15rem;
+  }
+  .cw-strand .cw-bulb {
+    width: 9px;
+  }
+}
+
+/* The Santa tooth (hero): peeks up once, then breathes; tap or hover for a
+   hop and (desktop) a note. */
+.cw-mascot {
+  display: block;
   position: relative;
   pointer-events: auto;
+  transform-origin: 50% 100%;
 }
-.cw-turkey-note::after {
-  content: "Gobble, then floss!";
+.cw-mascot-peek {
+  transform-origin: 50% 100%;
+  rotate: -3deg;
+}
+.cw-mascot-note::after {
+  content: "Ho ho ho\2026 now floss!";
   position: absolute;
   bottom: 100%;
   left: 50%;
-  translate: -50% -6px;
+  translate: -50% -4px;
   white-space: nowrap;
   border-radius: 999px;
   background: #14231d;
@@ -1234,128 +1454,492 @@ html[data-cw-season] .cw-turkey-peek {
     opacity 0.2s ease,
     transform 0.2s ease;
 }
-.cw-turkey-note:hover::after {
+.cw-mascot-note[data-cw-react]::after {
   opacity: 1;
   transform: none;
 }
+@media (hover: hover) {
+  .cw-mascot-note:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* phones: the note would sit over the greeting, so the tooth only hops */
+.cw-mascot-note-left::after {
+  content: none;
+}
 
-/* Leaves letting go of the sprig, once per session, under 5s. Each leaf
-   sways on its own axis (the svg) while the box carries it down. */
-.cw-leaf {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  width: var(--size);
+/* Layered snow over the hero: far (tiny, slow, faint), mid, and near (large
+   soft sprites, faster, drifting). Every flake rides a full-height column so
+   translateY(100%) is the layer's height. Cool rims keep it legible on the
+   cream; over the photo it reads as plain white. */
+.cw-snow {
   opacity: 0;
-  filter: drop-shadow(0 2px 3px rgba(90, 45, 14, 0.25));
-  animation: var(--fall) var(--duration) var(--delay) cubic-bezier(0.45, 0, 0.55, 1) both;
 }
-.cw-leaf svg {
+.cw-flake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+}
+.cw-flake > span {
   display: block;
-  width: 100%;
-  height: auto;
-  animation: cw-leaf-sway 0.9s ease-in-out var(--delay) 4 alternate;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  translate: 0 calc(var(--size) * -1.5);
 }
-@keyframes cw-leaf-sway {
+.cw-flake-far > span {
+  background: radial-gradient(circle, #fff 0 40%, rgba(132, 166, 186, 0.9) 56%, transparent 72%);
+  opacity: 0.6;
+}
+.cw-flake-mid > span {
+  background: radial-gradient(circle, #fff 0 42%, rgba(140, 172, 192, 0.85) 58%, transparent 72%);
+  opacity: 0.9;
+}
+.cw-flake-mid:nth-child(3n) > span {
+  border-radius: 0;
+  background: url("/seasonal/christmas-2026/snowflake.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 1px rgba(46, 86, 110, 0.75));
+  width: calc(var(--size) * 1.7);
+  height: calc(var(--size) * 1.7);
+}
+.cw-flake-near > span {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.98) 0 26%,
+    rgba(240, 247, 251, 0.8) 42%,
+    rgba(150, 182, 200, 0.42) 56%,
+    transparent 70%
+  );
+  opacity: 0.95;
+}
+/* New Year week: the nearest flakes become gold glints and the crystals
+   gold stars. */
+html[data-cw-phase="newyear"] .cw-flake-near > span {
+  border-radius: 1.5px;
+  width: calc(var(--size) * 0.5);
+  height: calc(var(--size) * 0.8);
+  background: linear-gradient(135deg, #fff6d6, #e9bf5c 45%, #a8741f);
+  box-shadow: 0 0 6px rgba(255, 210, 120, 0.55);
+}
+html[data-cw-phase="newyear"] .cw-flake-mid:nth-child(3n) > span {
+  background-image: url("/seasonal/christmas-2026/star.svg");
+  filter: drop-shadow(0 0 2px rgba(168, 116, 31, 0.5));
+}
+
+/* Greeting chip: "Merry Christmas" set in the display serif with a foil
+   finish and one slow highlight sweep. Every colour stays at AA on the
+   chip. New Year week swaps to a gold chip and greeting. */
+.cw-greeting {
+  border-color: rgba(163, 48, 63, 0.25);
+  background: #fbedee;
+  color: #8e1b2b;
+}
+.cw-greet-newyear {
+  display: none;
+}
+html[data-cw-phase="newyear"] .cw-greet-newyear {
+  display: inline;
+}
+html[data-cw-phase="newyear"] .cw-greet-christmas {
+  display: none;
+}
+.cw-foil {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.14em;
+  line-height: 1;
+  color: #8e1b2b;
+  background: linear-gradient(100deg, #74101f 0%, #a62a3b 46%, #8e1b2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cw-foil-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, #b8303f, #d9545f 50%, #b8303f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  clip-path: inset(0 100% 0 0);
+}
+.cw-greeting-spark {
+  display: none;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  margin-left: -0.2rem;
+  background: url("/seasonal/christmas-2026/tree-star.svg") center / contain no-repeat;
+}
+html[data-cw-phase="eve"] .cw-greeting-spark {
+  display: inline-block;
+}
+html[data-cw-phase="newyear"] .cw-greeting {
+  border-color: rgba(168, 116, 31, 0.35);
+  background: #fbf4e2;
+  color: #6b4610;
+}
+html[data-cw-phase="newyear"] .cw-greeting-holly {
+  background-image: url("/seasonal/christmas-2026/tree-star.svg");
+  scale: 0.82;
+}
+html[data-cw-phase="newyear"] .cw-foil {
+  color: #6b4610;
+  background-image: linear-gradient(100deg, #5e3c0b 0%, #8a5d15 46%, #6b4610 100%);
+}
+html[data-cw-phase="newyear"] .cw-foil-sheen {
+  background-image: linear-gradient(100deg, #8a5d15, #a8741f 50%, #8a5d15);
+}
+
+/* The pause control: a small frosted snowflake button in the redwood band's
+   corner. Real <button>, aria-pressed, visible focus ring. Gone (with every
+   loop) under reduced motion and Save-Data. */
+html[data-cw-season] .cw-pause {
+  display: grid;
+}
+.cw-pause {
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 134, 47, 0.5);
+  background: rgba(253, 251, 247, 0.9);
+  color: #164a36;
+  box-shadow: 0 8px 18px -10px rgba(11, 42, 33, 0.55);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.cw-pause:hover {
+  background: #fff;
+  border-color: rgba(185, 134, 47, 0.85);
+}
+.cw-pause:focus-visible {
+  outline: 2px solid #1f5a45;
+  outline-offset: 3px;
+}
+.cw-pause svg {
+  grid-area: 1 / 1;
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.cw-pause-flake {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.cw-pause-play {
+  fill: currentColor;
+  opacity: 0;
+}
+.cw-pause[aria-pressed="true"] .cw-pause-flake {
+  opacity: 0;
+}
+.cw-pause[aria-pressed="true"] .cw-pause-play {
+  opacity: 1;
+}
+html[data-cw-motion="still"] .cw-pause {
+  display: none;
+}
+
+/* ---- Motion (only when the visitor allows it) ----------------------------
+   Reveal choreography on load, all one-off and done by 4.6s: the garland
+   drops in (0.1s), the bulbs switch on left to right (0.5-1.8s), light pools
+   and the warm glow follow, the tooth peeks up (1.1s), the greeting's foil
+   catches the light once (1.6s). Then the loops (snow, twinkle, breathing
+   tooth) run until paused. Christmas Eve adds a bulb chase and the star
+   igniting, once per session. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-garland {
+    animation: cw-garland-in 1.1s 0.1s var(--cw-season-ease) both;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-strand {
+    animation: cw-fade-in 0.8s 0.1s ease-out both;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-bulb-glass::before,
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-bulb-halo::before {
+    animation:
+      cw-bulb-on 0.45s ease-out calc(0.5s + var(--i) * 0.13s) both,
+      cw-twinkle 2.9s ease-in-out calc(2.6s + var(--i) * 0.37s) infinite alternate;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-bulb:nth-child(3n) .cw-bulb-halo::before,
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-bulb:nth-child(3n) .cw-bulb-glass::before {
+    animation-duration: 0.45s, 3.6s;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-pools {
+    animation: cw-fade-in 1.4s 1.2s ease-out both;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-mascot-peek {
+    animation:
+      cw-mascot-rise 1.7s 1.1s var(--cw-season-ease) both,
+      cw-mascot-breathe 3.4s ease-in-out 3s infinite alternate;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-foil-sheen {
+    animation: cw-sheen 1.5s 1.7s ease-in-out both;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-greeting-spark {
+    animation: cw-twinkle 1.6s ease-in-out 1s infinite alternate;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-snow {
+    animation: cw-fade-in 1.8s 0.3s ease-out both;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-flake {
+    animation: cw-fall var(--duration) linear var(--delay) infinite;
+  }
+  html[data-cw-season]:not([data-cw-motion="still"]) .cw-flake > span {
+    animation: cw-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+  }
+
+  /* Christmas Eve moment (once per session, homepage): the bulbs chase
+     twice, then the star ignites (done by 4.2s). */
+  html[data-cw-moment="eve"]:not([data-cw-motion="still"]) .cw-bulb-glass::before,
+  html[data-cw-moment="eve"]:not([data-cw-motion="still"]) .cw-bulb-halo::before {
+    animation:
+      cw-bulb-on 0.45s ease-out calc(0.4s + var(--i) * 0.08s) both,
+      cw-chase 0.3s ease-in-out calc(1.4s + var(--i) * 0.11s) 4 alternate,
+      cw-twinkle 2.9s ease-in-out calc(4.4s + var(--i) * 0.37s) infinite alternate;
+  }
+  html[data-cw-moment="eve"]:not([data-cw-motion="still"]) .cw-tree-star {
+    animation: cw-star-ignite 1.3s 2.7s var(--cw-season-ease) both;
+  }
+  html[data-cw-moment="eve"]:not([data-cw-motion="still"]) .cw-tree-star::before {
+    animation: cw-star-burst 1.5s 2.8s ease-out both;
+  }
+
+  /* Tap / click reactions. */
+  [data-cw-tap="pluck"][data-cw-react] .cw-bulb {
+    animation: cw-pluck 1s ease-out calc(var(--i) * 0.05s);
+  }
+  .cw-mascot[data-cw-react] {
+    animation: cw-hop 0.9s var(--cw-season-ease);
+  }
+  .cw-ornament[data-cw-react] > .cw-art {
+    animation: cw-swing 1.3s ease-out;
+  }
+
+  /* Paused by the visitor, or off screen / hidden tab: freeze the loops
+     only, so the one-off reveals always finish lit. */
+  html[data-cw-season][data-cw-motion="paused"] .cw-bulb-glass::before,
+  html[data-cw-season][data-cw-motion="paused"] .cw-bulb-halo::before,
+  html[data-cw-season][data-cw-motion="paused"] .cw-mascot-peek {
+    animation-play-state: running, paused;
+  }
+  html[data-cw-moment="eve"][data-cw-motion="paused"] .cw-bulb-glass::before,
+  html[data-cw-moment="eve"][data-cw-motion="paused"] .cw-bulb-halo::before {
+    animation-play-state: running, running, paused;
+  }
+  html[data-cw-season][data-cw-motion="paused"] .cw-flake,
+  html[data-cw-season][data-cw-motion="paused"] .cw-flake > span,
+  html[data-cw-season][data-cw-motion="paused"] .cw-greeting-spark,
+  html[data-cw-season] .cw-snow[data-idle] .cw-flake,
+  html[data-cw-season] .cw-snow[data-idle] .cw-flake > span {
+    animation-play-state: paused;
+  }
+}
+@keyframes cw-fade-in {
   from {
-    transform: rotate(-28deg);
+    opacity: 0;
   }
   to {
-    transform: rotate(32deg);
+    opacity: 1;
   }
 }
-@keyframes cw-leaf-fall-a {
+@keyframes cw-garland-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cw-bulb-on {
+  from {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cw-twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes cw-chase {
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes cw-mascot-rise {
   0% {
     opacity: 0;
-    transform: translate(0, 0);
+    transform: translateY(55%) rotate(6deg);
   }
-  10% {
+  55% {
     opacity: 1;
+    transform: translateY(-7%) rotate(-5deg);
   }
-  35% {
-    transform: translate(-2.5rem, 4rem);
-  }
-  65% {
-    transform: translate(-0.5rem, 9rem);
-  }
-  85% {
-    opacity: 1;
+  78% {
+    transform: translateY(2%) rotate(3deg);
   }
   100% {
-    opacity: 0;
-    transform: translate(-4rem, 14rem);
+    opacity: 1;
+    transform: none;
   }
 }
-@keyframes cw-leaf-fall-b {
+@keyframes cw-mascot-breathe {
+  to {
+    transform: rotate(3deg) scaleY(0.985);
+  }
+}
+@keyframes cw-sheen {
+  from {
+    clip-path: inset(0 100% 0 -30%);
+  }
+  to {
+    clip-path: inset(0 -30% 0 100%);
+  }
+}
+@keyframes cw-fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes cw-sway {
+  from {
+    transform: translateX(calc(var(--drift) * -0.5)) rotate(-28deg);
+  }
+  to {
+    transform: translateX(calc(var(--drift) * 0.5)) rotate(32deg);
+  }
+}
+@keyframes cw-star-ignite {
   0% {
     opacity: 0;
-    transform: translate(0, 0);
+    transform: scale(0.2) rotate(-40deg);
   }
-  10% {
-    opacity: 0.95;
+  60% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cw-star-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
   }
   40% {
-    transform: translate(1.5rem, 4.5rem);
-  }
-  70% {
-    transform: translate(-1.5rem, 9.5rem);
-  }
-  85% {
-    opacity: 0.95;
+    opacity: 1;
+    transform: scale(1.5);
   }
   100% {
-    opacity: 0;
-    transform: translate(0.5rem, 13rem);
+    opacity: var(--cw-halo);
+    transform: none;
   }
 }
-@keyframes cw-leaf-fall-c {
+@keyframes cw-pluck {
   0% {
-    opacity: 0;
-    transform: translate(0, 0);
+    transform: none;
   }
-  10% {
-    opacity: 0.9;
+  18% {
+    transform: rotate(16deg);
   }
-  35% {
-    transform: translate(-3.5rem, 3rem);
+  42% {
+    transform: rotate(-11deg);
   }
-  70% {
-    transform: translate(-6rem, 7.5rem);
+  66% {
+    transform: rotate(6deg);
   }
-  85% {
-    opacity: 0.9;
+  84% {
+    transform: rotate(-2deg);
   }
   100% {
-    opacity: 0;
-    transform: translate(-9rem, 11rem);
+    transform: none;
+  }
+}
+@keyframes cw-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-14%) rotate(-7deg);
+  }
+  55% {
+    transform: translateY(0) rotate(6deg);
+  }
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes cw-swing {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  68% {
+    transform: rotate(5deg);
+  }
+  86% {
+    transform: rotate(-2deg);
   }
 }
 
-/* "Ready when you are" band: a sprig and scattered leaves that rustle when
-   the band scrolls into view (4 x 0.9s + up to 1.1s delay, ending at rest). */
-.cw-band-sprig {
+/* "Ready when you are" band: a holly sprig, snowflakes, and gold stars that
+   twinkle when the band scrolls into view (4 x 0.9s + up to 1.1s delay,
+   ending at rest). */
+.cw-band-holly {
   filter: drop-shadow(0 0 12px rgba(235, 197, 107, 0.3));
 }
-.cw-band-leaf {
+.cw-band-sparkle {
   position: absolute;
   opacity: 0.85;
 }
-.cw-fall[data-play] .cw-band-leaf {
-  animation: cw-rustle 0.9s ease-in-out 4 alternate;
+.cw-sparkle[data-play] .cw-band-sparkle {
+  animation: cw-twinkle 0.9s ease-in-out 4 alternate;
 }
-@keyframes cw-rustle {
+@keyframes cw-twinkle {
   to {
-    transform: translateY(3px) rotate(14deg);
+    opacity: 0.35;
+    transform: scale(0.82);
   }
 }
 
 /* Footer greeting (every default-chrome page): drawn entirely in CSS so the
-   shared footer chunk gains no JS. A pumpkin, a maple leaf, and an acorn sit
+   shared footer chunk gains no JS. A gift, a gold star, and a snowflake sit
    in the left padding; the text is generated content. */
 html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
   --cw-gutter: max(1rem, calc((100% - 72rem) / 2 + 1rem));
-  content: "Happy Thanksgiving from Dr. Wong and the team. Thank you for trusting us with your smile.";
+  content: "Merry Christmas and happy holidays from Dr. Wong and the team. Wishing you a bright, healthy new year.";
   display: block;
   padding: 1.6rem var(--cw-gutter) 1.4rem calc(var(--cw-gutter) + 7.25rem);
   border-bottom: 1px solid rgb(255 255 255 / 0.15);
@@ -1363,16 +1947,25 @@ html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
   line-height: 1.5;
   color: rgb(255 255 255 / 0.85);
   background-image:
-    url("/seasonal/thanksgiving-2026/pumpkin.svg"),
-    url("/seasonal/thanksgiving-2026/leaf.svg"),
-    url("/seasonal/thanksgiving-2026/acorn.svg");
+    url("/seasonal/christmas-2026/gift.svg"),
+    url("/seasonal/christmas-2026/tree-star.svg"),
+    url("/seasonal/christmas-2026/snowflake.svg"),
+    radial-gradient(4.2rem 2.4rem at calc(var(--cw-gutter) + 1.9rem) calc(100% - 2.3rem), rgba(255, 210, 128, 0.3), rgba(255, 210, 128, 0));
   background-repeat: no-repeat;
-  background-size: 2.5rem auto, 2.1rem auto, 1.3rem auto;
+  background-size: 2.4rem auto, 1.7rem auto, 1.35rem auto, 100% 100%;
   background-position:
-    var(--cw-gutter) calc(100% - 1.2rem),
-    calc(var(--cw-gutter) + 2.7rem) calc(100% - 1.35rem),
-    calc(var(--cw-gutter) + 5.1rem) calc(100% - 1.2rem);
+    var(--cw-gutter) calc(100% - 1.15rem),
+    calc(var(--cw-gutter) + 2.75rem) calc(100% - 1.5rem),
+    calc(var(--cw-gutter) + 4.85rem) calc(100% - 1.3rem),
+    0 0;
   min-height: 4.6rem;
+}
+/* The greeting follows the December arc (CSS only: the footer ships no JS). */
+html[data-cw-season][data-cw-phase="eve"] .cw-season-footer:not([data-cw-quiet])::before {
+  content: "Merry Christmas from Dr. Wong and the team. Wishing you a peaceful holiday and a bright, healthy new year.";
+}
+html[data-cw-season][data-cw-phase="newyear"] .cw-season-footer:not([data-cw-quiet])::before {
+  content: "Happy New Year from Dr. Wong and the team. Wishing you a bright, healthy year ahead.";
 }
 @media (min-width: 640px) {
   html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
@@ -1385,7 +1978,67 @@ html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
   }
 }
 
-/* Feast-tips art hops once when the band scrolls into view, and wobbles on
+/* Holiday-tips band: a string of lit bulbs along the top over a still, snowy
+   night. Each bulb has a pre-rendered halo (two tiles, odd and even bulbs)
+   that switches on when the band scrolls into view, then twinkles out of
+   step until paused; a faint warm pool of light falls on the band below. */
+html[data-cw-season] .cw-snowfield {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.4) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.45) 0 0.8px, transparent 1.4px);
+  background-size: 90px 70px, 130px 110px, 60px 80px;
+  opacity: 0.55;
+}
+.cw-lights-pool {
+  background:
+    radial-gradient(70% 100% at 50% 0%, rgba(255, 206, 128, 0.16), transparent 72%),
+    linear-gradient(180deg, rgba(255, 196, 120, 0.1), transparent 80%);
+  mix-blend-mode: screen;
+  opacity: calc(0.5 + var(--cw-halo, 0.6) * 0.5);
+}
+.cw-lights::before,
+.cw-lights::after,
+.cw-lights-b {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: 50% 0;
+  background-size: 120px 40px;
+  background-repeat: repeat-x;
+}
+.cw-lights::before {
+  background-image: url("/seasonal/christmas-2026/lights-glow.svg");
+}
+.cw-lights-b {
+  background-image: url("/seasonal/christmas-2026/lights-glow-b.svg");
+}
+.cw-lights::before,
+.cw-lights-b {
+  mix-blend-mode: screen;
+  opacity: calc(0.55 + var(--cw-halo, 0.6) * 0.45);
+}
+.cw-lights::after {
+  background-image: url("/seasonal/christmas-2026/lights.svg");
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-cw-motion="still"]) .cw-table[data-play] .cw-lights::before,
+  html:not([data-cw-motion="still"]) .cw-table[data-play] .cw-lights-b {
+    animation:
+      cw-bulb-on 0.6s ease-out both,
+      cw-twinkle 2.4s ease-in-out 1.2s infinite alternate;
+  }
+  html:not([data-cw-motion="still"]) .cw-table[data-play] .cw-lights-b {
+    animation-delay: 0.35s, 2.4s;
+    animation-duration: 0.6s, 2.9s;
+  }
+  html[data-cw-motion="paused"] .cw-table[data-play] .cw-lights::before,
+  html[data-cw-motion="paused"] .cw-table[data-play] .cw-lights-b {
+    animation-play-state: running, paused;
+  }
+}
+
+/* Holiday-tips art hops once when the band scrolls into view, and wobbles on
    hover. */
 .cw-hop {
   transform-origin: 50% 100%;
@@ -1405,7 +2058,7 @@ html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
   }
 }
 
-/* Corner leaf and acorn on review and team cards (not on quiet pages). */
+/* Corner holly on review and team cards (not on quiet pages). */
 html[data-cw-season] main:not([data-cw-quiet]) .cw-card-corner::after {
   content: "";
   position: absolute;
@@ -1413,84 +2066,106 @@ html[data-cw-season] main:not([data-cw-quiet]) .cw-card-corner::after {
   right: 6px;
   width: 40px;
   height: 40px;
-  background: url("/seasonal/thanksgiving-2026/corner.svg") top right / contain no-repeat;
-  opacity: 0.6;
+  background: url("/seasonal/christmas-2026/corner.svg") top right / contain no-repeat;
+  opacity: 0.7;
   pointer-events: none;
 }
 
-/* A harvest at the foot of the hero redwoods: each piece pops up and
-   settles with a small rock (under 2s). */
-.cw-harvest {
-  filter: drop-shadow(0 3px 4px rgba(90, 45, 14, 0.22));
+/* Gifts, a snowman, and pinecones at the foot of the hero redwoods: each
+   piece pops up and settles with a small rock (under 2s). */
+.cw-gift {
+  filter: drop-shadow(0 3px 4px rgba(11, 42, 33, 0.22));
   transform-origin: 50% 100%;
 }
-html[data-cw-season] .cw-harvest {
+html[data-cw-season] .cw-gift {
   animation:
-    cw-harvest-pop 0.7s var(--cw-season-ease) both,
-    cw-harvest-rock 0.5s ease-in-out 0.75s 2 alternate;
+    cw-gift-pop 0.7s var(--cw-season-ease) both,
+    cw-gift-rock 0.5s ease-in-out 0.75s 2 alternate;
 }
-@keyframes cw-harvest-pop {
+@keyframes cw-gift-pop {
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.6);
   }
 }
-@keyframes cw-harvest-rock {
+@keyframes cw-gift-rock {
   to {
     transform: rotate(-5deg);
   }
 }
 
-/* A maple leaf drifts down beside the review ribbon once it scrolls into
-   view (swaying side to side, 3.2s), and turns a little when hovered. */
-.cw-drift-wrap {
-  overflow: visible;
+/* A red ornament is lowered on its thread beside the review ribbon once it
+   scrolls into view, swings to rest (3.4s), and sways when hovered. The box
+   clips at the section's top edge, so it is lowered in from the edge. */
+.cw-ornament-wrap {
+  overflow: hidden;
 }
-.cw-drift {
+.cw-ornament {
   position: relative;
-  margin-top: 0.5rem;
+  width: fit-content;
+  margin-inline: auto;
+  transform-origin: 50% 0;
   /* Hidden until it plays, so it never jumps from rest back to the top. */
   opacity: 0;
-  transform: rotate(-12deg);
+  transform: translateY(-100%);
+}
+.cw-ornament-wrap[data-play] .cw-ornament {
+  animation: cw-ornament-drop 3.4s cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+/* Not tappable until it has been lowered into view. */
+.cw-ornament-wrap:not([data-play]) .cw-ornament {
+  pointer-events: none;
+}
+.cw-ornament > .cw-art {
+  transform-origin: 50% 0;
   transition: transform 0.6s var(--cw-season-ease);
 }
-.cw-drift-wrap[data-play] .cw-drift {
-  animation: cw-drift 3.2s cubic-bezier(0.37, 0, 0.3, 1) both;
-}
 @media (hover: hover) {
-  .cw-drift-wrap[data-play] .cw-drift:hover {
-    animation: none;
-    transform: rotate(16deg) scale(1.08);
+  .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
+    transform: rotate(9deg);
   }
 }
-@keyframes cw-drift {
+@keyframes cw-ornament-drop {
   0% {
     opacity: 0;
-    transform: translate(0, -5rem) rotate(20deg);
+    transform: translateY(-100%) rotate(0deg);
   }
-  12% {
+  10% {
     opacity: 1;
   }
-  30% {
-    transform: translate(-0.9rem, -3.6rem) rotate(-24deg);
+  28% {
+    transform: translateY(5%) rotate(0deg);
   }
-  50% {
-    transform: translate(0.8rem, -2.2rem) rotate(22deg);
+  38% {
+    transform: translateY(0) rotate(9deg);
   }
-  70% {
-    transform: translate(-0.6rem, -0.9rem) rotate(-18deg);
+  52% {
+    transform: rotate(-7deg);
+  }
+  66% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-2.5deg);
   }
   100% {
     opacity: 1;
-    transform: rotate(-12deg);
+    transform: rotate(0deg);
   }
 }
 
-/* 404: a turkey-tooth bobbing in front of a golden afternoon (4.8s total). */
+/* 404: a Santa tooth bobbing in front of a snowy Christmas night (4.8s
+   total). */
 .cw-porthole {
   background:
-    radial-gradient(circle at 70% 26%, var(--cw-harvest-glow) 0 16%, rgba(251, 230, 179, 0.3) 17% 26%, transparent 27%),
-    linear-gradient(180deg, #f2c47a, #c0602a);
+    radial-gradient(circle at 50% 122%, #fff 0 38%, #dcebf2 38.5% 40%, transparent 40.5%),
+    radial-gradient(circle at 24% 22%, #fff 0 1.2px, transparent 2px),
+    radial-gradient(circle at 72% 15%, var(--cw-candle-glow) 0 1.6px, transparent 2.6px),
+    radial-gradient(circle at 84% 40%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 36% 46%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 30%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 15% 58%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+    linear-gradient(180deg, #0c2340, #1f4a6e 70%, #2d6488);
 }
 .cw-float {
   animation: cw-float 2.4s ease-in-out 0.3s 2 alternate both;
@@ -1505,24 +2180,23 @@ html[data-cw-season] .cw-harvest {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html[data-cw-season] .cw-sprig,
-  html[data-cw-season] .cw-turkey-peek,
-  .cw-fall[data-play] .cw-band-leaf,
+  .cw-sparkle[data-play] .cw-band-sparkle,
   .cw-table[data-play] .cw-hop,
   .cw-float,
-  html[data-cw-season] .cw-harvest,
-  .cw-drift-wrap[data-play] .cw-drift {
+  html[data-cw-season] .cw-gift,
+  .cw-ornament-wrap[data-play] .cw-ornament {
     animation: none !important;
   }
   html[data-cw-season] .cw-underline {
     animation: none !important;
     clip-path: none;
   }
-  .cw-drift {
+  .cw-ornament {
     opacity: 1;
+    transform: none;
   }
   .cw-hop:hover,
-  .cw-drift-wrap[data-play] .cw-drift:hover {
+  .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
     transform: none;
   }
 }
