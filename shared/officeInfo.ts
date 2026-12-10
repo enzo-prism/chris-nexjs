@@ -128,6 +128,27 @@ export const officeInfo = {
       validFrom: "2026-11-27",
       validThrough: "2026-11-27",
     },
+    {
+      "@type": "OpeningHoursSpecification",
+      validFrom: "2026-12-18",
+      validThrough: "2026-12-18",
+      opens: "08:00",
+      closes: "13:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      validFrom: "2026-12-21",
+      validThrough: "2026-12-21",
+      opens: "08:00",
+      closes: "17:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      validFrom: "2026-12-22",
+      validThrough: "2027-01-03",
+      opens: "00:00",
+      closes: "00:00",
+    },
   ],
   phone: "(650) 326-6319",
   email: "chrisbwongdds@gmail.com",
@@ -163,6 +184,8 @@ export type HolidayHoursStatus = "closed" | "varies" | "regular";
 export type HolidayHoursEntry = {
   /** Office-local ISO date (YYYY-MM-DD); the source of truth for filtering. */
   date: string;
+  through?: string;
+  announceFrom?: string;
   /** Display label, e.g. "Fri, Jun 19". */
   day: string;
   hours: string;
@@ -179,7 +202,7 @@ export type HolidayHoursEntry = {
  */
 export const holidayHours = {
   active: true,
-  id: "office-hours-thanksgiving-2026",
+  id: "office-hours-winter-2026",
   footerNote:
     "Regular weekly hours apply outside these temporary schedule changes.",
   cta: {
@@ -256,6 +279,29 @@ export const holidayHours = {
       status: "closed",
       badge: "Thanksgiving holiday",
     },
+    {
+      announceFrom: "2026-12-01",
+      date: "2026-12-18",
+      day: "Fri, Dec 18",
+      hours: "8:00 AM - 1:00 PM",
+      status: "varies",
+    },
+    {
+      announceFrom: "2026-12-01",
+      date: "2026-12-21",
+      day: "Mon, Dec 21",
+      hours: "8:00 AM - 5:00 PM",
+      status: "regular",
+    },
+    {
+      announceFrom: "2026-12-01",
+      date: "2026-12-22",
+      through: "2027-01-03",
+      day: "Tue, Dec 22 – Sun, Jan 3",
+      hours: "Closed",
+      status: "closed",
+      badge: "Reopens Monday, January 4",
+    },
   ],
 } as const;
 
@@ -314,7 +360,9 @@ export function resolveHolidayHours(
   const entries = (
     today === null
       ? [...allEntries]
-      : allEntries.filter((entry) => entry.date >= today)
+      : allEntries.filter((entry) =>
+          (entry.through ?? entry.date) >= today && (!entry.announceFrom || entry.announceFrom <= today)
+        )
   ).map((entry) => ({ ...entry }));
 
   if (entries.length === 0) return null;
@@ -325,42 +373,23 @@ export function resolveHolidayHours(
   const hasVaries = limited.length > 0;
 
   const firstDate = entries[0].date;
-  const lastDate = entries[entries.length - 1].date;
+  const lastEntry = entries[entries.length - 1];
+  const lastDate = lastEntry.through ?? lastEntry.date;
+  const firstYear = firstDate.slice(0, 4);
   const year = lastDate.slice(0, 4);
   const dateRange =
     firstDate === lastDate
       ? `${formatMonthDay(firstDate)}, ${year}`
-      : `${formatMonthDay(firstDate)} – ${formatMonthDay(lastDate)}, ${year}`;
+      : `${formatMonthDay(firstDate)}${firstYear === year ? "" : `, ${firstYear}`} – ${formatMonthDay(lastDate)}, ${year}`;
 
-  const limitedPhrase = hasVaries
-    ? `limited office hours ${
-        limited.length >= 2
-          ? `${limited[0].day} through ${limited[limited.length - 1].day}`
-          : `${limited[0].day} (${limited[0].hours})`
-      }`
-    : "";
-  const closedPhrase = hasClosed
-    ? `closed ${joinDayLabels(closed.map((entry) => entry.day))}`
-    : "";
-
-  let shortNotice: string;
-  if (limitedPhrase && closedPhrase) {
-    shortNotice = `The office will have ${limitedPhrase} and be ${closedPhrase}.`;
-  } else if (limitedPhrase) {
-    shortNotice = `The office will have ${limitedPhrase}.`;
-  } else {
-    shortNotice = `The office will be ${closedPhrase}.`;
-  }
-
-  const summary = [
-    hasVaries ? "Hours may vary during this period." : null,
-    hasClosed
-      ? `Closed ${joinDayLabels(closed.map((entry) => entry.day))}.`
-      : null,
-    "Call to confirm availability before visiting.",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const openDates = entries.filter((entry) => entry.status !== "closed");
+  const openNotice = openDates.map((entry) => `${entry.day} (${entry.hours})`).join(" and ");
+  const reopening = closed.find((entry) => entry.through)?.badge;
+  const shortNotice = [
+    openNotice ? `Open ${openNotice}.` : "",
+    hasClosed ? `Closed ${joinDayLabels(closed.map((entry) => entry.day))}.` : "",
+    reopening ? `${reopening}.` : "",
+  ].filter(Boolean).join(" ");
 
   const description = `Our office hours are temporarily different on the dates below.${
     hasClosed ? " The office is fully closed on the highlighted holiday dates." : ""
@@ -374,7 +403,7 @@ export function resolveHolidayHours(
     title: `Temporary Hours: ${dateRange}`,
     description,
     shortNotice,
-    summary,
+    summary: shortNotice,
     footerNote: holidayHours.footerNote,
     cta: { ...holidayHours.cta },
     hasClosed,
