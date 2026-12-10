@@ -567,7 +567,7 @@ const CHANGEFREQ_OVERRIDES: Partial<
 // lastmod — they never appear in a sitemap.
 const REDESIGN_LAUNCH_DATE = "2026-10-16";
 const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
-  "/": "2026-11-25",
+  "/": "2026-12-10",
   "/about": "2026-10-28",
   "/services": "2026-11-25",
   "/preventive-dentistry": "2026-11-25",
@@ -580,8 +580,8 @@ const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
   "/blog": REDESIGN_LAUNCH_DATE,
   "/gallery": "2026-10-26",
   "/office-tour": "2026-10-26",
-  "/contact": "2026-11-25",
-  "/schedule": REDESIGN_LAUNCH_DATE,
+  "/contact": "2026-12-10",
+  "/schedule": "2026-12-10",
   "/invisalign": "2026-11-25",
   "/emergency-dental": "2026-11-25",
   "/teeth-whitening-palo-alto": "2026-11-25",
