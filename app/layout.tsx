@@ -4,6 +4,7 @@ import { getSeoForPath } from "@/lib/seo";
 import VercelAnalytics from "@/components/common/VercelAnalytics";
 import { ReviewStatsProvider } from "@/components/reviews/ReviewStatsProvider";
 import { SeasonScript } from "@/components/seasonal/SeasonScript";
+import { StaleMetadataCleanup } from "@/components/seo/StaleMetadataCleanup";
 import { getGoogleReviewStats } from "../server/googlePlaceReviews";
 import {
   ANALYTICS_CONSENT_EVENT,
@@ -187,6 +188,7 @@ export default async function RootLayout({
         <SeasonScript />
       </head>
       <body className="antialiased">
+        <StaleMetadataCleanup />
         <ReviewStatsProvider value={reviewStats}>{children}</ReviewStatsProvider>
         <VercelAnalytics />
       </body>
