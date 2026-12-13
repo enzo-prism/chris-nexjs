@@ -15,6 +15,9 @@ import {
   analyticsHostAllowlistGuardSnippet,
 } from "@shared/analyticsHosts";
 import "./globals.css";
+// Colocated so its url("./prism-mark.png") resolves; loaded here, not in the
+// component, because tsx contract tests render the footer and cannot load .css.
+import "@/components/layout/prism-signature.css";
 
 // Bound the HTML lifetime even when Places is unavailable during prerendering.
 // Every route must retry the shared snapshot rather than pin a fallback forever.
