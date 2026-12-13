@@ -29,7 +29,9 @@ const METADATA_SELECTOR = [
   'meta[property^="article:"]',
   'link[rel="canonical"]',
   'link[rel="alternate"]',
-].join(",");
+  // react-helmet-async marks the tags it manages with data-rh. Helmet owns
+  // their lifecycle, and Next-hoisted orphans never carry the attribute.
+].map((selector) => `${selector}:not([data-rh])`).join(",");
 
 function isOwnedByReact(node: Element): boolean {
   for (const key in node) {

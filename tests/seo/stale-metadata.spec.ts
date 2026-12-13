@@ -79,3 +79,44 @@ test("/cosmetic-dentistry is listed in the services sitemap", async ({ request }
   const xml = await services.text();
   expect(xml.match(/<loc>https:\/\/www\.chriswongdds\.com\/cosmetic-dentistry<\/loc>/g)).toHaveLength(1);
 });
+
+test("tags managed by react-helmet (data-rh) are never removed", async ({ page }) => {
+  await page.goto("/cosmetic-dentistry");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  // Simulate helmet-managed tags, which React does not own.
+  await page.evaluate(() => {
+    const rss = document.createElement("link");
+    rss.setAttribute("rel", "alternate");
+    rss.setAttribute("type", "application/rss+xml");
+    rss.setAttribute("href", "/rss.xml");
+    rss.setAttribute("data-rh", "true");
+    rss.id = "helmet-rss-probe";
+    document.head.appendChild(rss);
+    const canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    canonical.setAttribute("href", "https://www.chriswongdds.com/cosmetic-dentistry");
+    canonical.setAttribute("data-rh", "true");
+    canonical.id = "helmet-canonical-probe";
+    document.head.appendChild(canonical);
+  });
+  // Force another head mutation so the cleanup runs after the injection.
+  await page.evaluate(() => {
+    const meta = document.createElement("meta");
+    meta.name = "probe-trigger";
+    document.head.appendChild(meta);
+  });
+  await page.waitForTimeout(1000);
+  await expect(page.locator("#helmet-rss-probe")).toHaveCount(1);
+  await expect(page.locator("#helmet-canonical-probe")).toHaveCount(1);
+
+  // Control: an unowned tag without data-rh is still cleaned up.
+  await page.evaluate(() => {
+    const orphan = document.createElement("meta");
+    orphan.name = "description";
+    orphan.content = "orphan probe";
+    orphan.id = "orphan-probe";
+    document.head.appendChild(orphan);
+  });
+  await expect(page.locator("#orphan-probe")).toHaveCount(0);
+});
