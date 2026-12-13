@@ -1,5 +1,6 @@
 "use client";
 
+import PrismSignature from "./PrismSignature";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Instagram, Mail, MapPin, Phone, Star } from "lucide-react";
@@ -83,9 +84,10 @@ const Footer = ({ variant = "default" }: FooterProps) => {
             ))}
           </div>
         </div>
-        <p className="pb-6 text-center text-xs text-ink-muted">
+        <p className="text-center text-xs text-ink-muted">
           &copy; {currentYear} Christopher B. Wong, DDS
         </p>
+        <PrismSignature light />
       </footer>
     );
   }
@@ -269,6 +271,7 @@ const Footer = ({ variant = "default" }: FooterProps) => {
         <p className="mt-4 text-xs text-evergreen-100/55">
           &copy; {currentYear} Christopher B. Wong, DDS · Family &amp; cosmetic dentistry in Palo Alto, CA
         </p>
+        <PrismSignature />
       </div>
     </footer>
   );
