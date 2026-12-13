@@ -82,7 +82,16 @@ const details: Readonly<Record<string, ServiceDetail>> = {
       "Thin porcelain or composite shells that reshape chipped, worn, or uneven front teeth, planned conservatively to keep healthy enamel.",
     bestFor: "Changing the shape, size, or shade of front teeth.",
     intent: "cosmetic",
+    anchor: "dental-veneers",
+  },
+  "/cosmetic-dentistry": {
+    name: "Cosmetic Dentistry",
+    summary:
+      "Compare whitening, bonding, Invisalign and veneers. See how one patient combined three treatments and what to ask before choosing your own plan.",
+    bestFor: "Deciding which options fit your goals for color, shape or spacing.",
+    intent: "cosmetic",
     anchor: "cosmetic-dentistry",
+    wide: true,
   },
   "/cavity-fillings-palo-alto": {
     name: "Tooth-Colored Fillings",

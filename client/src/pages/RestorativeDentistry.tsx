@@ -256,6 +256,7 @@ const RestorativeDentistry = () => {
         <JumpNav
           items={[
             { href: "#restorative-overview", label: "Signs" },
+            { href: "#tooth-wear", label: "Tooth wear" },
             { href: "#restorative-treatments", label: "Treatments" },
             { href: "#restorative-visit", label: "Your visit" },
             { href: "#restorative-cost", label: "Cost & insurance" },
@@ -295,6 +296,34 @@ const RestorativeDentistry = () => {
             tooth structure work together.
           </p>
         </FitAndDefinition>
+      </Section>
+
+      <Section id="tooth-wear" tone="white" spacing="tight" labelledBy="tooth-wear-title">
+        <div className="grid gap-7 border-t border-cream-300 pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <SectionHeading
+            id="tooth-wear-title"
+            eyebrow="Worn teeth and dental erosion"
+            title={<>Why are my teeth <em>getting shorter?</em></>}
+            lead="A flatter biting edge or a shallow dip in a back tooth can be a clue. The first step is to find out what’s causing the wear."
+          />
+          <div className="prose-rooted space-y-5">
+            <p>
+              Grinding can wear down the surfaces where teeth meet. Repeated exposure to acid from drinks
+              or reflux can also wear away enamel. Both can happen together. At your exam, tell Dr. Wong
+              when you first noticed the change, whether your teeth feel sensitive and if you already wear a guard.
+            </p>
+            <p>
+              Bring your guard or an older photo of your smile if you have one. Ask which areas can be monitored,
+              how to reduce further wear and whether a damaged edge needs a repair. The amount of tooth left
+              and how your teeth meet help guide that decision.
+            </p>
+            <p>
+              Read about <Link className="link-rooted" href="/blog/night-guard-teeth-grinding-palo-alto">night guards for grinding</Link>
+              {" "}and the American Dental Association’s{" "}
+              <a className="link-rooted" href="https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion">guide to dental erosion</a>.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section id="restorative-treatments" tone="cream" labelledBy="restorative-treatments-title">

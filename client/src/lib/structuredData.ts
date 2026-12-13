@@ -59,7 +59,8 @@ const SERVICE_SLUG_TO_PATH: Record<string, string> = {
   "preventive-dentistry": "/preventive-dentistry",
   "restorative-dentistry": "/restorative-dentistry",
   "pediatric-dentistry": "/pediatric-dentistry",
-  "cosmetic-dentistry": "/dental-veneers",
+  "cosmetic-dentistry": "/cosmetic-dentistry",
+  "dental-veneers": "/dental-veneers",
   invisalign: "/invisalign",
   // /zoom-whitening was merged into the teeth-whitening page (2026-10-16).
   "zoom-whitening": "/teeth-whitening-palo-alto",
@@ -488,8 +489,8 @@ export const buildServiceSchema = (service: {
   areaServed?: string[];
   /** Visible page name for the MedicalWebPage (defaults to `name`). */
   pageName?: string;
-  /** ISO date of Dr. Wong's last clinical review (defaults to CLINICAL_REVIEW_DATE). */
-  lastReviewed?: string;
+  /** Existing reviewed pages default to CLINICAL_REVIEW_DATE. Pass null for editorial guides. */
+  lastReviewed?: string | null;
   procedure?: MedicalProcedureInput;
 }): StructuredDataNode => {
   const path = service.slug.startsWith("/") ? service.slug : `/${service.slug}`;
@@ -501,19 +502,21 @@ export const buildServiceSchema = (service: {
   const procedure = service.procedure;
 
   const webPage: StructuredDataNode = {
-    "@type": "MedicalWebPage",
+    "@type": service.lastReviewed === null ? "WebPage" : "MedicalWebPage",
     "@id": webPageId,
     url,
     name: service.pageName ?? service.name,
     description: service.description,
     inLanguage: "en-US",
     isPartOf: { "@id": WEBSITE_ID },
-    specialty: "https://schema.org/Dentistry",
     about: { "@id": procedure ? procedureId : serviceId },
     mainEntity: { "@id": serviceId },
     primaryImageOfPage: { "@type": "ImageObject", url: imageUrl },
-    reviewedBy: buildDrWongReference(),
-    lastReviewed: service.lastReviewed ?? CLINICAL_REVIEW_DATE,
+    ...(service.lastReviewed === null ? {} : {
+      specialty: "https://schema.org/Dentistry",
+      reviewedBy: buildDrWongReference(),
+      lastReviewed: service.lastReviewed ?? CLINICAL_REVIEW_DATE,
+    }),
   };
 
   const serviceNode: StructuredDataNode = {

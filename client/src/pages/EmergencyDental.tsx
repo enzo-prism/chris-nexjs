@@ -243,7 +243,7 @@ const EmergencyDental = () => {
             Emergency dentist in <em>Palo Alto</em>
           </>
         }
-        lead="New and returning patients can call for a toothache, swelling or a broken tooth. The front desk checks the next available visit and confirms whether Dr. Wong can see you today."
+        lead={`Call first for a toothache, swelling or a broken tooth. We reserve time for urgent visits at ${officeInfo.address.line1}. Our team can tell new and returning patients whether a same-day appointment is available.`}
         callFirst
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="emergency-hero"

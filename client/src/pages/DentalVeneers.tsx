@@ -144,6 +144,16 @@ const costFactors = [
 
 const faqs: FAQEntry[] = [
   {
+    question: "Can I get same-day veneers in Palo Alto?",
+    answer:
+      "Dr. Wong can often shape a composite veneer directly on a tooth in one treatment visit after an exam. Porcelain veneers are made to fit your teeth and need a separate bonding visit. Call to check timing before you make plans around an event.",
+  },
+  {
+    question: "How do I know if no-prep veneers will fit?",
+    answer:
+      "A no-prep veneer adds a thin layer to the front of a tooth. Ask Dr. Wong how that extra thickness would change the edge and how it would feel when you bite. Your exam helps determine whether the tooth can accommodate the added material without removing enamel.",
+  },
+  {
     question: "How long do veneers last?",
     answer:
       "Porcelain veneers are durable and often last 10–15 years or more with good care. Composite veneers typically last about 5–7 years with proper care, and they’re easy to repair if needed.",
@@ -232,7 +242,7 @@ const DentalVeneers = () => {
             Dental veneers in <em>Palo Alto</em>
           </>
         }
-        lead="Custom porcelain, composite, and no-prep veneers at the practice of Christopher B. Wong, DDS, planned conservatively to keep as much healthy enamel as possible."
+        lead="One chipped edge or several uneven teeth? Dr. Wong compares bonding, composite and porcelain with you, including how many visits each takes and how much enamel would change."
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="veneers-hero"
         chips={["Every option explained first"]}
@@ -367,9 +377,10 @@ const DentalVeneers = () => {
         <OptionCards options={veneerOptions} columns={3} rail className="mt-8" />
         <GuideLinks
           className="mt-6"
-          columns={1}
-          title="Deciding on one tooth?"
+          columns={2}
+          title="Comparing your options"
           guides={[
+            { href: "/cosmetic-dentistry", title: "When would whitening or aligners be enough?" },
             {
               href: "/blog/cosmetic-bonding-vs-veneer-for-one-chipped-front-tooth-palo-alto",
               title: "Cosmetic bonding or a veneer for one chipped front tooth?",

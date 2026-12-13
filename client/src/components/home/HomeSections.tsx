@@ -134,7 +134,14 @@ export function CareFinder() {
         ))}
       </ul>
       <p className="mt-8 text-center text-[15px] text-ink-soft">
-        Something else?{" "}
+        <Link href="/cosmetic-dentistry" className="link-rooted">
+          Compare cosmetic dentistry options
+        </Link>
+        {" · "}
+        <Link href="/restorative-dentistry#tooth-wear" className="link-rooted">
+          Explore care for worn teeth
+        </Link>
+        {" · "}
         <Link href="/services" className="link-rooted">
           See every service
         </Link>{" "}

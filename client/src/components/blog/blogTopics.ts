@@ -38,7 +38,7 @@ const TOPICS: Readonly<Record<string, BlogTopic>> = {
     label: "Cosmetic Dentistry",
     icon: "veneer",
     tone: "gold",
-    servicePath: "/dental-veneers",
+    servicePath: "/cosmetic-dentistry",
   },
   "teeth-whitening": {
     id: "teeth-whitening",
@@ -106,6 +106,7 @@ const SERVICE_SLUG_PATHS: Readonly<Record<string, string>> = {
   "emergency-dental": "/emergency-dental",
   "family-dentistry": "/dental-cleaning-palo-alto",
   "dental-cleaning-palo-alto": "/dental-cleaning-palo-alto",
+  "cosmetic-dentistry": "/cosmetic-dentistry",
   "dental-veneers": "/dental-veneers",
   "preventive-dentistry": "/preventive-dentistry",
   invisalign: "/invisalign",

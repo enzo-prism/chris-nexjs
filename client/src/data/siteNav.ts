@@ -63,6 +63,12 @@ export const serviceGroups: readonly NavGroup[] = [
         blurb: "Reshape chipped or worn teeth",
         icon: "veneer",
       },
+      {
+        href: "/cosmetic-dentistry",
+        label: "Cosmetic dentistry",
+        blurb: "Compare options for your smile",
+        icon: "tooth",
+      },
     ],
   },
   {

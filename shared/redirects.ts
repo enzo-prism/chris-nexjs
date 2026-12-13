@@ -69,6 +69,7 @@ const serviceSlugRedirects: Record<string, string> = {
   "invisalign": "/invisalign",
   "zoom-whitening": "/teeth-whitening-palo-alto",
   "dental-implants": "/dental-implants",
+  "cosmetic-dentistry": "/cosmetic-dentistry",
   "dental-veneers": "/dental-veneers",
   "emergency-dental": "/emergency-dental",
 } as const;

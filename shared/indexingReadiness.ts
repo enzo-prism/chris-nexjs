@@ -4,6 +4,8 @@ export const INDEXING_PRIORITY_PATHS = [
   "/invisalign",
   "/emergency-dental",
   "/dental-implants",
+  "/cosmetic-dentistry",
+  "/restorative-dentistry",
   "/dental-veneers",
   "/dental-cleaning-palo-alto",
   "/crowns-palo-alto",

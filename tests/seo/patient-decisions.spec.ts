@@ -94,3 +94,39 @@ test("service booking details appear with the first actions", async ({ page }, t
     await hero.screenshot({ path: testInfo.outputPath(path.slice(1) + "-hero.png") });
   }
 });
+
+test("cosmetic comparison is discoverable and does not imply a clinical review", async ({ page }, testInfo) => {
+  await page.goto("/");
+  await page.locator("#find-care").getByRole("link", { name: "Compare cosmetic dentistry options" }).click();
+  await expect(page).toHaveURL(/\/cosmetic-dentistry$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cosmetic dentistry in Palo Alto");
+  const url = "https://www.chriswongdds.com/cosmetic-dentistry";
+  // Wait for Next to remove the previous route's head during the transition.
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+  const nodes = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
+    scripts.flatMap((script) => JSON.parse(script.textContent || "{}")).flatMap((node) => node["@graph"] ?? node),
+  );
+  expect(nodes).toContainEqual(expect.objectContaining({ "@type": "Service", url }));
+  const guide = nodes.find((node) => node["@type"] === "WebPage" && node.url === url);
+  expect(guide).toBeDefined();
+  expect(guide).not.toHaveProperty("reviewedBy");
+  expect(guide).not.toHaveProperty("lastReviewed");
+  for (const path of ["/invisalign", "/teeth-whitening-palo-alto", "/dental-veneers", "/restorative-dentistry#tooth-wear"]) {
+    await expect(page.locator(`#compare a[href="${path}"]`)).toBeVisible();
+  }
+  await expect(page.locator('main a[href*="intent=cosmetic"]').first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath("cosmetic.png"), animations: "disabled" });
+  await page.locator('#compare a[href$="#tooth-wear"]').click();
+  await expect(page.locator("#tooth-wear")).toBeVisible();
+
+  // Check a fresh server load too, then confirm the correct request type without submitting.
+  const response = await page.goto("/cosmetic-dentistry");
+  expect(response?.status()).toBe(200);
+  const html = await response!.text();
+  expect(html.match(/<link[^>]*rel="canonical"[^>]*>/g)).toHaveLength(1);
+  expect(html).toContain(`rel="canonical" href="${url}"`);
+  await page.locator('main a[href*="intent=cosmetic"]').first().click();
+  await expect(page.locator("#appointment-type-cosmetic-consultation")).toBeChecked();
+});

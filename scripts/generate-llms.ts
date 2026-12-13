@@ -58,7 +58,7 @@ const SERVICE_CATEGORIES: ReadonlyArray<{ title: string; paths: readonly string[
   },
   {
     title: "Cosmetic dentistry",
-    paths: ["/invisalign", "/teeth-whitening-palo-alto", "/dental-veneers"],
+    paths: ["/cosmetic-dentistry", "/invisalign", "/teeth-whitening-palo-alto", "/dental-veneers"],
   },
   {
     title: "Restorative dentistry",

@@ -234,7 +234,7 @@ const TeethWhiteningPaloAlto = () => {
             Teeth whitening in Palo Alto, <em>in-office ZOOM! or take-home</em>
           </>
         }
-        lead="Dentist-supervised whitening tailored to your goals and sensitivity level: a one-visit ZOOM! session, custom take-home trays, or both, so you get a brighter smile without guessing."
+        lead="Choose a ZOOM! visit of about 90 minutes or gradual whitening with custom trays at home. Dr. Wong checks your teeth and gums and asks about sensitivity before recommending a plan."
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="whitening-hero"
         chips={["Exam first, for enamel and gums"]}
@@ -450,6 +450,7 @@ const TeethWhiteningPaloAlto = () => {
               columns={1}
               title="Whitening guides"
               guides={[
+                { href: "/cosmetic-dentistry", title: "Compare whitening, bonding, veneers and clear aligners" },
                 { href: "/blog/zoom-vs-take-home-whitening-palo-alto", title: "ZOOM! vs take-home whitening: which is right for you?" },
                 { href: "/blog/teeth-whitening-sensitivity-what-helps", title: "Teeth whitening sensitivity: what helps" },
                 { href: "/blog/how-long-does-teeth-whitening-last", title: "How long does teeth whitening last?" },

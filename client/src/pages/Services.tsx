@@ -239,6 +239,12 @@ const Services = (_props: ServicesProps) => {
               }
               lead="We begin with a comprehensive exam and digital imaging to understand your teeth, gums, and bite. Some care happens in phases, and we help you prioritize what will make the biggest difference."
             />
+            <p className="mt-5 leading-7 text-ink-soft">
+              If your teeth look shorter or feel rough, start with{" "}
+              <Link href="/restorative-dentistry#tooth-wear" className="link-rooted">an exam for tooth wear</Link>.
+              {" "}For a routine checkup, see what’s included in{" "}
+              <Link href="/preventive-dentistry" className="link-rooted">preventive care</Link>.
+            </p>
             <Link
               href="/schedule?intent=preventive&source=services-start#appointment"
               className="btn btn-primary mt-8"

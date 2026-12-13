@@ -307,7 +307,7 @@ const Invisalign = () => {
             Invisalign in <em>Palo Alto</em>
           </>
         }
-        lead="Considering clear aligners? Dr. Wong checks your teeth and bite, reviews a 3D scan with you and explains your written treatment estimate before you decide."
+        lead={`Interested in clear aligners for crowded teeth or gaps? At ${officeInfo.address.line1}, Dr. Wong reviews your bite and 3D scan with you, then walks you through the timeline and a written estimate.`}
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="invisalign-hero"
         chips={["PPO ortho benefits checked first"]}
@@ -327,8 +327,8 @@ const Invisalign = () => {
         }
       >
         <div className="mt-5 space-y-2 text-[15px] leading-6 text-ink-soft">
-          <p>When you call, ask about the consultation fee and how long to set aside.
-            Your written estimate is the place to check which refinements and retainers are included.</p>
+          <p>Call to check the consultation fee and visit length. If you have a PPO, ask us to check
+            orthodontic benefits and show you where refinements and retainers appear in your estimate.</p>
           <p><a href="#invisalign-cost" className="link-rooted">Compare costs and PPO coverage</a>
             {" · "}<Link href="/patient-stories#invisalign-whitening-bonding-66yo" className="link-rooted">
               See how one patient combined aligners and bonding

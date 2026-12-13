@@ -157,6 +157,11 @@ const costFactors = [
 
 const faqs: FAQEntry[] = [
   {
+    question: "Can I get an implant and a tooth on the same day?",
+    answer:
+      "That depends on your exam and the surgical partner’s assessment. Ask three separate questions. When can the implant be placed? What will I wear while it heals? When will Dr. Wong fit the final crown? We can discuss a temporary tooth with you, but we can’t promise same-day placement or a same-day crown.",
+  },
+  {
     question: "Who places the implant and who restores my tooth?",
     answer:
       "Dr. Wong plans your implant treatment and restores the final crown at our Palo Alto office. Trusted surgical partners perform implant placement. Your plan should identify the surgical provider, the restoration steps, and follow-up responsibilities before treatment begins.",
@@ -257,7 +262,7 @@ const DentalImplants = () => {
             Dental implants in <em>Palo Alto</em>
           </>
         }
-        lead="Missing one or more teeth? Dr. Christopher B. Wong plans your implant and restores it in our office, with trusted surgical partners for placement, so your new tooth looks and works like the rest of your smile."
+        lead="Replacing a missing tooth? Dr. Christopher B. Wong plans your treatment and fits the final crown in Palo Alto. A surgical partner places the implant. Ask for both estimates so you can compare the full cost."
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="implants-hero"
         chips={["Final crown restored in-office"]}
