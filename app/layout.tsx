@@ -15,6 +15,7 @@ import {
   analyticsHostAllowlistGuardSnippet,
 } from "@shared/analyticsHosts";
 import "./globals.css";
+import "../client/src/components/layout/prism-signature.css";
 
 // Bound the HTML lifetime even when Places is unavailable during prerendering.
 // Every route must retry the shared snapshot rather than pin a fallback forever.

@@ -1,5 +1,3 @@
-import "./prism-signature.css";
-
 export default function PrismSignature({ light = false }: { light?: boolean }) {
   return (
     <div className={light ? "prism-signature prism-signature-light" : "prism-signature"}>
