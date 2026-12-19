@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, Clock, ListOrdered, Phone } from "lucide-react";
-import { articleUpdatedDate, resourcesForArticle } from "@shared/clinicalResources";
+import { answerForArticle, articleUpdatedDate, resourcesForArticle } from "@shared/clinicalResources";
 import { ClinicalSources } from "@/components/services/ClinicalSources";
 import { getBlogSeoMetadata } from "@shared/blogSeo";
 import { resolveBlogImagePath } from "@shared/blogArt";
@@ -309,21 +309,26 @@ function renderBlock(block: Block, index: number, isLede: boolean): ReactNode {
 
 /* ------------------------------------------------------- related posts */
 
+// Match the patient’s concern before the broader editorial category. Never
+// fill an empty slot with an unrelated article just because it was published recently.
+const relatedTopics = [
+  /whitening/, /sensitivity|sensitive-to-cold/, /implant|bridge|extraction/,
+  /crown|filling|root-canal/, /cracked|fell-off|chipped/, /grinding|bite-feels-off/,
+  /kids|child|sports-mouthguard/, /emergency|abscess|knocks-out|fell-off/,
+  /invisalign|retainer/, /family-dentist|first-dental-visit/,
+  /bleeding-gums|food-gets-stuck/, /seasonal-allergies|sensitive-to-cold/,
+];
+
 function relatedPostsFor(post: Pick<BlogPostRecord, "slug" | "category">): BlogIndexEntry[] {
-  const terms = (value: string) =>
-    value
-      .toLowerCase()
-      .split(/[^a-z0-9]+/)
-      .filter((term) => term.length > 3 && term !== "palo" && term !== "alto");
-  const topicTerms = new Set(terms(`${post.slug} ${post.category ?? ""}`));
+  const topics = relatedTopics.filter((pattern) => pattern.test(post.slug));
   return blogIndex
     .filter((candidate) => candidate.slug !== post.slug)
-    .map((candidate, index) => {
-      const shared = terms(`${candidate.slug} ${candidate.category}`).filter((t) => topicTerms.has(t)).length;
-      const categoryMatch = candidate.category === post.category ? 20 : 0;
-      return { candidate, index, score: categoryMatch + shared };
+    .map((candidate) => {
+      const matches = topics.filter((pattern) => pattern.test(candidate.slug)).length;
+      return { candidate, score: matches * 2 + Number(candidate.category === post.category) };
     })
-    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map(({ candidate }) => candidate);
 }
@@ -406,7 +411,8 @@ const BlogPost = ({ params, initialPosts = [] }: BlogPostPageProps) => {
   const blocks = parseContent(post.content);
   const toc = blocks.filter((block): block is Extract<Block, { kind: "h2" }> => block.kind === "h2");
   const firstParagraph = blocks.findIndex((block) => block.kind === "p");
-  const supplemental = getBlogSupplementalContent(post.category);
+  const summary = answerForArticle(post.slug);
+  const supplemental = summary ? null : getBlogSupplementalContent(post.category);
   const relatedServices = serviceLinksForPost(post, 3);
   const relatedPosts = relatedPostsFor(post);
 
@@ -502,7 +508,9 @@ const BlogPost = ({ params, initialPosts = [] }: BlogPostPageProps) => {
                   <span>Published <time dateTime={postIsoDate ?? undefined}>{post.date}</time></span>
                 </span>
                 {updatedDate !== post.date && resources.length ? (
-                  <span>Updated <time dateTime={updatedDate}>November 6, 2026</time></span>
+                  <span>Updated <time dateTime={updatedDate}>{new Date(`${updatedDate}T12:00:00Z`).toLocaleDateString("en-US", {
+                    month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+                  })}</time></span>
                 ) : null}
                 {post.readTime ? (
                   <span className="flex items-center gap-1.5">
@@ -527,6 +535,15 @@ const BlogPost = ({ params, initialPosts = [] }: BlogPostPageProps) => {
         <div className="bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,68ch)_18rem] lg:justify-between lg:gap-16">
             <div className="min-w-0">
+              {summary ? (
+                <aside aria-label="Quick answer" className="mb-8 rounded-[1.5rem] border border-cream-300 bg-cream-50 p-6 sm:p-8">
+                  <p className="eyebrow">Quick answer</p>
+                  <p className="mt-3 text-[1.0625rem] leading-8 text-ink">{summary.answer}</p>
+                  <Link href={summary.href} className="link-rooted mt-3 inline-flex min-h-11 items-center gap-2">
+                    {summary.link} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                </aside>
+              ) : null}
               {toc.length > 2 ? (
                 <details className="faq-item group mb-10 rounded-[1.5rem] border border-cream-300/80 bg-cream-50 lg:hidden">
                   <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 px-5 py-3 font-semibold text-ink">
@@ -548,35 +565,37 @@ const BlogPost = ({ params, initialPosts = [] }: BlogPostPageProps) => {
               <div className="max-w-[68ch]">
                 {blocks.map((block, index) => renderBlock(block, index, index === firstParagraph))}
 
-                <section
-                  aria-labelledby="article-takeaways"
-                  className="mt-14 rounded-[1.75rem] border border-cream-300/80 bg-cream-100 p-6 sm:p-8"
-                >
-                  <p className="eyebrow">From our office</p>
-                  <h2
-                    id="article-takeaways"
-                    className="mt-3 text-balance font-heading text-[1.5rem] font-medium leading-tight text-ink sm:text-[1.8rem]"
+                {supplemental ? (
+                  <section
+                    aria-labelledby="article-takeaways"
+                    className="mt-14 rounded-[1.75rem] border border-cream-300/80 bg-cream-100 p-6 sm:p-8"
                   >
-                    {supplemental.heading}
-                  </h2>
-                  {supplemental.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mt-4 text-[1.0625rem] leading-8 text-ink-soft">
-                      {paragraph}
-                    </p>
-                  ))}
-                  {supplemental.bullets ? (
-                    <ul className="mt-5 grid gap-2.5">
-                      {supplemental.bullets.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-[1.0625rem] leading-7 text-ink">
-                          <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-evergreen-800 text-gold-300">
-                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          </span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </section>
+                    <p className="eyebrow">From our office</p>
+                    <h2
+                      id="article-takeaways"
+                      className="mt-3 text-balance font-heading text-[1.5rem] font-medium leading-tight text-ink sm:text-[1.8rem]"
+                    >
+                      {supplemental.heading}
+                    </h2>
+                    {supplemental.paragraphs.map((paragraph) => (
+                      <p key={paragraph} className="mt-4 text-[1.0625rem] leading-8 text-ink-soft">
+                        {paragraph}
+                      </p>
+                    ))}
+                    {supplemental.bullets ? (
+                      <ul className="mt-5 grid gap-2.5">
+                        {supplemental.bullets.map((item) => (
+                          <li key={item} className="flex items-start gap-3 text-[1.0625rem] leading-7 text-ink">
+                            <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-evergreen-800 text-gold-300">
+                              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            </span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </section>
+                ) : null}
 
                 <ClinicalSources resources={resources} />
                 <AuthorBox className="mt-10" />

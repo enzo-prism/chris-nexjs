@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { clinicalResources } from "@shared/clinicalResources";
+import { ClinicalSources } from "@/components/services/ClinicalSources";
 import { CalendarCheck, Clock, Gem, Layers, ShieldCheck, Stethoscope } from "lucide-react";
 
 import StructuredData from "@/components/seo/StructuredData";
@@ -94,9 +97,9 @@ const veneerOptions: readonly ServiceOption[] = [
     icon: "tooth",
     tagline: "Ultra-thin, for maximum enamel preservation.",
     features: [
-      "May be reversible in some cases",
-      "Reduced discomfort and treatment time",
-      "No anesthesia typically required",
+      "Ask whether any enamel would need reshaping",
+      "Adds thickness to the front of the tooth",
+      "Fit depends on your tooth position and bite",
       "Stain-resistant like traditional porcelain",
     ],
     rows: [
@@ -137,7 +140,7 @@ const careInstructions = [
 
 const costFactors = [
   "How many teeth you’d like to treat",
-  "The material you choose: porcelain, composite, or no-prep",
+  "The material you choose and how much preparation each tooth needs",
   "Whether whitening, bonding, or other care is part of the plan",
   "Any treatment needed first so veneers sit on healthy teeth and gums",
 ] as const;
@@ -154,6 +157,11 @@ const faqs: FAQEntry[] = [
       "A no-prep veneer adds a thin layer to the front of a tooth. Ask Dr. Wong how that extra thickness would change the edge and how it would feel when you bite. Your exam helps determine whether the tooth can accommodate the added material without removing enamel.",
   },
   {
+    question: "Can veneers fix worn teeth from grinding or dental erosion?",
+    answer:
+      "A veneer can change the shape of a worn front tooth, but it cannot stop ongoing wear. Dr. Wong checks how your teeth meet and looks for signs of grinding and acid exposure before discussing repairs. Grinding can make veneers a poor choice.",
+  },
+  {
     question: "How long do veneers last?",
     answer:
       "Porcelain veneers are durable and often last 10–15 years or more with good care. Composite veneers typically last about 5–7 years with proper care, and they’re easy to repair if needed.",
@@ -166,7 +174,7 @@ const faqs: FAQEntry[] = [
   {
     question: "Are veneers reversible?",
     answer:
-      "Porcelain veneers need conservative tooth preparation, so they’re considered a long-term commitment. No-prep veneers (Lumineers®) preserve the most enamel and may be reversible in some cases.",
+      "Plan on veneers as a long-term commitment. Enamel removed during preparation cannot grow back. Even if a veneer needs little or no preparation, ask what removing or replacing it would involve before you decide.",
   },
   {
     question: "Can veneers cover stains that whitening can’t fix?",
@@ -242,7 +250,7 @@ const DentalVeneers = () => {
             Dental veneers in <em>Palo Alto</em>
           </>
         }
-        lead="One chipped edge or several uneven teeth? Dr. Wong compares bonding, composite and porcelain with you, including how many visits each takes and how much enamel would change."
+        lead="Dr. Wong can often shape a composite veneer in one treatment visit after an exam. Porcelain typically takes two treatment visits. Ask how each option would change your enamel and bite."
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="veneers-hero"
         chips={["Every option explained first"]}
@@ -321,16 +329,18 @@ const DentalVeneers = () => {
             />
             <div className="prose-rooted mt-5 space-y-4">
               <p>
-                Dental veneers are thin, custom-made shells designed to cover the front surface of your teeth,
-                improving their appearance by changing their color, shape, size, or length. They are a versatile
-                solution for addressing various cosmetic concerns.
+                A veneer covers the front of a tooth to change its shape, length or color. For one small chip,
+                ask whether bonding just the edge would preserve more enamel. For a shade change alone, compare{" "}
+                <Link href="/teeth-whitening-palo-alto#whitening-options" className="link-rooted">whitening options</Link> first.
               </p>
               <p>
-                Dr. Christopher B. Wong is committed to preserving as much of your natural tooth structure as possible
-                while achieving your aesthetic goals. During your consultation at our Palo Alto office, he will conduct
-                a thorough examination and explain the advantages and disadvantages of each option.
+                If several edges look shorter, start with an{" "}
+                <Link href="/restorative-dentistry#tooth-wear" className="link-rooted">exam for tooth wear and dental erosion</Link>.
+                Bring an older photo or your night guard so Dr. Wong can compare what has changed and discuss
+                how to protect a repair.
               </p>
             </div>
+            <ClinicalSources resources={[clinicalResources.veneers]} />
           </div>
           <div className="card p-5 sm:p-8">
             <IconMedallion name="veneer" className="mx-auto mb-6 hidden sm:flex" />
@@ -369,10 +379,10 @@ const DentalVeneers = () => {
           eyebrow="Options & materials"
           title={
             <>
-              Types of veneers <em>we offer</em>
+              Porcelain, composite or <em>no-prep?</em>
             </>
           }
-          lead="Dr. Wong will carefully evaluate your needs and discuss the most suitable veneer option for you. Here are the primary types of veneers we offer at our Palo Alto practice."
+          lead="Porcelain and composite describe the material. No-prep describes how much of the tooth is reshaped. A thin veneer still adds thickness, so ask how the finished edge would feel when you bite."
         />
         <OptionCards options={veneerOptions} columns={3} rail className="mt-8" />
         <GuideLinks

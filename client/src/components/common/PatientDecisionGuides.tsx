@@ -7,28 +7,28 @@ const guides = [
   {
     href: "/blog/how-long-does-invisalign-take",
     title: "How long does Invisalign take?",
-    detail: "Understand the stages, check-ins, and factors that can change your timeline.",
+    detail: "Many plans take 12–18 months. Ask how extra trays and the switch to retainers affect your timeline.",
     serviceHref: "/invisalign",
     serviceLabel: "Invisalign at our office",
   },
   {
     href: "/blog/cosmetic-bonding-vs-veneer-for-one-chipped-front-tooth-palo-alto",
     title: "Bonding or a veneer for a chipped tooth?",
-    detail: "Compare the options before deciding how to repair one front tooth.",
+    detail: "Bonding can rebuild just the chipped edge. A veneer covers the front of the tooth and may change its shape and shade.",
     serviceHref: "/dental-veneers",
     serviceLabel: "Veneer options",
   },
   {
     href: "/blog/crown-vs-filling-palo-alto",
     title: "Does your tooth need a filling or a crown?",
-    detail: "See what an exam can tell you about protecting the tooth you have.",
+    detail: "A filling repairs a smaller damaged area. A crown covers the tooth when the remaining walls need support.",
     serviceHref: "/crowns-palo-alto",
     serviceLabel: "Dental crowns",
   },
   {
     href: "/blog/dental-implants-vs-bridge-palo-alto",
     title: "An implant or a bridge for a missing tooth?",
-    detail: "Compare the treatment steps and questions to bring to your consultation.",
+    detail: "A traditional bridge relies on neighboring teeth. An implant supports a crown of its own and involves surgery and healing.",
     serviceHref: "/dental-implants",
     serviceLabel: "Implant planning and restoration",
   },
@@ -59,6 +59,9 @@ export function PatientDecisionGuides({ id }: { readonly id: string }) {
           </li>
         ))}
       </ul>
+      <Link href="/blog" className="link-rooted mt-6 inline-flex min-h-11 items-center gap-2">
+        Browse all patient guides <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
     </Section>
   );
 }

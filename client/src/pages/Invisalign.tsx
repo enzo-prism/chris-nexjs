@@ -83,9 +83,14 @@ const invisalignFaqs: FAQEntry[] = [
       "Yes—one of the biggest benefits is that you remove aligners to eat. That means no food restrictions. We recommend brushing before reinserting aligners to keep trays clear and reduce the risk of cavities.",
   },
   {
+    question: "Does my PPO cover Invisalign for adults?",
+    answer:
+      "It depends on your plan. Our Palo Alto office is out of network. Ask your insurer whether adult orthodontics and clear aligners are covered here, whether an age limit applies and how much of any lifetime orthodontic benefit remains. Our team can help check your benefits before you decide.",
+  },
+  {
     question: "How much does Invisalign cost?",
     answer:
-      "Cost varies based on the amount of tooth movement needed. During your consultation we’ll outline a clear fee estimate, expected phases, and payment options. Many PPO plans include orthodontic benefits that can apply to Invisalign.",
+      "Dr. Wong prepares a written estimate after your exam and digital scan. The fee depends on the tooth movements and treatment steps you need. Ask whether the estimate covers additional trays, retainers and follow-up visits, then compare your expected share after insurance.",
   },
   {
     question: "Will I need attachments or rubber bands?",
@@ -223,11 +228,11 @@ const careInstructions = [
 ] as const;
 
 const costFactors = [
-  "How much tooth movement and bite correction you need",
-  "Whether attachments, elastics, or refinements are recommended",
-  "Any dental work needed before you start (cleanings, fillings, gum care)",
-  "Retainers and follow-up to protect your result",
-  "Orthodontic benefits through PPO insurance, plus HSA/FSA options",
+  "Does the fee include the exam, scan, aligners and checkups?",
+  "If I need another scan or extra trays, how many rounds are included and for how long?",
+  "How many sets of retainers will I receive? What would a replacement cost?",
+  "Is any dental work needed before I start? Is it billed separately?",
+  "How much will my PPO pay for out-of-network orthodontics, and what will I owe?",
 ] as const;
 
 const consultationChecklist = [
@@ -555,10 +560,11 @@ const Invisalign = () => {
         tone="white"
         title={
           <>
-            Invisalign cost in Palo Alto: <em>what affects it</em>
+            How much does Invisalign <em>cost in Palo Alto?</em>
           </>
         }
-        lead="Invisalign fees vary because every bite and timeline is different. After your exam and digital scan, you’ll get a clear, written estimate and a walk-through of insurance and payment options."
+        lead="Dr. Wong gives you a written estimate after an exam and 3D scan. To compare two quotes, start with the full treatment fee, add any items billed separately and subtract the insurance benefit your plan expects to pay."
+        driversTitle="Compare two Invisalign estimates"
         drivers={costFactors}
         coverage="Many PPO plans include orthodontic benefits that can apply to Invisalign."
         scheduleHref={SCHEDULE_HREF}
@@ -566,10 +572,10 @@ const Invisalign = () => {
       >
         <div className="mt-3 space-y-3">
           <p className="text-[15px] leading-7 text-ink-soft">
-            Before you start, confirm which aligners, check-ins, refinements, and retainers your written estimate
-            includes. For the current consultation fee, <a href={`tel:${officeInfo.phoneE164}`} className="link-rooted"
+            A lower quote can cost more if retainers or extra trays are billed separately.
+            For the current consultation fee, <a href={`tel:${officeInfo.phoneE164}`} className="link-rooted"
             data-analytics-context="invisalign-fee-call">call {officeInfo.phone}</a>. We check PPO benefits as an
-            out-of-network office; orthodontic coverage depends on your particular plan.
+            out-of-network office. Ask about age limits and any remaining lifetime orthodontic benefit.
           </p>
           <ClinicalSources resources={[clinicalResources.invisalignCost]} />
           <Disclosure title="Your consultation checklist">
@@ -582,7 +588,7 @@ const Invisalign = () => {
             <span className="min-w-0 flex-1">
               <span className="block font-heading text-[1.1rem] font-medium text-ink">See a real patient story</span>
               <span className="mt-0.5 block text-sm leading-6 text-ink-muted">
-                Invisalign combined with whitening and bonding for a natural, confident smile.
+                One patient wore aligners for about 12 months, then chose whitening and bonding to close small spaces. Your timeline may differ.
               </span>
             </span>
             <ArrowRight

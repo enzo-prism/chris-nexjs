@@ -129,9 +129,9 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     ],
   },
   "/restorative-dentistry": {
-    title: "Restorative Dentistry, Palo Alto | Christopher B. Wong, DDS",
+    title: "Restorative Dentistry in Palo Alto | Worn & Broken Teeth",
     description:
-      "Worn edges, a cracked tooth or a missing tooth? Compare fillings, crowns, bridges and implant restorations with Dr. Wong in Palo Alto.",
+      "Worn or broken teeth? See how Dr. Wong checks for grinding and dental erosion in Palo Alto and compares fillings, crowns, bridges and implants.",
     canonicalPath: "/restorative-dentistry",
     ogImage: "/images/og/courtyard-operatory.jpg",
     primaryKeyword: "restorative dentistry palo alto",
@@ -271,7 +271,7 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     indexable: false,
   },
   "/emergency-dental": {
-    title: "Emergency Dentist in Palo Alto | Call for Availability",
+    title: "Emergency Dentist in Palo Alto | Ask About Same-Day Care",
     description:
       `Toothache, broken tooth or lost crown? Call ${officeInfo.phone} to ask about a same-day visit in Palo Alto. New patients welcome as openings allow.`,
     canonicalPath: "/emergency-dental",
@@ -477,9 +477,9 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     secondaryKeywords: ["cosmetic dentistry palo alto", "dental bonding palo alto"],
   },
   "/dental-veneers": {
-    title: "Veneers in Palo Alto | Porcelain, Composite & No-Prep",
+    title: "Dental Veneers in Palo Alto | Porcelain vs. Composite",
     description:
-      "Can a veneer be done in one visit? Compare porcelain, composite and no-prep veneers in Palo Alto, including visits, enamel changes and cost factors.",
+      "Can composite veneers take one visit? Compare porcelain and no-prep options in Palo Alto and see what Dr. Wong checks for worn or chipped teeth.",
     canonicalPath: "/dental-veneers",
     ogImage: "/images/og/practice-og.jpg",
     primaryKeyword: "veneers palo alto",
@@ -577,11 +577,11 @@ const CHANGEFREQ_OVERRIDES: Partial<
 // lastmod — they never appear in a sitemap.
 const REDESIGN_LAUNCH_DATE = "2026-10-16";
 const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
-  "/": "2026-12-12",
+  "/": "2026-12-19",
   "/about": "2026-10-28",
-  "/services": "2026-12-12",
+  "/services": "2026-12-19",
   "/preventive-dentistry": "2026-11-25",
-  "/restorative-dentistry": "2026-12-12",
+  "/restorative-dentistry": "2026-12-19",
   "/pediatric-dentistry": "2026-11-25",
   "/patient-resources": "2026-11-25",
   "/insurance": "2026-11-25",
@@ -592,8 +592,8 @@ const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
   "/office-tour": "2026-10-26",
   "/contact": "2026-12-10",
   "/schedule": "2026-12-10",
-  "/invisalign": "2026-12-12",
-  "/emergency-dental": "2026-12-12",
+  "/invisalign": "2026-12-19",
+  "/emergency-dental": "2026-12-19",
   "/teeth-whitening-palo-alto": "2026-12-12",
   "/dental-cleaning-palo-alto": "2026-11-25",
   "/cavity-fillings-palo-alto": "2026-11-25",
@@ -602,9 +602,9 @@ const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
   "/dentist-stanford": REDESIGN_LAUNCH_DATE,
   "/dentist-mountain-view": REDESIGN_LAUNCH_DATE,
   "/locations": REDESIGN_LAUNCH_DATE,
-  "/dental-implants": "2026-12-12",
+  "/dental-implants": "2026-12-19",
   "/cosmetic-dentistry": "2026-12-12",
-  "/dental-veneers": "2026-12-12",
+  "/dental-veneers": "2026-12-19",
   "/accessibility": REDESIGN_LAUNCH_DATE,
   "/hipaa": REDESIGN_LAUNCH_DATE,
   "/privacy-policy": REDESIGN_LAUNCH_DATE,

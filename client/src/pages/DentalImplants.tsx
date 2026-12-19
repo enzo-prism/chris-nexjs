@@ -159,7 +159,7 @@ const faqs: FAQEntry[] = [
   {
     question: "Can I get an implant and a tooth on the same day?",
     answer:
-      "That depends on your exam and the surgical partner’s assessment. Ask three separate questions. When can the implant be placed? What will I wear while it heals? When will Dr. Wong fit the final crown? We can discuss a temporary tooth with you, but we can’t promise same-day placement or a same-day crown.",
+      "An immediate implant refers to placing the implant at the extraction visit. The tooth you see when you leave may be temporary. Ask the surgical partner about placement and Dr. Wong about a temporary tooth and the final crown. Same-day placement and a same-day crown cannot be guaranteed.",
   },
   {
     question: "Who places the implant and who restores my tooth?",
@@ -349,7 +349,7 @@ const DentalImplants = () => {
                   Placed by a trusted surgical partner
                 </h3>
                 <p className="mt-1 text-[15px] leading-6 text-ink-soft">
-                  When surgical placement is needed, we coordinate it with trusted surgical partners.
+                  A surgical partner places the implant and advises when it can support a restoration.
                 </p>
               </div>
               <div className="card p-5">
@@ -384,10 +384,10 @@ const DentalImplants = () => {
           eyebrow="Your visits, step by step"
           title={
             <>
-              The dental implant process <em>with Dr. Wong</em>
+              Can I get a new tooth <em>the same day?</em>
             </>
           }
-          lead="Implant care is a multi-step process tailored to your needs. Dr. Wong plans your treatment, coordinates surgical placement with trusted partners when needed, and restores the final crown in our Palo Alto office."
+          lead="Sometimes a temporary tooth is possible. Placing an implant on the day of an extraction and fitting a final crown are separate decisions. The surgical partner assesses when to place the implant. Dr. Wong plans what you can wear during healing and when to fit the final crown."
         />
         <StepList steps={procedureSteps} columns={3} className="mt-8" />
         <div className="mt-6 grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-4">

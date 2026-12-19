@@ -42,6 +42,11 @@ const HERO_IMAGE = "/images/office/operatory-room.png";
 
 const restorativeFaqs: FAQEntry[] = [
   {
+    question: "How does Dr. Wong treat worn teeth and dental erosion?",
+    answer:
+      "At our Palo Alto office, Dr. Wong checks where enamel has worn away and how your teeth meet. Tell him about grinding, reflux or frequent acidic drinks. Depending on the cause and how much tooth remains, you can discuss reducing further wear, monitoring an edge or rebuilding it with a filling or crown.",
+  },
+  {
     question: "What is restorative dentistry?",
     answer:
       "Restorative dentistry focuses on repairing teeth that are decayed, cracked, worn, or missing. The goal is to bring back comfortable chewing, a natural appearance, and long‑term stability.",
@@ -313,9 +318,11 @@ const RestorativeDentistry = () => {
               when you first noticed the change, whether your teeth feel sensitive and if you already wear a guard.
             </p>
             <p>
-              Bring your guard or an older photo of your smile if you have one. Ask which areas can be monitored,
-              how to reduce further wear and whether a damaged edge needs a repair. The amount of tooth left
-              and how your teeth meet help guide that decision.
+              Bring your guard or an older photo of your smile if you have one. Ask which areas can be monitored
+              and how to reduce further wear. For a damaged edge, the amount of tooth left and how your teeth
+              meet help Dr. Wong decide whether to suggest a{" "}
+              <Link className="link-rooted" href="/cavity-fillings-palo-alto">tooth-colored filling</Link> or a{" "}
+              <Link className="link-rooted" href="/crowns-palo-alto">crown</Link>.
             </p>
             <p>
               Read about <Link className="link-rooted" href="/blog/night-guard-teeth-grinding-palo-alto">night guards for grinding</Link>
