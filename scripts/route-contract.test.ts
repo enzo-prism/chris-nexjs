@@ -124,6 +124,11 @@ function testLegacyRedirects() {
 
   const dynamicCases = [
     {
+      from: "/dental-cleaning-palo-alto-2",
+      expectedRedirect: "/dental-cleaning-palo-alto",
+      expectedCanonical: "/dental-cleaning-palo-alto",
+    },
+    {
       from: "/post/emergency-dental-care-palo-alto",
       expectedRedirect: "/blog/emergency-dental-care-palo-alto",
       expectedCanonical: "/blog/emergency-dental-care-palo-alto",

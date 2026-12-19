@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Download, Lock, MapPin, ShieldCheck } from "lucide-react";
 
+import { GuideLinks } from "@/components/services/GuideLinks";
 import StructuredData from "@/components/seo/StructuredData";
 import { PageHero } from "@/components/ds/PageHero";
 import { Section } from "@/components/ds/Section";
@@ -241,6 +242,14 @@ const PatientResources = () => {
           </div>
           <Steps steps={firstVisitSteps} />
         </div>
+        <GuideLinks
+          className="mt-8"
+          title="Planning a visit for your family"
+          guides={[
+            { href: "/blog/choose-family-dentist-near-menlo-park", title: "Choosing a family dentist near Menlo Park" },
+            { href: "/blog/first-dental-visit-for-kids-menlo-park", title: "What to expect at your child’s first dental visit" },
+          ]}
+        />
       </Section>
 
       {/* What to bring + insurance check */}

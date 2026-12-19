@@ -282,6 +282,14 @@ const DentalCleaningPaloAlto = () => {
                 href: "/blog/food-gets-stuck-between-teeth-palo-alto",
                 title: "Why does food keep getting stuck between my teeth?",
               },
+              {
+                href: "/blog/why-is-my-tooth-sensitive-to-cold-palo-alto",
+                title: "Why does my tooth hurt when I drink cold water?",
+              },
+              {
+                href: "/blog/seasonal-allergies-oral-health-palo-alto",
+                title: "Can seasonal allergies affect my teeth and gums?",
+              },
             ]}
           />
         </div>

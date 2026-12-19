@@ -298,6 +298,14 @@ const CrownsPaloAlto = () => {
                 href: "/blog/bite-feels-off-after-filling-or-crown-palo-alto",
                 title: "Why does my bite feel off after a crown?",
               },
+              {
+                href: "/blog/should-you-replace-old-silver-fillings-palo-alto",
+                title: "When does an old silver filling need replacing?",
+              },
+              {
+                href: "/blog/cracked-filling-palo-alto",
+                title: "What happens if a filling cracks?",
+              },
             ]}
           />
         </div>
