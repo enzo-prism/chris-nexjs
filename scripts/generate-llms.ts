@@ -17,7 +17,7 @@ import fs from "fs";
 import path from "path";
 import { seoByPath, type SeoDefinition } from "../shared/seo";
 import { SITEMAP_SEGMENTS, sitemapSegmentPath } from "../app/sitemap-xml-utils";
-import { officeInfo, resolveHolidayHours } from "../shared/officeInfo";
+import { officeInfo } from "../shared/officeInfo";
 import { sortItemsByDateDesc } from "../shared/blog";
 import { getSeedData } from "../server/storage/seed";
 
@@ -124,10 +124,9 @@ async function main(): Promise<void> {
   lines.push(`- Phone: ${officeInfo.phone}`);
   lines.push(`- Email: ${officeInfo.email}`);
   lines.push(`- Hours: ${formatHoursSummary()}`);
-  const holiday = resolveHolidayHours();
-  if (holiday) {
-    lines.push(`- Temporary schedule update: ${holiday.shortNotice}`);
-  }
+  // The checked-in file cannot expire a notice when a holiday passes.
+  // The contact page exposes dated exceptions in the practice schema.
+  lines.push(`- [Current office hours and holiday closures](${SITE_URL}/contact)`);
   lines.push(
     "- Service area: Palo Alto, Menlo Park, Stanford, Mountain View, Los Altos, Los Altos Hills, Sunnyvale, Cupertino, Redwood City, Atherton, Redwood Shores",
   );
