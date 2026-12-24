@@ -103,7 +103,7 @@ const Footer = ({ variant = "default" }: FooterProps) => {
       {/* Redwoods on the footer's top edge with their root network glowing below. */}
       <div
         aria-hidden="true"
-        className="roots-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-128px] bg-no-repeat opacity-60 sm:h-52 sm:bg-[length:1800px_450px] sm:bg-[position:center_-160px]"
+        className="footer-roots roots-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-128px] bg-no-repeat opacity-60 sm:h-52 sm:bg-[length:1800px_450px] sm:bg-[position:center_-160px]"
       />
       <div className="absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-transparent via-evergreen-900/70 to-evergreen-950" aria-hidden="true" />
 

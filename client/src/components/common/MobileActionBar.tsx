@@ -59,9 +59,9 @@ const MobileActionBar = () => {
         <Link
           href="/schedule#appointment"
           aria-label="Request an appointment"
-          className="flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-gold-400 text-[14px] font-bold text-evergreen-950 transition-colors active:bg-gold-300"
+          className="flex min-h-12 items-center justify-center gap-1.5 rounded-full whitespace-nowrap bg-gold-400 text-[14px] font-bold text-evergreen-950 transition-colors active:bg-gold-300"
         >
-          <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+          <CalendarDays className="h-[18px] w-[18px] max-[19.99rem]:hidden" aria-hidden="true" />
           Request a visit
         </Link>
       </div>

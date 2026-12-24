@@ -52,14 +52,16 @@
     --ui-shadow-button: 0 14px 28px -18px rgba(11, 42, 33, 0.55);
     --ui-focus-shadow:
       0 0 0 2px hsl(var(--background)),
-      0 0 0 4px hsl(var(--ring) / 0.34);
+      0 0 0 4px hsl(var(--ring) / 0.85);
   }
 
   html {
+    /* The palette is light only; this stops Android browsers from inverting
+       it automatically in dark mode. */
+    color-scheme: only light;
     /* The header is sticky (in flow); this only offsets anchor jumps:
        64px phone bar; from lg only the 76px main bar stays pinned. */
     --header-height: 64px;
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: rgba(11, 42, 33, 0.08);
   }
 
@@ -103,7 +105,7 @@
     touch-action: manipulation;
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 64rem) {
     html {
       --header-height: 76px;
     }
@@ -111,6 +113,16 @@
 
   main [id] {
     scroll-margin-top: calc(var(--header-height, 64px) + 1rem);
+  }
+}
+
+/* Folded phones (280px or so): let long words break rather than spill. */
+@media (max-width: 21rem) {
+  main {
+    overflow-wrap: anywhere;
+  }
+  main button {
+    white-space: normal !important;
   }
 }
 
@@ -134,7 +146,8 @@
   }
 
   .ui-focus-premium:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow);
   }
 
@@ -154,9 +167,11 @@
       transform var(--fx-fast) var(--fx-ease);
   }
 
-  .ui-link-premium:hover {
-    text-decoration-color: hsl(var(--primary) / 0.72);
-    background-color: hsl(var(--primary) / 0.07);
+  @media (hover: hover) {
+    .ui-link-premium:hover {
+      text-decoration-color: hsl(var(--primary) / 0.72);
+      background-color: hsl(var(--primary) / 0.07);
+    }
   }
 
   .ui-link-premium:active {
@@ -164,7 +179,8 @@
   }
 
   .ui-link-premium:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow);
   }
 
@@ -190,10 +206,12 @@
       transform var(--fx-fast) var(--fx-ease);
   }
 
-  .ui-link-premium-dark:hover {
-    color: hsl(var(--primary-foreground));
-    background-color: hsl(var(--primary-foreground) / 0.1);
-    text-decoration-color: hsl(var(--primary-foreground) / 0.72);
+  @media (hover: hover) {
+    .ui-link-premium-dark:hover {
+      color: hsl(var(--primary-foreground));
+      background-color: hsl(var(--primary-foreground) / 0.1);
+      text-decoration-color: hsl(var(--primary-foreground) / 0.72);
+    }
   }
 
   .ui-link-premium-dark:active {
@@ -201,7 +219,8 @@
   }
 
   .ui-link-premium-dark:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow:
       0 0 0 2px rgba(6, 26, 20, 0.8),
       0 0 0 4px rgba(255, 255, 255, 0.45);
@@ -226,11 +245,13 @@
       transform var(--fx-base) var(--fx-ease);
   }
 
-  .ui-card-interactive:hover {
-    transform: translateY(-2px);
-    border-color: hsl(var(--ui-border-hover));
-    background-color: hsl(var(--ui-surface-hover));
-    box-shadow: var(--ui-shadow-hover);
+  @media (hover: hover) {
+    .ui-card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: hsl(var(--ui-border-hover));
+      background-color: hsl(var(--ui-surface-hover));
+      box-shadow: var(--ui-shadow-hover);
+    }
   }
 
   .ui-card-interactive:active {
@@ -271,9 +292,11 @@
       transform var(--fx-fast) var(--fx-ease);
   }
 
-  .ui-chip-interactive:hover {
-    border-color: hsl(var(--ui-border-hover));
-    background-color: hsl(var(--ui-surface-hover));
+  @media (hover: hover) {
+    .ui-chip-interactive:hover {
+      border-color: hsl(var(--ui-border-hover));
+      background-color: hsl(var(--ui-surface-hover));
+    }
   }
 
   .ui-chip-interactive:active {
@@ -281,7 +304,8 @@
   }
 
   .ui-chip-interactive:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow);
   }
 
@@ -305,9 +329,11 @@
       filter var(--fx-fast) var(--fx-ease);
   }
 
-  .ui-btn-primary:hover {
-    filter: brightness(0.97) saturate(1.03);
-    box-shadow: 0 18px 32px -18px rgba(11, 42, 33, 0.6);
+  @media (hover: hover) {
+    .ui-btn-primary:hover {
+      filter: brightness(0.97) saturate(1.03);
+      box-shadow: 0 18px 32px -18px rgba(11, 42, 33, 0.6);
+    }
   }
 
   .ui-btn-primary:active {
@@ -316,7 +342,8 @@
   }
 
   .ui-btn-primary:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow), var(--ui-shadow-button);
   }
 
@@ -332,9 +359,11 @@
       transform var(--fx-fast) var(--fx-ease);
   }
 
-  .ui-btn-outline:hover {
-    border-color: hsl(var(--primary) / 0.62);
-    background-color: hsl(var(--primary) / 0.08);
+  @media (hover: hover) {
+    .ui-btn-outline:hover {
+      border-color: hsl(var(--primary) / 0.62);
+      background-color: hsl(var(--primary) / 0.08);
+    }
   }
 
   .ui-btn-outline:active {
@@ -343,7 +372,8 @@
   }
 
   .ui-btn-outline:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow);
   }
 
@@ -464,11 +494,13 @@
       transform var(--fx-base) var(--fx-ease);
   }
 
-  .ui-nav-link:hover {
-    transform: translateY(-1px);
-    color: hsl(var(--primary));
-    background-color: hsl(var(--primary) / 0.07);
-    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.12);
+  @media (hover: hover) {
+    .ui-nav-link:hover {
+      transform: translateY(-1px);
+      color: hsl(var(--primary));
+      background-color: hsl(var(--primary) / 0.07);
+      box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.12);
+    }
   }
 
   .ui-nav-link[data-active="true"] {
@@ -508,8 +540,10 @@
       transition: none;
     }
 
-    .ui-nav-link:hover {
-      transform: none;
+    @media (hover: hover) {
+      .ui-nav-link:hover {
+        transform: none;
+      }
     }
   }
 }
@@ -587,10 +621,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -651,13 +681,14 @@
     @apply h-[1.1em] w-[1.1em] shrink-0;
   }
   /* Small phones: a long label wraps instead of pushing the page sideways. */
-  @media (max-width: 399px) {
+  @media (max-width: 24.9375rem) {
     .btn {
       @apply max-w-full whitespace-normal py-2 text-center leading-tight;
     }
   }
   .btn:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
     box-shadow: var(--ui-focus-shadow);
   }
   .btn:active {
@@ -676,36 +707,46 @@
     @apply bg-evergreen-800 text-cream-50;
     box-shadow: 0 14px 30px -18px rgba(6, 26, 20, 0.7);
   }
-  .btn-primary:hover {
-    @apply bg-evergreen-700;
-    box-shadow: 0 18px 36px -18px rgba(6, 26, 20, 0.75);
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .btn-primary:hover {
+      @apply bg-evergreen-700;
+      box-shadow: 0 18px 36px -18px rgba(6, 26, 20, 0.75);
+      transform: translateY(-1px);
+    }
   }
   .btn-gold {
     @apply bg-gold-400 text-evergreen-950;
     box-shadow: 0 16px 36px -18px rgba(224, 182, 94, 0.75);
   }
-  .btn-gold:hover {
-    @apply bg-gold-300;
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .btn-gold:hover {
+      @apply bg-gold-300;
+      transform: translateY(-1px);
+    }
   }
   .btn-outline {
     @apply border border-evergreen-800/25 bg-white/60 text-evergreen-900;
   }
-  .btn-outline:hover {
-    @apply border-evergreen-700/45 bg-white;
+  @media (hover: hover) {
+    .btn-outline:hover {
+      @apply border-evergreen-700/45 bg-white;
+    }
   }
   .btn-outline-light {
     @apply border border-cream-100/30 bg-white/[0.04] text-cream-50;
   }
-  .btn-outline-light:hover {
-    @apply border-cream-100/55 bg-white/10;
+  @media (hover: hover) {
+    .btn-outline-light:hover {
+      @apply border-cream-100/55 bg-white/10;
+    }
   }
   .btn-ghost {
     @apply text-evergreen-800;
   }
-  .btn-ghost:hover {
-    @apply bg-evergreen-50;
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      @apply bg-evergreen-50;
+    }
   }
 
   /* ---- Type ------------------------------------------------------------- */
@@ -776,9 +817,11 @@
       color var(--fx-fast) var(--fx-ease),
       text-decoration-color var(--fx-fast) var(--fx-ease);
   }
-  .prose-rooted a:hover,
-  .link-rooted:hover {
-    @apply text-evergreen-900 decoration-gold-500;
+  @media (hover: hover) {
+    .prose-rooted a:hover,
+    .link-rooted:hover {
+      @apply text-evergreen-900 decoration-gold-500;
+    }
   }
 
   /* ---- Surfaces --------------------------------------------------------- */
@@ -791,11 +834,13 @@
       box-shadow var(--fx-base) var(--fx-ease),
       border-color var(--fx-base) var(--fx-ease);
   }
-  .card-lift:hover {
-    @apply border-evergreen-200 shadow-lift;
-    transform: translateY(-3px);
+  @media (hover: hover) {
+    .card-lift:hover {
+      @apply border-evergreen-200 shadow-lift;
+      transform: translateY(-3px);
+    }
   }
-  .card-lift:focus-within {
+  .card-lift:has(:focus-visible) {
     box-shadow: var(--ui-focus-shadow), 0 32px 80px -36px rgba(11, 42, 33, 0.45);
   }
   .surface-cream {
@@ -846,6 +891,7 @@
   }
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track,
+  [data-ribbon-paused] .marquee-track,
   .marquee[data-paused="true"] .marquee-track {
     animation-play-state: paused;
   }
@@ -1060,6 +1106,21 @@ html[data-video-playing] [data-testid="mobile-action-bar"] {
 .snap-rail > * {
   @apply shrink-0 snap-start;
 }
+/* A scrolling row clips its cards' soft shadow into a hard line. On phones the
+   row reaches further down so the shadow can fade out, and the negative margin
+   gives that space back to the layout. */
+@media (max-width: 39.98rem) and (pointer: coarse) {
+  .rail-room {
+    padding-bottom: 2.75rem;
+    margin-bottom: -1.75rem;
+  }
+}
+@media (max-width: 47.98rem) and (pointer: coarse) {
+  .rail-room-md {
+    padding-bottom: 2.75rem;
+    margin-bottom: -1.75rem;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .marquee {
@@ -1232,7 +1293,7 @@ html[data-cw-daypart="night"] .cw-hero-glow {
 
 /* Phones and tablets: the photo sits below the copy, so the glow follows the
    light strand along the top and pools around the photo instead. */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375rem) {
   .cw-hero-glow,
   html[data-cw-daypart] .cw-hero-glow {
     background:
@@ -1433,7 +1494,7 @@ html[data-cw-phase="eve"] .cw-tree-star {
   mix-blend-mode: normal;
   opacity: calc(var(--cw-halo) * 0.55);
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .cw-strand {
     height: 2.15rem;
   }
@@ -1477,9 +1538,11 @@ html[data-cw-phase="eve"] .cw-tree-star {
   transform: none;
 }
 @media (hover: hover) {
-  .cw-mascot-note:hover::after {
-    opacity: 1;
-    transform: none;
+  @media (hover: hover) {
+    .cw-mascot-note:hover::after {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 /* phones: the note would sit over the greeting, so the tooth only hops */
@@ -1635,9 +1698,11 @@ html[data-cw-season] .cw-pause {
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
-.cw-pause:hover {
-  background: #fff;
-  border-color: rgba(185, 134, 47, 0.85);
+@media (hover: hover) {
+  .cw-pause:hover {
+    background: #fff;
+    border-color: rgba(185, 134, 47, 0.85);
+  }
 }
 .cw-pause:focus-visible {
   outline: 2px solid #1f5a45;
@@ -1978,6 +2043,17 @@ html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
     0 0;
   min-height: 4.6rem;
 }
+/* The greeting has the band to itself: the root artwork joins the flow, so it
+   grows from the rule below the greeting instead of running behind the words. */
+html[data-cw-season] .cw-season-footer:not([data-cw-quiet]) > .footer-roots {
+  position: relative;
+  margin-bottom: -10rem;
+}
+@media (min-width: 40rem) {
+  html[data-cw-season] .cw-season-footer:not([data-cw-quiet]) > .footer-roots {
+    margin-bottom: -13rem;
+  }
+}
 /* The greeting follows the December arc (CSS only: the footer ships no JS). */
 html[data-cw-season][data-cw-phase="eve"] .cw-season-footer:not([data-cw-quiet])::before {
   content: "Merry Christmas from Dr. Wong and the team. Wishing you a peaceful holiday and a bright, healthy new year.";
@@ -1985,12 +2061,12 @@ html[data-cw-season][data-cw-phase="eve"] .cw-season-footer:not([data-cw-quiet])
 html[data-cw-season][data-cw-phase="newyear"] .cw-season-footer:not([data-cw-quiet])::before {
   content: "Happy New Year from Dr. Wong and the team. Wishing you a bright, healthy year ahead.";
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
     --cw-gutter: max(1.5rem, calc((100% - 72rem) / 2 + 1.5rem));
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   html[data-cw-season] .cw-season-footer:not([data-cw-quiet])::before {
     --cw-gutter: max(2rem, calc((100% - 72rem) / 2 + 2rem));
   }
@@ -2066,8 +2142,10 @@ html[data-cw-season] .cw-snowfield {
   animation: cw-hop 0.6s var(--cw-season-ease) 2 alternate;
 }
 @media (hover: hover) {
-  .cw-hop:hover {
-    transform: rotate(-8deg) scale(1.06);
+  @media (hover: hover) {
+    .cw-hop:hover {
+      transform: rotate(-8deg) scale(1.06);
+    }
   }
 }
 @keyframes cw-hop {
@@ -2080,12 +2158,14 @@ html[data-cw-season] .cw-snowfield {
 html[data-cw-season] main:not([data-cw-quiet]) .cw-card-corner::after {
   content: "";
   position: absolute;
-  top: 6px;
+  /* The leaves fill the middle of a 64-unit square, so the box is 64px to
+     draw them about 26px wide. Smaller than that, they read as a smudge. */
+  top: 5px;
   right: 6px;
-  width: 40px;
-  height: 40px;
+  width: 64px;
+  height: 64px;
   background: url("/seasonal/christmas-2026/corner.svg") top right / contain no-repeat;
-  opacity: 0.7;
+  opacity: 0.9;
   pointer-events: none;
 }
 
@@ -2139,8 +2219,10 @@ html[data-cw-season] .cw-gift {
   transition: transform 0.6s var(--cw-season-ease);
 }
 @media (hover: hover) {
-  .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
-    transform: rotate(9deg);
+  @media (hover: hover) {
+    .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
+      transform: rotate(9deg);
+    }
   }
 }
 @keyframes cw-ornament-drop {
@@ -2213,8 +2295,110 @@ html[data-cw-season] .cw-gift {
     opacity: 1;
     transform: none;
   }
-  .cw-hop:hover,
-  .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
-    transform: none;
+  @media (hover: hover) {
+    .cw-hop:hover,
+    .cw-ornament-wrap[data-play] .cw-ornament:hover > .cw-art {
+      transform: none;
+    }
+  }
+}
+
+/* ==========================================================================
+   Windows contrast themes drop backgrounds and shadows. Give filled controls
+   an edge so they still read as buttons, fields, and cards.
+   ========================================================================== */
+@media (forced-colors: active) {
+  .btn,
+  .card,
+  .pill,
+  .surface-evergreen,
+  [data-testid="mobile-action-bar"] a {
+    border: 1px solid;
+  }
+  [aria-checked="true"],
+  [aria-pressed="true"],
+  :has(> input:checked) {
+    outline: 2px solid Highlight;
+  }
+  /* Tailwind's outline-none is a transparent outline, which these themes paint
+     in a solid color. Keep that for the focused element only. */
+  .outline-none:not(:focus-visible) {
+    outline: none;
+  }
+  .cw-snow,
+  .cw-garland {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Print: content only. Sticky chrome would repeat on every sheet, and
+   scroll-driven reveals never run on paper, which left sections blank.
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    /* Browsers drop backgrounds on paper, so pale text on dark bands would
+       vanish. One ink on white, whatever the visitor's print settings. */
+    color: #14231d !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .btn,
+  .pill {
+    border: 1px solid #14231d;
+  }
+  /* Captions that sit on a photo get a white plate instead of a gradient. */
+  .print-label,
+  a.absolute.rounded-full,
+  span.absolute.rounded-full,
+  figure.absolute,
+  figcaption.absolute {
+    background-color: #fff !important;
+  }
+  header.sticky {
+    position: static !important;
+  }
+  header nav,
+  header button,
+  .skip-link,
+  .cw-season-only,
+  .cw-snow,
+  .cw-pause,
+  [data-testid="mobile-action-bar"],
+  [data-testid="consent-banner"],
+  [data-marquee-clone],
+  footer nav {
+    display: none !important;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee-track > li {
+    width: 50%;
+    padding-bottom: 1rem;
+  }
+  .card,
+  figure,
+  img,
+  details {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }

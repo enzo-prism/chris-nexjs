@@ -181,7 +181,9 @@ export default function GalleryLightbox({
             </button>
 
             <div
-              className="mx-auto flex h-full w-full max-w-[1400px] items-center justify-center px-4 pb-32 pt-16 sm:px-20 sm:pb-28 sm:pt-16"
+              // The photo takes whatever the caption leaves, so the two never
+              // overlap, however short the screen is.
+              className="mx-auto flex h-full w-full max-w-[1400px] flex-col items-center gap-4 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[4.5rem] sm:px-24 [@media(max-height:30rem)]:gap-2 [@media(max-height:30rem)]:pt-4"
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
               onClick={(event) => {
@@ -191,7 +193,7 @@ export default function GalleryLightbox({
                 }
               }}
             >
-              <div className="group relative h-[64vh] w-full overflow-hidden rounded-[1.5rem] bg-black/25 ring-1 ring-white/10 sm:h-[70vh]">
+              <div className="group relative min-h-0 w-full flex-1 overflow-hidden rounded-[1.5rem] bg-black/25 ring-1 ring-white/10">
                 {activeItem.kind === "image" ? (
                   <Image
                     src={activeItem.src}
@@ -236,18 +238,16 @@ export default function GalleryLightbox({
                   </>
                 )}
               </div>
-            </div>
 
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-4 pb-5 sm:pb-6">
-              <div className="mx-auto flex max-w-3xl flex-col items-center gap-1.5 text-center">
-                <p className="font-heading text-xl font-medium text-cream-50 sm:text-2xl" aria-hidden="true">
+              <div className="pointer-events-none flex max-w-3xl shrink-0 flex-col items-center gap-1.5 text-center [@media(max-height:30rem)]:flex-row [@media(max-height:30rem)]:gap-3">
+                <p className="font-heading text-xl font-medium leading-tight text-cream-50 sm:text-2xl [@media(max-height:30rem)]:text-lg" aria-hidden="true">
                   {activeItem.title}
                 </p>
-                <p className="text-sm leading-6 text-evergreen-100/85" aria-hidden="true">
+                <p className="text-sm leading-6 text-evergreen-100/85 [@media(max-height:30rem)]:hidden" aria-hidden="true">
                   {activeItem.description}
                 </p>
                 <p
-                  className="mt-1 rounded-full border border-cream-100/20 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-cream-100"
+                  className="mt-1 whitespace-nowrap rounded-full border border-cream-100/20 bg-white/[0.06] px-3 py-1 text-xs font-semibold text-cream-100 [@media(max-height:30rem)]:mt-0"
                   aria-live="polite"
                 >
                   {activeIndex + 1} / {items.length}

@@ -39,7 +39,7 @@ const RelatedServices = ({
         </div>
 
         {/* Phones: a swipe row; sm+: a grid. */}
-        <ul className="reveal-stagger -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scroll-padding-inline:1rem] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <ul className="rail-room reveal-stagger -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scroll-padding-inline:1rem] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {items.map((item) => (
             <li key={item.href} className="w-[78%] max-w-[20rem] shrink-0 snap-start sm:w-auto sm:max-w-none">
             <Link href={item.href} className="card card-lift group flex h-full flex-col gap-4 p-5 outline-none sm:p-6">

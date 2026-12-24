@@ -392,7 +392,7 @@ const About = () => {
         <PracticeLineage className="mt-12 lg:mt-16" />
 
         <div className="-mx-4 mt-12 md:mx-0">
-          <ul className="snap-rail px-4 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+          <ul className="snap-rail rail-room-md px-4 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
             {historyQuotes.map((q) => (
               <li key={q.name} className="w-[82vw] max-w-[22rem] md:w-auto md:max-w-none">
                 <ReviewCard review={q} />
@@ -506,7 +506,7 @@ const About = () => {
 
         <h3 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">Hygiene team</h3>
         <div className="-mx-4 mt-4 sm:mx-0">
-          <ul className="snap-rail px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+          <ul className="snap-rail rail-room px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3">
             {hygiene.map((member) => (
               <li key={member.slug} className="w-[80vw] max-w-[20rem] sm:w-auto sm:max-w-none">
                 <TeamCard member={member} showBio sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 26rem" />
@@ -517,7 +517,7 @@ const About = () => {
 
         <h3 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">Clinical, front desk & specialist care</h3>
         <div className="-mx-4 mt-4 sm:mx-0">
-          <ul className="snap-rail px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          <ul className="snap-rail rail-room px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4">
             {others.map((member) => (
               <li key={member.slug} className="w-[80vw] max-w-[20rem] sm:w-auto sm:max-w-none">
                 <TeamCard member={member} showBio sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 20rem" />
@@ -566,7 +566,7 @@ const About = () => {
             </ul>
           </div>
           <div className="-mx-4 min-w-0 sm:mx-0">
-            <ul className="snap-rail px-4 sm:px-0" aria-label="Photos from Dr. Wong’s wedding">
+            <ul className="snap-rail rail-room px-4 sm:px-0" aria-label="Photos from Dr. Wong’s wedding">
               {weddingPhotos.map((photo) => (
                 <li key={photo.src} className="w-[62vw] max-w-[15rem] sm:w-[13.5rem]">
                   <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-cream-200 shadow-soft">

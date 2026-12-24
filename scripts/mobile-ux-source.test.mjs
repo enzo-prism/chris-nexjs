@@ -265,6 +265,40 @@ assert(
   "keep the /schedule header compact so step 1 of the form is visible on a phone",
 );
 
+// 20. Every browser and device: breakpoints follow the reader's text size,
+// touch screens get no stuck hover styles, and Back is not animated.
+const globalsCss = read("app/globals.css");
+const tailwindSource = read("tailwind.config.ts");
+const walk = (dir) =>
+  readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) =>
+    entry.isDirectory() ? walk(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`],
+  );
+const pxVariantFiles = walk("client/src").filter(
+  (file) => /\.tsx?$/.test(file) && /\b(?:min|max)-\[[\d.]+px\]:/.test(read(file)),
+);
+assert(
+  "Breakpoints are in rem, so larger browser text gets the roomier layout",
+  !/screens:\s*\{[^}]*\dpx/.test(tailwindSource) &&
+    !/@media[^{]*(?:min|max)-width:\s*[\d.]+px/.test(globalsCss) &&
+    pxVariantFiles.length === 0,
+  `use rem, not px, for width breakpoints ${pxVariantFiles.join(", ")}`,
+);
+assert(
+  "Hover styles apply only where the device can hover",
+  /hoverOnlyWhenSupported:\s*true/.test(tailwindSource),
+  "keep future.hoverOnlyWhenSupported in tailwind.config.ts",
+);
+assert(
+  "No page-wide smooth scrolling (Firefox animates Back and stops short)",
+  !/scroll-behavior:\s*smooth/.test(globalsCss),
+  "glide per click in AppPageShell instead",
+);
+assert(
+  "Print and high-contrast styles exist",
+  /@media print/.test(globalsCss) && /@media \(forced-colors: active\)/.test(globalsCss),
+  "keep the print and forced-colors blocks in globals.css",
+);
+
 // ---- report ----
 for (const c of checks) {
   console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}${c.ok || !c.detail ? "" : `\n        ↳ ${c.detail}`}`);

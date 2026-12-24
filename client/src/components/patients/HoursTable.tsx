@@ -50,7 +50,7 @@ export function HoursTable({ className, caption = "Regular office hours" }: Hour
               <th
                 scope="row"
                 className={cn(
-                  "py-2.5 pl-3 pr-2 text-left min-[400px]:pr-4 font-medium text-ink",
+                  "py-2.5 pl-3 pr-2 text-left min-[25rem]:pr-4 font-medium text-ink",
                   isToday && "font-semibold text-evergreen-800",
                 )}
               >
@@ -63,7 +63,7 @@ export function HoursTable({ className, caption = "Regular office hours" }: Hour
               </th>
               <td
                 className={cn(
-                  "whitespace-nowrap py-2.5 pr-3 text-right tabular-nums",
+                  "whitespace-nowrap max-[21rem]:whitespace-normal py-2.5 pr-3 text-right tabular-nums",
                   closed ? "text-ink-muted" : "text-ink-soft",
                   isToday && (!closed || special) && "font-semibold text-evergreen-800",
                 )}

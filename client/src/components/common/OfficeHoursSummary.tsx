@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { officeInfo } from "@/lib/data";
 import { useHolidayNotice } from "@/components/patients/useHolidayNotice";
 import { cn } from "@/lib/utils";
@@ -58,15 +60,26 @@ const OfficeHoursSummary = ({
   if (variant === "inline") {
     return (
       <div className={cn("space-y-1", className)}>
-        <p className={cn("leading-relaxed", hoursClassName)}>
-          Regular hours:{" "}
-          {regularHours.map((item, index) => (
-            // inline-block: a day and its hours move to the next line together.
-            <span key={item.label} className="mr-1.5 inline-block">
-              {item.shortLabel}: <span className="whitespace-nowrap">{item.value}</span>
-              {index < regularHours.length - 1 ? " ·" : null}
-            </span>
-          ))}
+        {/* Each day hangs its dot in the gap to its left, and the clipped edge
+            hides the dot when that day starts a new line. */}
+        <p className={cn("overflow-hidden leading-relaxed", hoursClassName)}>
+          <span className="-ml-3.5 flex flex-wrap">
+            <span className="pl-3.5">Regular hours:</span>{" "}
+            {regularHours.map((item, index) => (
+              <Fragment key={item.label}>
+                <span
+                  className={cn(
+                    "relative",
+                    index === 0
+                      ? "pl-3.5 -ml-2"
+                      : "pl-3.5 before:absolute before:left-1.5 before:content-['·']",
+                  )}
+                >
+                  {item.shortLabel}: <span className="whitespace-nowrap">{item.value}</span>
+                </span>{" "}
+              </Fragment>
+            ))}
+          </span>
         </p>
         {temporaryNotice}
       </div>

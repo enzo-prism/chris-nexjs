@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import Link from "next/link";
@@ -60,7 +61,7 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
         compact ? "min-w-0" : "shrink-0",
       )}
     >
-      <LogoMark className={cn("shrink-0 text-evergreen-800", compact ? "h-8 w-8 min-[400px]:h-9 min-[400px]:w-9" : "h-11 w-11")} />
+      <LogoMark className={cn("shrink-0 text-evergreen-800", compact ? "h-8 w-8 min-[25rem]:h-9 min-[25rem]:w-9" : "h-11 w-11")} />
       <span
         className={cn(
           "flex flex-col leading-none",
@@ -71,7 +72,11 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
           className={cn(
             "font-heading font-medium tracking-[-0.01em] text-ink",
             compact
-              ? "truncate text-[0.92rem] min-[375px]:text-[1rem] min-[400px]:text-[1.06rem]"
+              // The padding keeps Safari from slicing the tops off the capitals:
+              // `truncate` clips to a line box shorter than the letters.
+              // The sizes leave spare width because the same letters come out up
+              // to 4% wider on systems that hint fonts.
+              ? "-my-[0.2em] truncate py-[0.2em] text-[0.7rem] min-[20rem]:text-[0.86rem] min-[23.4375rem]:text-[0.94rem] min-[24.375rem]:text-[1rem] min-[25rem]:text-[1.06rem]"
               : "whitespace-nowrap text-[1.3rem]",
           )}
         >
@@ -89,8 +94,8 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
             WORDMARK_SUBLINE_SHORT
           ) : (
             <>
-              <span className="hidden min-[1440px]:inline">{WORDMARK_SUBLINE_FULL}</span>
-              <span className="min-[1440px]:hidden">{WORDMARK_SUBLINE_SHORT}</span>
+              <span className="hidden min-[90rem]:inline">{WORDMARK_SUBLINE_FULL}</span>
+              <span className="min-[90rem]:hidden">{WORDMARK_SUBLINE_SHORT}</span>
             </>
           )}
         </span>
@@ -181,6 +186,18 @@ const Header = ({ variant = "default" }: HeaderProps) => {
     requestAnimationFrame(() => menuButtonRef.current?.focus());
   }, []);
 
+  // Turning a tablet sideways can cross into the desktop layout, where the
+  // open panel is hidden but would still lock scrolling.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, [mobileMenuOpen]);
+
   const trapFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "Tab" || !panelRef.current) return;
     // Only elements that can really take focus right now: links inside a
@@ -216,11 +233,16 @@ const Header = ({ variant = "default" }: HeaderProps) => {
     hoverTimer.current = window.setTimeout(() => setOpenMenu(null), 180);
   };
 
+  // Tabbing past a dropdown's last link closes it.
+  const closeWhenFocusLeaves = (event: ReactFocusEvent<HTMLLIElement>) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenMenu(null);
+  };
+
   const phoneHref = `tel:${officeInfo.phoneE164}`;
 
   if (variant === "conversion") {
     return (
-      <header className="sticky top-0 z-[100] border-b border-cream-300/80 bg-cream-50/95 backdrop-blur">
+      <header className="sticky top-0 z-[100] border-b border-cream-300/80 bg-cream-50/[0.97] backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -235,7 +257,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
             className="btn btn-primary btn-sm shrink-0"
           >
             <Phone aria-hidden="true" />
-            <span className="hidden min-[360px]:inline sm:hidden">Call</span>
+            <span className="hidden min-[22.5rem]:inline sm:hidden">Call</span>
             <span className="hidden sm:inline">{officeInfo.phone}</span>
           </a>
         </div>
@@ -257,6 +279,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
         className="relative"
         onPointerEnter={(e) => e.pointerType === "mouse" && hoverOpen(id)}
         onPointerLeave={(e) => e.pointerType === "mouse" && hoverClose()}
+        onBlur={closeWhenFocusLeaves}
       >
         <Button
           type="button"
@@ -370,14 +393,14 @@ const Header = ({ variant = "default" }: HeaderProps) => {
       <div
         ref={navRef}
         className={cn(
-          "relative border-b bg-cream-50/90 backdrop-blur-xl backdrop-saturate-150 transition-[box-shadow,border-color] duration-300",
+          "relative border-b bg-cream-50/[0.97] backdrop-blur-xl backdrop-saturate-150 transition-[box-shadow,border-color] duration-300",
           scrolled || openMenu ? "border-cream-300/80 shadow-[0_10px_30px_-24px_rgba(11,42,33,0.45)]" : "border-transparent",
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:h-[4.75rem] lg:px-8">
           <Link
             href="/"
-            className="ui-focus-premium -ml-1 flex min-h-11 min-w-0 items-center rounded-2xl p-1 min-[1440px]:min-w-max lg:min-w-0 lg:shrink-0"
+            className="ui-focus-premium -ml-1 flex min-h-11 min-w-0 items-center rounded-2xl p-1 min-[90rem]:min-w-max lg:min-w-0 lg:shrink-0"
             aria-label="Christopher B. Wong, DDS home"
           >
             <span className="min-w-0 lg:hidden">
@@ -393,6 +416,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
               <li
                 onPointerEnter={(e) => e.pointerType === "mouse" && hoverOpen("services")}
                 onPointerLeave={(e) => e.pointerType === "mouse" && hoverClose()}
+                onBlur={closeWhenFocusLeaves}
               >
                 <Button
                   type="button"
@@ -462,7 +486,8 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                       <div>
                         <p className="eyebrow eyebrow-light gap-2 text-xs tracking-[0.1em]">Not sure where to start?</p>
                         <p className="mt-3 font-heading text-[1.35rem] leading-snug text-cream-50">
-                          Begin with a <em className="text-gold-300">relaxed</em> new-patient exam.
+                          Begin with a <em className="text-gold-300">relaxed</em>{" "}
+                          <span className="whitespace-nowrap">new-patient exam.</span>
                         </p>
                         <p className="mt-2 text-sm text-evergreen-100">
                           Dr. Wong explains what he sees before recommending anything.
@@ -530,7 +555,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
               data-analytics-context="header-call-mobile"
               // Below 360px the practice name needs the room; Call stays in the
               // menu and the bottom action bar.
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-evergreen-800/15 bg-white text-evergreen-800 min-[360px]:flex lg:hidden"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-evergreen-800/15 bg-white text-evergreen-800 min-[22.5rem]:flex lg:hidden"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
             </a>
@@ -543,10 +568,10 @@ const Header = ({ variant = "default" }: HeaderProps) => {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-haspopup="dialog"
-              className="h-11 min-w-11 gap-2 rounded-full bg-evergreen-800 px-3 text-[15px] min-[400px]:px-4 font-semibold text-cream-50 hover:bg-evergreen-700 hover:text-cream-50 active:bg-evergreen-700 active:text-cream-50 lg:hidden [&_svg]:size-5"
+              className="h-11 min-w-11 gap-2 rounded-full bg-evergreen-800 px-3 text-[15px] min-[28.75rem]:px-4 font-semibold text-cream-50 hover:bg-evergreen-700 hover:text-cream-50 active:bg-evergreen-700 active:text-cream-50 lg:hidden [&_svg]:size-5"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden min-[400px]:inline">Menu</span>
+              <span className="hidden min-[28.75rem]:inline">Menu</span>
             </Button>
           </div>
         </div>

@@ -34,7 +34,7 @@ export function FeatureGrid({
   return (
     <ul
       className={cn(
-        rail ? "snap-rail -mx-4 px-4 sm:mx-0 sm:grid sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0" : "reveal-stagger grid gap-4",
+        rail ? "snap-rail rail-room -mx-4 px-4 sm:mx-0 sm:grid sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0" : "reveal-stagger grid gap-4",
         colsClass[columns],
         className,
       )}

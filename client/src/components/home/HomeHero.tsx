@@ -30,12 +30,12 @@ export function HomeHero() {
       <HeroGlow />
       <HeroStrand />
       <HeroSnow className="absolute inset-x-0 top-0 z-[1] h-[min(100%,58rem)]" />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-6 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-8 lg:pb-10 lg:pt-14">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-6 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-8 lg:pb-10 lg:pt-14">
         <div className="relative z-10">
           <HeroSantaTooth placement="corner" />
           <SeasonalGreeting />
           <div className="rise-in flex flex-wrap items-center gap-2">
-            <span className="pill hidden min-[400px]:inline-flex">
+            <span className="pill hidden min-[25rem]:inline-flex">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint-400 opacity-60 motion-reduce:animate-none" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-mint-500" />
@@ -64,14 +64,14 @@ export function HomeHero() {
             before any treatment.
           </p>
 
-          <div className="rise-in rise-in-3 mt-8 grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.2fr_1fr] min-[400px]:grid-cols-2 sm:flex sm:flex-wrap">
-            <Link href="/schedule#appointment" className="btn btn-primary btn-lg whitespace-nowrap max-[399px]:px-4" data-analytics-context="hero-book">
+          <div className="rise-in rise-in-3 mt-8 grid grid-cols-1 gap-3 min-[22.5rem]:grid-cols-[1.2fr_1fr] min-[25rem]:grid-cols-2 sm:flex sm:flex-wrap">
+            <Link href="/schedule#appointment" className="btn btn-primary btn-lg whitespace-nowrap max-[24.9375rem]:px-4" data-analytics-context="hero-book">
               <CalendarDays aria-hidden="true" />
               Request a visit
             </Link>
             <a
               href={`tel:${officeInfo.phoneE164}`}
-              className="btn btn-outline btn-lg whitespace-nowrap max-[399px]:px-4"
+              className="btn btn-outline btn-lg whitespace-nowrap max-[24.9375rem]:px-4"
               data-analytics-context="hero-call"
               aria-label={`Call Dr. Wong's office at ${officeInfo.phone}`}
             >
@@ -85,7 +85,7 @@ export function HomeHero() {
             href="#team"
             className="rise-in rise-in-4 group mt-8 inline-flex items-center gap-3 rounded-full py-1 pr-2 outline-none focus-visible:ring-2 focus-visible:ring-evergreen-500"
           >
-            <span className="flex shrink-0 -space-x-3" aria-hidden="true">
+            <span className="flex shrink-0 -space-x-3 max-[19.99rem]:[&>:nth-child(n+3)]:hidden" aria-hidden="true">
               {faces.map((m) => (
                 <Image
                   key={m.slug}

@@ -147,9 +147,9 @@ export default function CosmeticDentistry() {
         </div>
       </Section>
       <FAQSection title="Planning your visit" items={questions} />
-      <Section tone="white" spacing="tight" width="narrow" labelledBy="visit-title">
+      <Section tone="white" spacing="tight" labelledBy="visit-title" innerClassName="grid gap-5 lg:grid-cols-2 lg:gap-16">
         <SectionHeading id="visit-title" title="What to bring to your first visit" />
-        <div className="prose-rooted mt-5 space-y-4">
+        <div className="prose-rooted space-y-4">
           <p>
             A photo of your own smile before a chip or change in color can be a useful starting point.
             Mention any previous dental work, sensitivity and dates you have in mind.

@@ -1,3 +1,4 @@
+import { revealFocused } from "@/lib/revealFocused";
 import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -132,7 +133,10 @@ const ContactForm = () => {
       submitLockRef.current = false;
       setSubmitErrorKind(contactSubmitErrorKind(error));
       setSubmissionState("error");
-      window.requestAnimationFrame(() => errorSummaryRef.current?.focus());
+      window.requestAnimationFrame(() => {
+        errorSummaryRef.current?.focus();
+        revealFocused();
+      });
     },
   });
 
@@ -140,7 +144,10 @@ const ContactForm = () => {
     if (!privacyConsent) {
       setPrivacyError(true);
       setSubmissionState("validation-error");
-      window.requestAnimationFrame(() => privacyRef.current?.focus());
+      window.requestAnimationFrame(() => {
+        privacyRef.current?.focus();
+        revealFocused();
+      });
       return;
     }
     if (submitLockRef.current) return;
@@ -167,6 +174,8 @@ const ContactForm = () => {
   const onInvalid = () => {
     if (!privacyConsent) setPrivacyError(true);
     setSubmissionState("validation-error");
+    // react-hook-form focuses the first invalid field right after this runs.
+    window.setTimeout(revealFocused, 50);
   };
 
   const retrySubmission = () => {

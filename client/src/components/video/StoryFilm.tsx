@@ -19,7 +19,8 @@ type StoryFilmProps = {
   readonly onDark?: boolean;
 };
 
-const PHONE_QUERY = "(max-width: 639px)";
+const PHONE_QUERY = "not all and (min-width: 40rem)";
+const WIDE_FILM = "max-w-[min(64rem,max(28rem,calc((100svh-6rem)*1.7778)))]";
 
 /**
  * "Full Circle" film block: a static, CLS-free poster on first paint
@@ -139,14 +140,15 @@ export function StoryFilm({
       <div
         className={cn(
           "mx-auto",
-          // A 9:16 player never grows taller than the screen (header + gutter).
+          // Neither player grows taller than the screen (header + gutter); on
+          // a phone held sideways the wide film keeps a 28rem floor.
           current?.aspect === "9/16"
             ? "max-w-[min(24rem,calc((100svh-7.5rem)*0.5625))]"
             : current
-              ? "max-w-5xl"
+              ? WIDE_FILM
               : short
-                ? "max-w-[min(24rem,calc((100svh-7.5rem)*0.5625))] sm:max-w-5xl"
-                : "max-w-5xl",
+                ? "max-w-[min(24rem,calc((100svh-7.5rem)*0.5625))] sm:max-w-[min(64rem,max(28rem,calc((100svh-6rem)*1.7778)))]"
+                : WIDE_FILM,
         )}
       >
         {current ? (

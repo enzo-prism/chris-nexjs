@@ -60,7 +60,7 @@ const RelatedServicePosts = ({
           </Link>
         </div>
         {/* Phones: a swipe row; md+: three columns. */}
-        <ul className="reveal-stagger -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scroll-padding-inline:1rem] md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+        <ul className="rail-room-md reveal-stagger -mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 [scroll-padding-inline:1rem] md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {posts.map((post) => (
             <li key={post.slug} className="w-[80%] max-w-[21rem] shrink-0 snap-start md:w-auto md:max-w-none">
               <BlogPostCard post={post} />

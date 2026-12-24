@@ -284,7 +284,7 @@ const Testimonials = ({ initialTestimonials }: TestimonialsProps) => {
           </Link>
         </div>
         <div className="-mx-4 mt-10 sm:mx-0">
-        <ul className="snap-rail px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 xl:grid-cols-4">
+        <ul className="snap-rail rail-room px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 xl:grid-cols-4">
           {mentionPeople.map((p) => (
             <li key={p.filter} className="card card-lift flex w-[82vw] max-w-[21rem] flex-col overflow-hidden sm:w-auto sm:max-w-none">
               <div className="flex items-center gap-4 p-5 pb-0">
@@ -294,7 +294,7 @@ const Testimonials = ({ initialTestimonials }: TestimonialsProps) => {
                   width={128}
                   height={128}
                   sizes="64px"
-                  className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                  className="h-16 w-16 shrink-0 rounded-2xl bg-cream-200 object-cover ring-1 ring-evergreen-900/10"
                   style={{ objectPosition: p.focus }}
                 />
                 <div className="min-w-0">

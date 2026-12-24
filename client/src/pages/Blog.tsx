@@ -189,7 +189,7 @@ const Blog = ({ initialPosts }: BlogProps) => {
                   type="search"
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
-                  placeholder="Try “crown”, “sensitivity”, “retainer”"
+                  placeholder="Try “crown” or “retainer”"
                   enterKeyHint="search"
                   autoComplete="off"
                   className="min-h-11 w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted/80"
