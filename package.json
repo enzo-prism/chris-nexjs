@@ -167,7 +167,8 @@
       "minimatch>brace-expansion": "2.1.4",
       "express>qs": "6.16.0",
       "body-parser>qs": "6.16.0",
-      "express>body-parser": "1.20.9"
+      "express>body-parser": "1.20.9",
+      "recharts>es-toolkit": "1.53.1"
     }
   },
   "packageManager": "pnpm@10.12.4"

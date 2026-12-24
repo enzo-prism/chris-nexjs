@@ -64,6 +64,12 @@ bike-ride label on `/dentist-stanford`, so no `lastmod` moved.
 
 See [design-system.md](design-system.md) for how to use them.
 
+## Dependency patch
+
+An advisory published after the last release (GHSA-mc5p-3gj7-h877, high) made
+the CI production audit fail. `es-toolkit`, used only through `recharts`, is
+pinned from 1.52.0 to the patched 1.53.1 in `pnpm.overrides`.
+
 ## Regression coverage
 
 - `scripts/office-day.test.ts` (in `test:api`): regular day, short day,
