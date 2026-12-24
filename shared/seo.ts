@@ -1,5 +1,6 @@
 import { officeInfo } from "./officeInfo";
 import { stripMarkdownToPlainText } from "./blog";
+import { SMS_BRAND_NAME } from "./sms";
 
 export type SeoDefinition = {
   title: string;
@@ -510,6 +511,13 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     canonicalPath: "/privacy-policy",
     ogImage: DEFAULT_OG_IMAGE,
   },
+  "/sms-terms": {
+    title: "SMS Terms | Christopher B. Wong, DDS",
+    description:
+      `Read the texting terms for ${SMS_BRAND_NAME}, including one optional post-visit Google review invitation, STOP, HELP, and mobile-number privacy.`,
+    canonicalPath: "/sms-terms",
+    ogImage: DEFAULT_OG_IMAGE,
+  },
   "/terms": {
     title: "Terms of Service | Christopher B. Wong, DDS",
     description:
@@ -607,7 +615,9 @@ const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
   "/dental-veneers": "2026-12-19",
   "/accessibility": REDESIGN_LAUNCH_DATE,
   "/hipaa": REDESIGN_LAUNCH_DATE,
+  // Pending Dr. Wong's approval of SMS copy: do not stamp today's date.
   "/privacy-policy": REDESIGN_LAUNCH_DATE,
+  "/sms-terms": REDESIGN_LAUNCH_DATE,
   "/terms": "2026-11-25",
 };
 
@@ -645,6 +655,7 @@ function resolveSeoCluster(pathname: string): NonNullable<SeoDefinition["seoClus
   if (
     pathname === "/privacy-policy" ||
     pathname === "/terms" ||
+    pathname === "/sms-terms" ||
     pathname === "/hipaa" ||
     pathname === "/accessibility"
   ) {
