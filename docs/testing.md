@@ -32,6 +32,8 @@ Command reference for contract, UI, SEO, and performance checks.
     `attribution` wire field, and Vercel event property priority. The
     schedule and contact contract tests assert the channel reaches the office
     inbox payload and that a malformed value never blocks a lead.
+  - Includes `scripts/office-day.test.ts`: the "today" hours follow holiday
+    closures and short days, in Palo Alto time.
   - Mocks all outbound delivery. A contract test must never contact Formspree,
     CRM, Slack, or another production vendor.
 - `pnpm run test:routes`

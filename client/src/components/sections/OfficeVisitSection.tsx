@@ -99,7 +99,7 @@ export default function OfficeVisitSection({
         </article>
 
         {/* Hours + phone */}
-        <div className="grid content-start gap-5">
+        <div className="grid min-w-0 content-start gap-5">
           <article className="card p-5 sm:p-6" aria-labelledby={`${id}-hours-title`}>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <h3 id={`${id}-hours-title`} className="h-card flex items-center gap-2 text-[1.3rem]">

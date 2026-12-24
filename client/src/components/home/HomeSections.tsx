@@ -40,7 +40,7 @@ export function CurrentPatientStrip() {
   return (
     <nav aria-label="For current patients" className="border-y border-cream-300/70 bg-cream-100/80">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2 sm:px-6 lg:px-8">
-        <span className="mr-2 text-sm font-semibold text-ink-muted">Already a patient?</span>
+        <span className="mr-2 text-sm font-semibold text-ink-muted max-sm:w-full max-sm:px-3 max-sm:pt-1.5">Already a patient?</span>
         <Link href="/patient-resources" className={linkClass}>
           <ClipboardList className="h-4 w-4" aria-hidden="true" />
           Patient forms
@@ -146,7 +146,7 @@ export function CareFinder() {
           See every service
         </Link>{" "}
         or{" "}
-        <a href={`tel:${officeInfo.phoneE164}`} className="link-rooted" data-analytics-context="finder-call">
+        <a href={`tel:${officeInfo.phoneE164}`} className="link-rooted whitespace-nowrap" data-analytics-context="finder-call">
           call {officeInfo.phone}
         </a>
         .
@@ -165,7 +165,7 @@ export function StorySection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[360px] bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-150px] bg-no-repeat opacity-50"
+        className="roots-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 sm:h-36 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-150px] bg-no-repeat opacity-50"
       />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -273,10 +273,10 @@ export function TeamSection() {
           ))}
           {/* Fills the grid's last slot (2 cols: 8th cell; lg 3 cols: spans 2; xl 4 cols: 8th cell). */}
           <li className="w-[78vw] max-w-[20rem] sm:w-auto sm:max-w-none lg:col-span-2 xl:col-span-1">
-            <div className="surface-evergreen on-dark flex h-full flex-col justify-between gap-6 rounded-[1.75rem] p-6 sm:p-7">
+            <div className="surface-evergreen on-dark flex h-full flex-col justify-between gap-6 rounded-[1.75rem] p-6 sm:p-7 sm:max-xl:justify-center sm:max-xl:gap-8 lg:max-xl:p-12">
               <div>
                 <p className="eyebrow eyebrow-light">Before your visit</p>
-                <h3 className="h-card mt-3 text-[1.6rem] leading-tight">
+                <h3 className="h-card mt-3 text-[1.6rem] leading-tight lg:max-xl:text-[2.2rem]">
                   Questions? <em>Just ask.</em>
                 </h3>
                 <p className="mt-3 text-[15px] leading-6 text-evergreen-100">
@@ -284,7 +284,7 @@ export function TeamSection() {
                   and find a visit time that fits your week.
                 </p>
               </div>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 lg:max-xl:flex-row">
                 <Link
                   href="/schedule#appointment"
                   className="btn btn-gold"
@@ -383,10 +383,10 @@ export function OfficeSection() {
           </figcaption>
         </figure>
         <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] lg:aspect-auto">
-          <Image src="/images/office/garden-view-operatory.webp" alt="Treatment room with a window onto the garden" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+          <Image src="/images/office/garden-view-operatory.webp" alt="Treatment room with a window onto the garden" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" className="object-cover" />
         </figure>
         <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] lg:aspect-auto">
-          <Image src="/images/redesign/office-reception-waiting.webp" alt="Reception and waiting area with wood-slat walls and navy seating" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover" />
+          <Image src="/images/redesign/office-reception-waiting.webp" alt="Reception and waiting area with wood-slat walls and navy seating" fill sizes="(max-width: 639px) 105vw, (max-width: 1023px) 50vw, 25vw" className="object-cover" />
         </figure>
         {easyParking ? (
           <div className="sm:col-span-2">
@@ -510,7 +510,7 @@ export function VisitSection() {
               className="object-cover object-[60%_35%]"
             />
           </div>
-          <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-7">
+          <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-7 lg:max-xl:grid-cols-1">
             <div>
               <h3 className="flex items-center gap-2 font-semibold text-ink">
                 <MapPin className="h-4 w-4 text-evergreen-600" aria-hidden="true" />
@@ -540,7 +540,7 @@ export function VisitSection() {
                 {hoursRows.map(([label, key]) => (
                   <div key={key} className="contents">
                     <dt className="font-medium text-ink">{label}</dt>
-                    <dd>{officeInfo.hours[key]}</dd>
+                    <dd className="whitespace-nowrap">{officeInfo.hours[key]}</dd>
                   </div>
                 ))}
               </dl>

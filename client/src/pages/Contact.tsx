@@ -151,10 +151,19 @@ function ContactTileLink({ tile }: { readonly tile: ContactTile }) {
         <span
           className={cn(
             "mt-1 block font-heading text-[1.3rem] font-medium leading-snug sm:text-[1.45rem] lg:text-[1.35rem]",
-            tile.breakDetail && "break-all text-[1.15rem] sm:text-[1.2rem] lg:break-normal lg:text-[1.25rem]",
+            tile.breakDetail && "text-[1.1rem] [overflow-wrap:anywhere] sm:text-[1.15rem] lg:text-[1.2rem]",
           )}
         >
-          {tile.detail}
+          {tile.breakDetail ? (
+            // Narrow phones break the address before the "@", not mid-word.
+            <>
+              {tile.detail.slice(0, tile.detail.indexOf("@"))}
+              <wbr />
+              {tile.detail.slice(tile.detail.indexOf("@"))}
+            </>
+          ) : (
+            tile.detail
+          )}
         </span>
         <span
           className={cn(
@@ -184,7 +193,7 @@ function ContactTileLink({ tile }: { readonly tile: ContactTile }) {
       <span
         aria-hidden="true"
         className={cn(
-          "hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors lg:inline-flex",
+          "hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors xl:inline-flex",
           tile.primary
             ? "bg-gold-400 text-evergreen-950 group-hover:bg-gold-300"
             : "bg-evergreen-50 text-evergreen-800 group-hover:bg-evergreen-800 group-hover:text-cream-50",
@@ -276,7 +285,7 @@ const Contact = () => {
       </PageHero>
 
       {holiday ? (
-        <Section tone="white" spacing="tight" width="narrow" label="Schedule update">
+        <Section tone="white" spacing="tight" width="narrow" label="Holiday hours">
           <HolidayHoursNotice variant="card" />
         </Section>
       ) : null}
@@ -300,7 +309,7 @@ const Contact = () => {
           <aside className="surface-evergreen on-dark relative self-start overflow-hidden rounded-[1.75rem] p-6 shadow-lift sm:p-8 lg:sticky lg:top-[calc(var(--header-height,76px)+1.5rem)]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-20px] bg-no-repeat opacity-[0.18]"
+              className="roots-fade pointer-events-none absolute inset-x-0 top-0 h-24 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-95px] bg-no-repeat opacity-20"
             />
             <div className="relative">
               <h2 className="h-card text-[1.7rem] sm:text-[1.9rem]">Ready to request an appointment?</h2>

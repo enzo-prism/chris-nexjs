@@ -104,7 +104,7 @@ const ScheduleRequestFunnel = ({
 
       <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <Heading className="font-heading text-3xl font-bold tracking-[-0.02em] text-ink sm:text-[2.75rem] sm:leading-[1.1]">
+          <Heading className="font-heading text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-[2.9rem]">
             {title}
           </Heading>
           <p className="mx-auto mt-2 max-w-xl text-pretty text-base leading-7 text-ink-soft sm:mt-3 sm:text-lg">

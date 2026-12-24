@@ -285,7 +285,7 @@ const PatientResources = () => {
           <div className="surface-evergreen on-dark relative overflow-hidden rounded-[1.75rem] p-6 shadow-lift sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-10px] bg-no-repeat opacity-[0.16]"
+              className="roots-fade pointer-events-none absolute inset-x-0 top-0 h-28 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-95px] bg-no-repeat opacity-20"
             />
             <div className="relative">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-gold-300">

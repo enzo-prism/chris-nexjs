@@ -38,6 +38,8 @@ type StoryPlayerProps = {
   readonly endScreen?: ReactNode;
   /** Optional overlay content in the poster state (title, kicker). */
   readonly posterCaption?: ReactNode;
+  /** "edge" keeps the play control off posters with a centered face or title. */
+  readonly playPlacement?: "center" | "edge";
   readonly analyticsContext: string;
   readonly className?: string;
   /** Seek requests from outside (chapter chips). Changes to `nonce` re-seek. */
@@ -78,6 +80,7 @@ export function StoryPlayer({
   version,
   endScreen,
   posterCaption,
+  playPlacement = "center",
   analyticsContext,
   className,
   seekRequest,
@@ -550,6 +553,7 @@ export function StoryPlayer({
   const sbIndex = sb && hover ? Math.min(sb.count - 1, Math.floor(hover.t / sb.interval)) : 0;
   const railWidth = railRef.current?.clientWidth ?? 1;
   const isPortrait = version.aspect === "9/16";
+  const playAtEdge = playPlacement === "edge";
 
   return (
     <div
@@ -665,10 +669,22 @@ export function StoryPlayer({
           <button
             type="button"
             onClick={() => start()}
-            className="group/play absolute inset-0 flex flex-col items-center justify-center gap-4 outline-none"
+            className={cn(
+              "group/play absolute inset-0 flex outline-none",
+              playAtEdge
+                ? isPortrait
+                  ? "items-end justify-center gap-3 p-6"
+                  : "flex-row-reverse items-end justify-start gap-3 p-4 sm:p-7"
+                : "flex-col items-center justify-center gap-4",
+            )}
             aria-label={`Play ${version.title}, ${spokenDuration(version.durationSeconds)}`}
           >
-            <span className="relative flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
+            <span
+              className={cn(
+                "relative flex shrink-0 items-center justify-center",
+                playAtEdge ? "h-14 w-14 sm:h-[4.5rem] sm:w-[4.5rem]" : "h-20 w-20 sm:h-24 sm:w-24",
+              )}
+            >
               <span
                 className="ring-ripple absolute inset-0 rounded-full border border-gold-300/70"
                 aria-hidden="true"
@@ -678,14 +694,24 @@ export function StoryPlayer({
                 aria-hidden="true"
               />
               <span className="relative flex h-full w-full items-center justify-center rounded-full bg-gold-400 text-evergreen-950 shadow-[0_18px_50px_-12px_rgba(224,182,94,0.75)] transition-transform duration-300 group-hover/play:scale-105 group-focus-visible/play:ring-4 group-focus-visible/play:ring-cream-50/80">
-                <Play className="ml-1 h-8 w-8 fill-current sm:h-9 sm:w-9" aria-hidden="true" />
+                <Play
+                  className={cn("ml-1 fill-current", playAtEdge ? "h-6 w-6 sm:h-7 sm:w-7" : "h-8 w-8 sm:h-9 sm:w-9")}
+                  aria-hidden="true"
+                />
               </span>
             </span>
-            <span className="rounded-full bg-evergreen-950/55 px-4 py-1.5 text-sm font-semibold tracking-wide text-cream-50 backdrop-blur-md">
+            <span
+              className={cn(
+                "rounded-full px-4 py-1.5 text-sm font-semibold tracking-wide text-cream-50 backdrop-blur-md",
+                // Edge placement sits on a light poster, so its label is darker.
+                playAtEdge ? "bg-evergreen-950/75 sm:my-[1.1rem]" : "bg-evergreen-950/55",
+                playAtEdge && (isPortrait ? "my-3" : "hidden sm:inline"),
+              )}
+            >
               Play · {formatClock(version.durationSeconds)}
             </span>
           </button>
-          {posterCaption ? (
+          {posterCaption && !(playAtEdge && isPortrait) ? (
             // In a short landscape player on a phone the caption would collide
             // with the centered Play button and its duration pill.
             <div

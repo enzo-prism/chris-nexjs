@@ -223,7 +223,7 @@ const Blog = ({ initialPosts }: BlogProps) => {
                   )}
                 >
                   All topics
-                  <span className="text-xs opacity-70">{blogIndex.length}</span>
+                  <span className="text-xs opacity-90">{blogIndex.length}</span>
                 </button>
               </li>
               {categories.map(({ id, count, topic }) => (
@@ -241,7 +241,7 @@ const Blog = ({ initialPosts }: BlogProps) => {
                   >
                     <ServiceIcon name={topic.icon} animated={false} className="h-4 w-4" strokeWidth={3} />
                     {topic.label}
-                    <span className="text-xs opacity-70">{count}</span>
+                    <span className="text-xs opacity-90">{count}</span>
                   </button>
                 </li>
               ))}

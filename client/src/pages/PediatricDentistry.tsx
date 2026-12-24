@@ -292,7 +292,7 @@ const PediatricDentistry = () => {
             icon="emergency"
             href="/blog/what-to-do-if-your-child-knocks-out-a-permanent-tooth-palo-alto"
             linkLabel="What to do, step by step"
-            className="lg:col-start-1 lg:row-start-2"
+            className="self-start lg:col-start-1 lg:row-start-2"
           >
             <p>
               Call the office right away; we reserve time for urgent visits. See{" "}

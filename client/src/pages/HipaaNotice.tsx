@@ -161,7 +161,7 @@ const sections: readonly LegalSection[] = [
           <br />
           Phone: 1-877-696-6775
           <br />
-          Website: www.hhs.gov/ocr/privacy/hipaa/complaints/
+          Website: <span className="break-all">www.hhs.gov/ocr/privacy/hipaa/complaints/</span>
         </address>
       </>
     ),

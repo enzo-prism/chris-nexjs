@@ -260,7 +260,7 @@ assert(
   "Schedule: nothing heavy is stacked above the appointment form",
   !funnelTop.includes("Back to home") &&
     !funnelTop.includes("bg-rose-600") &&
-    funnelTop.includes("text-3xl font-bold") &&
+    funnelTop.includes("text-3xl font-medium") &&
     funnelTop.includes("pt-6"),
   "keep the /schedule header compact so step 1 of the form is visible on a phone",
 );

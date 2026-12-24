@@ -76,7 +76,7 @@ const HolidayHoursNotice = ({
       >
         <div className="paper relative overflow-hidden px-5 py-6 text-sm sm:px-7">
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-evergreen-800 text-gold-300 shadow-soft">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-evergreen-800 text-gold-300 shadow-soft">
               <CalendarClock className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -218,7 +218,7 @@ const HolidayHoursNotice = ({
                   <h2 className="mt-1 text-balance font-heading text-lg font-medium leading-snug text-ink sm:text-xl sm:leading-tight">
                     {notice.title}
                   </h2>
-                  <p className="mt-1.5 hidden max-w-2xl text-pretty text-[13px] leading-5 text-ink-soft sm:mt-2 sm:block sm:text-sm sm:leading-6">
+                  <p className="mt-1.5 max-w-2xl text-pretty text-sm leading-5 text-ink-soft sm:mt-2 sm:leading-6">
                     {notice.summary}
                   </p>
 
@@ -226,7 +226,7 @@ const HolidayHoursNotice = ({
                     {notice.cta ? (
                       <Button
                         asChild
-                        className="btn btn-primary btn-sm"
+                        className="btn btn-primary btn-sm rounded-full"
                       >
                         <a href={notice.cta.href}>
                           <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />

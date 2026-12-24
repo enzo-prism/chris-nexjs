@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { ServiceIcon, type ServiceIconName } from "@/components/ds/ServiceIcon";
 
@@ -38,15 +39,24 @@ export function PhaseTrack({
   readonly label: string;
   readonly className?: string;
 }) {
+  // Wide screens: one row per part (icon + label, bar, detail) shared by every
+  // phase through subgrid, so the bars read as one line even when a label wraps.
+  const columns = phases.map((phase) => `minmax(0, ${phase.weight ?? 1}fr)`).join(" ");
   return (
-    <ol aria-label={label} className={cn("grid gap-3 lg:flex lg:gap-2", className)}>
+    <ol
+      aria-label={label}
+      className={cn(
+        "grid gap-3 lg:grid-rows-[auto_auto_auto] lg:gap-x-2 lg:[grid-template-columns:var(--phase-columns)]",
+        className,
+      )}
+      style={{ "--phase-columns": columns } as CSSProperties}
+    >
       {phases.map((phase) => {
         const tone = phase.tone ?? "mid";
         return (
           <li
             key={phase.label}
-            className="reveal group flex gap-4 lg:min-w-0 lg:flex-col lg:gap-3"
-            style={{ flexGrow: phase.weight ?? 1, flexBasis: 0 }}
+            className="reveal group flex gap-4 lg:row-span-3 lg:grid lg:min-w-0 lg:grid-rows-subgrid lg:gap-3"
           >
             <span
               aria-hidden="true"

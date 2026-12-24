@@ -556,7 +556,7 @@ const ZoomWhiteningSchedule = () => {
                     <div className="flex flex-col gap-3">
                       <Button
                         type="submit"
-                        className="btn btn-primary btn-lg w-full"
+                        className="btn btn-primary btn-lg w-full rounded-full"
                         disabled={isSubmitting}
                       >
                         {isSubmitting ? "Submitting..." : "Submit scheduling request"}
