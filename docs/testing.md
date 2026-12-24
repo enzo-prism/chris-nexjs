@@ -137,6 +137,10 @@ the page in Firefox and Safari. Without a Mac, WebKitGTK (`MiniBrowser` with
 catches most of its layout and focus differences. It is not iOS Safari: check
 the address bar, safe areas, and native pickers on a real iPhone.
 
+CI's Chromium hints fonts, which makes text up to 4% wider than on most local
+setups. To reproduce a CI-only "cut off" failure, launch Chromium with
+`--font-render-hinting=full`.
+
 ### Performance checks
 
 - `pnpm run test:bundle`

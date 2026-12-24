@@ -74,7 +74,9 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
             compact
               // The padding keeps Safari from slicing the tops off the capitals:
               // `truncate` clips to a line box shorter than the letters.
-              ? "-my-[0.2em] truncate py-[0.2em] text-[0.7rem] min-[20rem]:text-[0.92rem] min-[23.4375rem]:text-[1rem] min-[25rem]:text-[1.06rem]"
+              // The sizes leave spare width because the same letters come out up
+              // to 4% wider on systems that hint fonts.
+              ? "-my-[0.2em] truncate py-[0.2em] text-[0.7rem] min-[20rem]:text-[0.86rem] min-[23.4375rem]:text-[0.94rem] min-[24.375rem]:text-[1rem] min-[25rem]:text-[1.06rem]"
               : "whitespace-nowrap text-[1.3rem]",
           )}
         >
