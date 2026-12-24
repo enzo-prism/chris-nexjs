@@ -35,9 +35,9 @@ and chips, hairline `border-cream-300/80`, `shadow-soft` / `shadow-lift`.
 
 ## Component classes (`app/globals.css`, "Rooted design system")
 
-- Buttons: `btn` + `btn-primary | btn-gold | btn-outline | btn-outline-light | btn-ghost`, sizes `btn-sm | btn-lg`. Always ≥44px tall.
+- Buttons: `btn` + `btn-primary | btn-gold | btn-outline | btn-outline-light | btn-ghost`, sizes `btn-sm | btn-lg`. Always ≥44px tall. Labels stay on one line, and wrap (centered) only below 400px.
 - Type: `eyebrow` (+ `eyebrow-light`), `h-display`, `h-section`, `h-card`, `lead`, `prose-rooted`, `link-rooted`.
-- Surfaces: `card`, `card-lift`, `paper`, `surface-evergreen` (+ `on-dark` wrapper restyles headings/lead), `pill`.
+- Surfaces: `card`, `card-lift`, `paper`, `surface-evergreen` (+ `on-dark` wrapper restyles headings, lead, and eyebrows; a light `card` inside it switches back), `pill`, `roots-fade` (put it on any root-art layer so the art is gone before the copy starts).
 - Motion: `reveal`, `reveal-fade`, `reveal-stagger`, `reveal-draw` (CSS scroll-driven, progressive enhancement), `rise-in` (one-shot, never on H1/LCP), `draw-path`, `glow-node`, `ring-ripple`, `icon-draw` (hover redraw), `marquee`.
 - Misc: `faq-item`/`faq-plus` (native `<details>`), `snap-rail` (horizontal scroll-snap).
 
@@ -52,6 +52,7 @@ and chips, hairline `border-cream-300/80`, `shadow-soft` / `shadow-lift`.
 | `Reviews` (`StarRow`, `ReviewCard`, `ReviewMarquee`) | verbatim patient quotes |
 | `ServiceReviews` | service-matched quotes from `client/src/data/serviceReviews.ts` |
 | `TeamCard`, `WhoTreats` | real team portraits, roles, verbatim quotes about them |
+| `ArrowLabel` | link text with a trailing arrow that never wraps onto its own line |
 | `Steps`, `FactGrid`, `FaqList`, `ReviewedBy`, `CtaBand`, `LogoMark` | visit steps, quick facts, FAQs, clinical-review line, closing CTA, vector mark |
 
 ### Page kits (built on the primitives)
@@ -61,7 +62,7 @@ and chips, hairline `border-cream-300/80`, `shadow-soft` / `shadow-lift`.
 | `components/services/` | cosmetic + urgent service pages (and reused by the others) | `ServicePhoto`, `QuickFacts`, `FitChecklist`, `OptionCards` / `FeatureList` (optional phone `rail`), `PhaseTrack`, `StepList`, `CompareTable`, `FirstAidGrid`, `CostPanel` (PPO out-of-network, Visa/MasterCard/FSA-HSA), `Disclosure`, `GuideLinks`, `JumpNav`, `NearbyLine`, `IconMedallion` |
 | `components/services-hub/` | `/services` + preventive/restorative pages | `hubServices`, `ServiceBlocks` (`QuickFacts`, `FitAndDefinition`, `SpokeCards`, `IconPoints`, `AsideNote`), `ServiceSections`, `ServicesCtaBand` |
 | `components/trust/` | `/about`, `/testimonials`, `/patient-stories` | `PracticeLineage` (Kanemoto → Hamamoto → Wong, no invented years), `HandwrittenNote` |
-| `components/patients/` | contact, insurance, forms, legal | `MapFacade` (click-to-load map), `HoursTable`, `LegalPage`, `useHolidayNotice` (post-mount, hydration-safe) |
+| `components/patients/` | contact, insurance, forms, legal | `MapFacade` (click-to-load map), `HoursTable`, `LegalPage`, `useHolidayNotice` and `useOfficeToday` (post-mount, hydration-safe) |
 | `components/locations/` | `/locations` + the 3 city pages | `LocationPage` template fed by `data/locations.ts`, `RouteCard` (inline-SVG route, north up), `VisitCard`, `PeninsulaMap` |
 | `components/blog/` | `/blog`, posts, service pages | `RelatedServicePosts` (static SSR index `data/blogIndex.ts`, drift-checked by `pnpm test:blog-index`), `AbstractBlogArt` (CSS/SVG covers, no AI art), `InlineMarkdown` |
 
@@ -79,6 +80,14 @@ still have one).
 Video: `client/src/components/video/StoryPlayer.tsx` (custom player) and
 `StoryFilm.tsx` (version switcher + chapters + transcript). Data in
 `client/src/data/fullCircleFilm.ts`. See `docs/full-circle-film.md`.
+Over a face, use `playPlacement="edge"` so the play button sits in the corner.
+
+Hours: anything that says "today" uses `useOfficeToday()` (client) or
+`getOfficeDay()` (`shared/officeInfo.ts`). Never read `officeInfo.hours` for a
+"today" label; it ignores holiday closures.
+
+Line breaks: wrap phone numbers and hour ranges inside running copy with
+`keepTogether()` (`client/src/lib/keepTogether.tsx`).
 
 Navigation data lives in `client/src/data/siteNav.ts` (header mega menu,
 mobile menu, footer, homepage care finder).
@@ -94,6 +103,7 @@ mobile menu, footer, homepage care finder).
 ## Accessibility and interaction
 
 - Tap targets ≥44×44px; inputs ≥16px on phones.
+- Check phones at 320 and 360px as well as 390px. `whitespace-nowrap` inside a grid or flex child needs `min-w-0` on that child, or the page scrolls sideways.
 - Visible focus (`ui-focus-premium`, `focus-visible` rings); skip link stays.
 - Contrast AA: `ink-muted` is the lightest small text on cream; on evergreen-900 use cream/evergreen-100; gold-300 text only on dark.
 - No raw `<button|input|select|textarea>` in `components/{common,forms,layout,sections}` — use `@/components/ui/*`.

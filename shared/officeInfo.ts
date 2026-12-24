@@ -179,6 +179,78 @@ export function getOfficeTodayISO(now: Date = new Date()): string {
   }).format(now);
 }
 
+const WEEKDAY_KEYS = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+] as const;
+
+export type OfficeDay = {
+  /** Office-local ISO date (YYYY-MM-DD). */
+  date: string;
+  weekday: (typeof WEEKDAY_KEYS)[number];
+  /** "Closed" or "8:00 AM - 5:00 PM", special dates included. */
+  hours: string;
+  closed: boolean;
+  /** True when a special date replaces the regular weekly hours. */
+  special: boolean;
+  /** During a special closure: the next open day, e.g. "Mon, Jan 4". */
+  reopens?: string;
+};
+
+function formatClockLabel(value: string): string {
+  const [hours, minutes] = value.split(":").map(Number);
+  return `${hours % 12 === 0 ? 12 : hours % 12}:${String(minutes).padStart(2, "0")} ${hours >= 12 ? "PM" : "AM"}`;
+}
+
+function officeHoursOn(date: string): Pick<OfficeDay, "date" | "weekday" | "hours" | "closed" | "special"> {
+  const weekday = WEEKDAY_KEYS[parseEntryDate(date).getUTCDay()];
+  const override = officeInfo.specialOpeningHoursSpecification.find(
+    (entry) => entry.validFrom <= date && date <= entry.validThrough,
+  );
+  const hours = !override
+    ? officeInfo.hours[weekday]
+    : (override.opens as string) === override.closes
+      ? "Closed"
+      : `${formatClockLabel(override.opens)} - ${formatClockLabel(override.closes)}`;
+  return {
+    date,
+    weekday,
+    hours,
+    closed: hours === "Closed",
+    special: Boolean(override) && (hours === "Closed" || hours !== officeInfo.hours[weekday]),
+  };
+}
+
+/**
+ * The office's hours for one calendar day. Anything that says "today" must use
+ * this rather than `officeInfo.hours`, which ignores holiday closures.
+ */
+export function getOfficeDay(now: Date = new Date()): OfficeDay {
+  const today = officeHoursOn(getOfficeTodayISO(now));
+  if (!today.closed || !today.special) return today;
+
+  const cursor = parseEntryDate(today.date);
+  for (let i = 0; i < 31; i += 1) {
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+    const next = officeHoursOn(cursor.toISOString().slice(0, 10));
+    if (!next.closed) {
+      const reopens = new Intl.DateTimeFormat("en-US", {
+        timeZone: "UTC",
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+      }).format(cursor);
+      return { ...today, reopens };
+    }
+  }
+  return today;
+}
+
 export type HolidayHoursStatus = "closed" | "varies" | "regular";
 
 export type HolidayHoursEntry = {

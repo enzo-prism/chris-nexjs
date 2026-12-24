@@ -18,7 +18,7 @@ export function ServicesCtaBand() {
       <div className="cw-sky surface-evergreen on-dark relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] px-6 py-12 shadow-lift sm:py-16 sm:px-10 lg:px-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-48 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-110px] bg-no-repeat opacity-40"
+          className="roots-fade pointer-events-none absolute inset-x-0 top-0 h-40 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-150px] bg-no-repeat opacity-25"
         />
         <div className="relative grid items-end gap-8 lg:grid-cols-[1fr_auto] lg:gap-14">
           <div className="max-w-2xl">

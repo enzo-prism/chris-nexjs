@@ -94,12 +94,9 @@ function hash(value: string): number {
   return h;
 }
 
-// Where the ring cluster sits; picked per slug so a grid of covers varies.
-const placements = [
-  "-right-[22%] -top-[38%]",
-  "-right-[14%] -top-[18%]",
-  "-right-[30%] top-[-8%]",
-] as const;
+// Ring spread; picked per slug so a grid of covers varies. The medallion itself
+// always sits in the top-right corner, clear of the title at the bottom.
+const ringSpreads = ["w-[23rem]", "w-[27rem]", "w-[31rem]"] as const;
 
 type BlogCoverProps = {
   readonly slug: string;
@@ -125,7 +122,6 @@ export function BlogCover({
   const topic = topicFor(category);
   const tone = toneStyles[topic.tone];
   const h = hash(slug || topic.id);
-  const placement = size === "hero" ? "-right-[18%] -bottom-[30%]" : placements[h % placements.length];
   const rotate = (h % 40) - 20;
 
   return (
@@ -136,17 +132,24 @@ export function BlogCover({
       <div
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute aspect-square",
-          size === "card" ? "h-[150%]" : size === "feature" ? "h-[135%]" : "h-[120%]",
-          placement,
+          "pointer-events-none absolute",
+          size === "hero"
+            ? "-bottom-[30%] -right-[18%] aspect-square h-[120%]"
+            : size === "feature"
+              ? "right-6 top-6 h-16 w-16 sm:right-8 sm:top-8 sm:h-20 sm:w-20"
+              : "right-4 top-4 h-12 w-12",
         )}
       >
         <svg
           viewBox="-200 -200 400 400"
-          className={cn("h-full w-full", tone.rings)}
+          className={cn(
+            "absolute left-1/2 top-1/2 aspect-square h-auto max-w-none",
+            size === "hero" ? "w-full" : size === "feature" ? "w-[44rem]" : ringSpreads[h % ringSpreads.length],
+            tone.rings,
+          )}
           fill="none"
           stroke="currentColor"
-          style={{ transform: `rotate(${rotate}deg)` }}
+          style={{ transform: `translate(-50%, -50%) rotate(${rotate}deg)` }}
         >
           {RINGS.map((r, i) => (
             <ellipse
@@ -162,7 +165,7 @@ export function BlogCover({
         <span
           className={cn(
             "absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full shadow-soft",
-            size === "card" ? "h-[17%] w-[17%]" : "h-[15%] w-[15%]",
+            size === "hero" ? "h-[15%] w-[15%]" : "h-full w-full",
             tone.iconWell,
           )}
         >

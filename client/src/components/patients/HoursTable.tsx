@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 import { officeInfo } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useOfficeToday } from "@/components/patients/useOfficeToday";
 
 const days = [
   ["Monday", "monday"],
@@ -21,29 +20,25 @@ type HoursTableProps = {
 };
 
 /**
- * Weekly hours from officeInfo. Today's row is highlighted only after mount
+ * Weekly hours from officeInfo. Today's row (with any holiday change) is
+ * highlighted only after mount
  * (office-local day depends on the visitor's clock; rendering it on the
  * server would mismatch on hydration).
  */
 export function HoursTable({ className, caption = "Regular office hours" }: HoursTableProps) {
-  const [today, setToday] = useState<string | null>(null);
-
-  useEffect(() => {
-    setToday(
-      new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "America/Los_Angeles" }).format(
-        new Date(),
-      ),
-    );
-  }, []);
+  const today = useOfficeToday();
 
   return (
     <table className={cn("w-full border-collapse text-[15px]", className)}>
       <caption className="sr-only">{caption}</caption>
       <tbody>
         {days.map(([label, key]) => {
-          const value = officeInfo.hours[key];
+          const isToday = today?.weekday === key;
+          // A holiday closure or short day replaces today's regular hours, so
+          // the highlighted row never says "open" while the office is closed.
+          const special = isToday && today.special;
+          const value = isToday ? today.hours : officeInfo.hours[key];
           const closed = value.toLowerCase() === "closed";
-          const isToday = today === label;
           return (
             <tr
               key={key}
@@ -55,25 +50,26 @@ export function HoursTable({ className, caption = "Regular office hours" }: Hour
               <th
                 scope="row"
                 className={cn(
-                  "py-2.5 pl-3 pr-4 text-left font-medium text-ink",
+                  "py-2.5 pl-3 pr-2 text-left min-[400px]:pr-4 font-medium text-ink",
                   isToday && "font-semibold text-evergreen-800",
                 )}
               >
                 {label}
                 {isToday ? (
-                  <span className="ml-2 rounded-full bg-evergreen-800 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cream-50">
+                  <span className="ml-2 inline-block rounded-full bg-evergreen-800 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cream-50">
                     Today
                   </span>
                 ) : null}
               </th>
               <td
                 className={cn(
-                  "py-2.5 pr-3 text-right tabular-nums",
+                  "whitespace-nowrap py-2.5 pr-3 text-right tabular-nums",
                   closed ? "text-ink-muted" : "text-ink-soft",
-                  isToday && !closed && "font-semibold text-evergreen-800",
+                  isToday && (!closed || special) && "font-semibold text-evergreen-800",
                 )}
               >
                 {value.replace(" - ", "–")}
+                {special ? " today" : null}
               </td>
             </tr>
           );

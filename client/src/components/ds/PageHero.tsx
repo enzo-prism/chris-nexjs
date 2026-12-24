@@ -114,7 +114,7 @@ export function PageHero({
               {showReviews ? (
                 <Link
                   href="/testimonials"
-                  className={cn("pill transition-colors hover:border-gold-400", reviewLinkClassName)}
+                  className={cn("pill transition-colors hover:border-gold-400 max-sm:min-h-11", reviewLinkClassName)}
                 >
                   <GoogleReviewProof surface="page-hero" variant="chip" />
                 </Link>

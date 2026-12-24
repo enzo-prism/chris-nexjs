@@ -46,7 +46,7 @@ const OfficeHoursSummary = ({
           {regularHours.map((item) => (
             <div key={item.label} className="contents">
               <div className="font-medium">{item.label}</div>
-              <div>{item.value}</div>
+              <div className="whitespace-nowrap">{item.value}</div>
             </div>
           ))}
         </div>
@@ -60,9 +60,13 @@ const OfficeHoursSummary = ({
       <div className={cn("space-y-1", className)}>
         <p className={cn("leading-relaxed", hoursClassName)}>
           Regular hours:{" "}
-          {regularHours
-            .map((item) => `${item.shortLabel}: ${item.value}`)
-            .join(" · ")}
+          {regularHours.map((item, index) => (
+            // inline-block: a day and its hours move to the next line together.
+            <span key={item.label} className="mr-1.5 inline-block">
+              {item.shortLabel}: <span className="whitespace-nowrap">{item.value}</span>
+              {index < regularHours.length - 1 ? " ·" : null}
+            </span>
+          ))}
         </p>
         {temporaryNotice}
       </div>
@@ -74,7 +78,7 @@ const OfficeHoursSummary = ({
       <div className={cn("leading-relaxed", hoursClassName)}>
         {regularHours.map((item) => (
           <div key={item.label}>
-            {item.shortLabel}: {item.value}
+            {item.shortLabel}: <span className="whitespace-nowrap">{item.value}</span>
           </div>
         ))}
       </div>

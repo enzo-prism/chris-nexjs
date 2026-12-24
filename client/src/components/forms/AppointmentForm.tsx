@@ -385,7 +385,7 @@ const getChoiceCardClasses = (
             ? "flex-col items-start text-left sm:items-center sm:text-center"
             : "items-center justify-start text-left",
           selected
-            ? "border-primary/45 bg-primary/[0.07] shadow-soft"
+            ? "border-evergreen-600 bg-evergreen-50 shadow-soft"
             : "border-cream-300 bg-white hover:border-primary/30 hover:bg-primary/[0.02]",
         ]
       : [
@@ -1105,6 +1105,18 @@ const AppointmentForm = ({
   } = form;
 
   const formValues = watch();
+
+  // The step buttons set errors by hand, and react-hook-form only re-checks a
+  // field on change after a real submit. Clear a field's error as soon as the
+  // patient answers it, so "please select" never sits under a selected option.
+  useEffect(() => {
+    const subscription = watch((_values, { name }) => {
+      if (name && getFieldState(name).error) {
+        clearErrors(name);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, getFieldState, clearErrors]);
   const schedulingMode = formValues.schedulingMode;
 
   // Emergency is derived from the appointment type — one concept, one control.
@@ -1736,7 +1748,7 @@ const AppointmentForm = ({
           />
         </div>
         {presentation === "funnel" ? (
-          <div className="space-y-3">
+          <div className="!mt-0 space-y-3">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Step {activeStep} of {totalSteps}
@@ -1760,7 +1772,7 @@ const AppointmentForm = ({
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
-            <div>
+            <div className="pt-3">
               <h2
                 ref={headingRef}
                 tabIndex={-1}
@@ -1903,7 +1915,7 @@ const AppointmentForm = ({
           >
             <p className="mb-2 flex items-center gap-2 font-semibold">
               <TriangleAlert className="h-4 w-4" aria-hidden="true" />
-              Please fix the fields below before continuing:
+              Please fix the fields marked in red:
             </p>
             <ul className="space-y-1">
               {errorSummary.map((item) => (
@@ -1951,12 +1963,12 @@ const AppointmentForm = ({
                 ? "Your request is not booked until our team confirms it."
                 : "Most patients finish in under a minute."}
             </p>
-            <div className="order-1 flex gap-2 sm:order-2 sm:min-w-[300px] sm:justify-end">
+            <div className="order-1 flex flex-col-reverse gap-2 min-[480px]:flex-row sm:order-2 sm:min-w-[300px] sm:justify-end">
               {activeStep > 1 ? (
                 <Button
                   type="button"
                   variant="outline"
-                  className="ui-focus-premium min-h-11 flex-1 sm:flex-none"
+                  className="ui-focus-premium min-h-12 rounded-full px-5 min-[480px]:flex-none"
                   onClick={goToPreviousStep}
                   disabled={submitInFlight}
                 >
@@ -1967,7 +1979,7 @@ const AppointmentForm = ({
               {isFinalStep ? (
                 <Button
                   type="submit"
-                  className="ui-btn-primary min-h-11 flex-1 text-base font-semibold sm:min-w-[200px]"
+                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[480px]:flex-1 sm:min-w-[200px]"
                   disabled={submitDisabled}
                 >
                   {isSubmitting || status === "submitting"
@@ -1979,7 +1991,7 @@ const AppointmentForm = ({
               ) : (
                 <Button
                   type="button"
-                  className="ui-btn-primary min-h-11 flex-1 text-base font-semibold sm:min-w-[180px]"
+                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[480px]:flex-1 sm:min-w-[180px]"
                   onClick={(event) => {
                     event.preventDefault();
                     goToNextStep();

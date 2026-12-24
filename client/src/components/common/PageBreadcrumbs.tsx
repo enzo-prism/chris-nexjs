@@ -34,7 +34,7 @@ const PageBreadcrumbs = ({ items, className, containerClassName, inline = false 
               ) : (
                 <Link
                   href={item.path}
-                  className="rounded-sm underline-offset-4 transition-colors hover:text-evergreen-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-evergreen-500"
+                  className="relative rounded-sm underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-[''] transition-colors hover:text-evergreen-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-evergreen-500"
                 >
                   {item.name}
                 </Link>

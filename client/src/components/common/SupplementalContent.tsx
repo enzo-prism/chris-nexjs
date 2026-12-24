@@ -1,4 +1,5 @@
 import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 import { supplementalContentByPath } from "@/lib/supplementalContent";
 
 function normalizePath(value: string): string {
@@ -21,17 +22,24 @@ const SupplementalContent = () => {
     return null;
   }
 
+  const single = blocks.length === 1;
+
   return (
     <section
       aria-label="More details"
       className="border-t border-cream-300/70 bg-cream-50 py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="eyebrow">Good to know</p>
-        <div className="mt-6 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        <div className={cn("mt-6 grid gap-x-12 gap-y-10", !single && "md:grid-cols-2")}>
           {blocks.map((block, index) => (
-            <div key={`${path}-${index}`} className="max-w-prose">
+            // One note alone: heading left, copy right, so half the band isn't empty.
+            <div
+              key={`${path}-${index}`}
+              className={single ? "md:grid md:grid-cols-2 md:gap-x-12" : "max-w-prose"}
+            >
               <h2 className="h-card">{block.heading}</h2>
+              <div className={single ? "max-w-prose md:-mt-3" : undefined}>
               {block.paragraphs.map((paragraph, paragraphIndex) => (
                 <p
                   key={`${path}-${index}-p-${paragraphIndex}`}
@@ -50,6 +58,7 @@ const SupplementalContent = () => {
                   ))}
                 </ul>
               ) : null}
+              </div>
             </div>
           ))}
         </div>

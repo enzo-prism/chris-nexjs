@@ -117,7 +117,7 @@ export function StoryFilm({
                 aria-checked={active}
                 onClick={() => choose(v.id)}
                 className={cn(
-                  "flex min-h-10 items-center gap-2 rounded-full px-4 transition-colors",
+                  "flex min-h-11 items-center gap-2 rounded-full px-4 transition-colors",
                   active
                     ? onDark
                       ? "bg-gold-400 text-evergreen-950"
@@ -129,7 +129,7 @@ export function StoryFilm({
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {v.label}
-                <span className="font-normal opacity-75">{formatClock(v.durationSeconds)}</span>
+                <span className="font-normal opacity-90">{formatClock(v.durationSeconds)}</span>
               </button>
             );
           })}
@@ -153,6 +153,7 @@ export function StoryFilm({
           <StoryPlayer
             key={current.id}
             version={current}
+            playPlacement="edge"
             posterCaption={
               <div className="inline-flex max-w-full items-center gap-3 rounded-full bg-evergreen-950/70 py-1.5 pl-1.5 pr-4 backdrop-blur-md">
                 <img
@@ -204,9 +205,9 @@ export function StoryFilm({
                       : "border-cream-300 bg-white text-ink-soft hover:border-evergreen-300 aria-[current=true]:border-evergreen-600 aria-[current=true]:text-evergreen-800",
                   )}
                 >
-                  <span className="font-heading text-base italic opacity-70">{i + 1}</span>
+                  <span className="font-heading text-base italic opacity-85">{i + 1}</span>
                   <span className="font-semibold">{c.title}</span>
-                  <span className="tabular-nums opacity-60">{formatClock(c.start)}</span>
+                  <span className="tabular-nums opacity-80">{formatClock(c.start)}</span>
                 </button>
               </li>
             );
@@ -269,9 +270,16 @@ function StaticPoster({
           className="absolute inset-0 h-full w-full object-cover"
         />
       </picture>
-      <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <span className="flex h-20 w-20 items-center justify-center rounded-full bg-gold-400 text-evergreen-950 sm:h-24 sm:w-24">
-          <Play className="ml-1 h-8 w-8 fill-current sm:h-9 sm:w-9" />
+      {/* Same spot as StoryPlayer's "edge" play control, so nothing jumps. */}
+      <div
+        className={cn(
+          "absolute inset-0 flex items-end p-4 sm:justify-end sm:p-7",
+          short ? "justify-center max-sm:p-6" : "justify-end",
+        )}
+        aria-hidden="true"
+      >
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-400 text-evergreen-950 sm:h-[4.5rem] sm:w-[4.5rem]">
+          <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" />
         </span>
       </div>
     </div>

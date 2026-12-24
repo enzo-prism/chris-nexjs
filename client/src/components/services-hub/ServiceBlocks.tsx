@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowRight, Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { ArrowLabel } from "@/components/ds/ArrowLabel";
 import { SectionHeading } from "@/components/ds/SectionHeading";
 import { ServiceIcon, type ServiceIconName } from "@/components/ds/ServiceIcon";
 
@@ -118,7 +119,7 @@ export function FitAndDefinition({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-[url('/brand/roots-glow.svg')] bg-[length:1100px_280px] bg-[position:center_-70px] bg-no-repeat opacity-30"
+          className="roots-fade pointer-events-none absolute inset-x-0 top-0 h-32 bg-[url('/brand/roots-glow.svg')] bg-[length:1100px_275px] bg-[position:center_-116px] bg-no-repeat opacity-25"
         />
         <div className="on-dark relative">
           <p className="eyebrow eyebrow-light">{whatEyebrow}</p>
@@ -192,10 +193,13 @@ export function SpokeCards({
             {item.href ? (
               <Link
                 href={item.href}
-                className="link-rooted mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-3 text-[15px]"
+                className="link-rooted mt-auto inline-flex min-h-11 items-center self-start pt-3 text-[15px]"
               >
-                {item.linkLabel ?? `More about ${item.title.toLowerCase()}`}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <span>
+                  <ArrowLabel iconClassName="transition-transform group-hover:translate-x-0.5">
+                    {item.linkLabel ?? `More about ${item.title.toLowerCase()}`}
+                  </ArrowLabel>
+                </span>
               </Link>
             ) : null}
           </li>
@@ -280,9 +284,10 @@ export function AsideNote({
       </div>
       <div className="mt-2.5 space-y-2 text-[15px] leading-7 text-ink-soft">{children}</div>
       {href ? (
-        <Link href={href} className="link-rooted mt-2 inline-flex min-h-11 items-center gap-1.5 text-[15px]">
-          {linkLabel ?? "Learn more"}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <Link href={href} className="link-rooted mt-2 inline-flex min-h-11 items-center text-[15px]">
+          <span>
+            <ArrowLabel>{linkLabel ?? "Learn more"}</ArrowLabel>
+          </span>
         </Link>
       ) : null}
     </div>

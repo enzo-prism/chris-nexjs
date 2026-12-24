@@ -36,38 +36,17 @@ import {
   serviceGroups,
   type NavItem,
 } from "@/data/siteNav";
+import { useOfficeToday } from "@/components/patients/useOfficeToday";
 import { GoogleReviewProof } from "@/components/reviews/GoogleReviewProof";
 
 type MenuId = "services" | "about" | "patients";
 
-const DAY_KEYS = [
-  "sunday",
-  "monday",
-  "tuesday",
-  "wednesday",
-  "thursday",
-  "friday",
-  "saturday",
-] as const;
-
-/** "Open today 8:00 AM – 5:00 PM" in Palo Alto time; computed after mount. */
+/** "Today 8:00 AM–5:00 PM" or "Closed today · Reopens Mon, Jan 4"; after mount. */
 function useTodayHours(): string | null {
-  const [label, setLabel] = useState<string | null>(null);
-  useEffect(() => {
-    try {
-      const weekday = new Intl.DateTimeFormat("en-US", {
-        weekday: "long",
-        timeZone: "America/Los_Angeles",
-      })
-        .format(new Date())
-        .toLowerCase() as (typeof DAY_KEYS)[number];
-      const hours = officeInfo.hours[weekday as keyof typeof officeInfo.hours];
-      setLabel(hours && hours !== "Closed" ? `Today ${hours.replace(" - ", "–")}` : "Closed today");
-    } catch {
-      setLabel(null);
-    }
-  }, []);
-  return label;
+  const today = useOfficeToday();
+  if (!today) return null;
+  if (!today.closed) return `Today ${today.hours.replace(" - ", "–")}`;
+  return today.reopens ? `Closed today · Reopens ${today.reopens}` : "Closed today";
 }
 
 const WORDMARK_SUBLINE_FULL = "Family & Cosmetic Dentistry · Palo Alto";
@@ -92,7 +71,7 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
           className={cn(
             "font-heading font-medium tracking-[-0.01em] text-ink",
             compact
-              ? "truncate text-[1rem] min-[400px]:text-[1.06rem]"
+              ? "truncate text-[0.92rem] min-[375px]:text-[1rem] min-[400px]:text-[1.06rem]"
               : "whitespace-nowrap text-[1.3rem]",
           )}
         >
@@ -117,6 +96,13 @@ function Wordmark({ compact = false }: { readonly compact?: boolean }) {
         </span>
       </span>
     </span>
+  );
+}
+
+/** Gold bar under the nav item for the current page (or its group). */
+function ActiveUnderline() {
+  return (
+    <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold-500" aria-hidden="true" />
   );
 }
 
@@ -249,7 +235,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
             className="btn btn-primary btn-sm shrink-0"
           >
             <Phone aria-hidden="true" />
-            <span className="sm:hidden">Call</span>
+            <span className="hidden min-[360px]:inline sm:hidden">Call</span>
             <span className="hidden sm:inline">{officeInfo.phone}</span>
           </a>
         </div>
@@ -286,9 +272,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
             className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")}
             aria-hidden="true"
           />
-          {groupActive(items) ? (
-            <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold-500" aria-hidden="true" />
-          ) : null}
+          {groupActive(items) ? <ActiveUnderline /> : null}
         </Button>
         <div
           id={`nav-panel-${id}`}
@@ -328,7 +312,8 @@ const Header = ({ variant = "default" }: HeaderProps) => {
   };
 
   const servicesOpen = openMenu === "services";
-  const allServiceItems = serviceGroups.flatMap((g) => g.items);
+  const servicesActive =
+    isActive("/services") || groupActive(serviceGroups.flatMap((g) => g.items));
 
   return (
     <header
@@ -392,10 +377,10 @@ const Header = ({ variant = "default" }: HeaderProps) => {
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:h-[4.75rem] lg:px-8">
           <Link
             href="/"
-            className="ui-focus-premium -ml-1 min-w-0 rounded-2xl p-1 min-[1440px]:min-w-max lg:min-w-0 lg:shrink-0"
+            className="ui-focus-premium -ml-1 flex min-h-11 min-w-0 items-center rounded-2xl p-1 min-[1440px]:min-w-max lg:min-w-0 lg:shrink-0"
             aria-label="Christopher B. Wong, DDS home"
           >
-            <span className="lg:hidden">
+            <span className="min-w-0 lg:hidden">
               <Wordmark compact />
             </span>
             <span className="hidden lg:block">
@@ -416,13 +401,14 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                   aria-expanded={servicesOpen}
                   aria-controls="nav-panel-services"
                   onClick={() => setOpenMenu(servicesOpen ? null : "services")}
-                  className={triggerClass(groupActive(allServiceItems) || isActive("/services"), servicesOpen)}
+                  className={triggerClass(servicesActive, servicesOpen)}
                 >
                   Services
                   <ChevronDown
                     className={cn("h-4 w-4 transition-transform duration-200", servicesOpen && "rotate-180")}
                     aria-hidden="true"
                   />
+                  {servicesActive ? <ActiveUnderline /> : null}
                 </Button>
                 {/* Mega menu spans the bar width */}
                 <div
@@ -430,7 +416,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                   hidden={!servicesOpen}
                   className="absolute inset-x-0 top-full z-10 px-8 pt-2"
                 >
-                  <div className="card mx-auto grid max-w-7xl grid-cols-[1fr_1fr_1fr_17rem] gap-2 p-3 [animation:rooted-rise_.3s_var(--fx-ease)_both]">
+                  <div className="card mx-auto grid max-w-7xl grid-cols-[1fr_1fr_1fr_17rem] xl:grid-cols-[1fr_1fr_1fr_18.25rem] gap-2 p-3 [animation:rooted-rise_.3s_var(--fx-ease)_both]">
                     {serviceGroups.filter((g) => g.title !== "Urgent").map((group) => (
                       <div key={group.title} className="p-2">
                         <p className="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
@@ -474,7 +460,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                         </span>
                       </Link>
                       <div>
-                        <p className="eyebrow eyebrow-light">Not sure where to start?</p>
+                        <p className="eyebrow eyebrow-light gap-2 text-xs tracking-[0.1em]">Not sure where to start?</p>
                         <p className="mt-3 font-heading text-[1.35rem] leading-snug text-cream-50">
                           Begin with a <em className="text-gold-300">relaxed</em> new-patient exam.
                         </p>
@@ -503,6 +489,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                   className={triggerClass(groupActive(reviewLinks), false)}
                 >
                   Reviews
+                  {groupActive(reviewLinks) ? <ActiveUnderline /> : null}
                 </Link>
               </li>
               {dropdown("patients", "Patients", patientLinks)}
@@ -513,6 +500,7 @@ const Header = ({ variant = "default" }: HeaderProps) => {
                   className={triggerClass(isActive("/contact"), false)}
                 >
                   Contact
+                  {isActive("/contact") ? <ActiveUnderline /> : null}
                 </Link>
               </li>
             </ul>
@@ -540,7 +528,9 @@ const Header = ({ variant = "default" }: HeaderProps) => {
               href={phoneHref}
               aria-label={`Call Dr. Wong's office at ${officeInfo.phone}`}
               data-analytics-context="header-call-mobile"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-evergreen-800/15 bg-white text-evergreen-800 lg:hidden"
+              // Below 360px the practice name needs the room; Call stays in the
+              // menu and the bottom action bar.
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-evergreen-800/15 bg-white text-evergreen-800 min-[360px]:flex lg:hidden"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
             </a>

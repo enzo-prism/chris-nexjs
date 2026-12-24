@@ -218,7 +218,7 @@ const Testimonials = ({ initialTestimonials }: TestimonialsProps) => {
         <section aria-labelledby="featured-title" className="surface-evergreen on-dark relative isolate overflow-hidden py-16 sm:py-20 lg:py-24">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[360px] bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-150px] bg-no-repeat opacity-40"
+            className="roots-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 sm:h-36 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-150px] bg-no-repeat opacity-40"
           />
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16 lg:px-8">
             <div>

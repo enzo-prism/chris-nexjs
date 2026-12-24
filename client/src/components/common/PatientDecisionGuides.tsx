@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { ArrowLabel } from "@/components/ds/ArrowLabel";
 import { Section } from "@/components/ds/Section";
 import { SectionHeading } from "@/components/ds/SectionHeading";
 
@@ -46,13 +47,13 @@ export function PatientDecisionGuides({ id }: { readonly id: string }) {
       />
       <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {guides.map((guide) => (
-          <li key={guide.href} className="border-t border-cream-300 pt-5">
+          <li key={guide.href} className="border-t border-cream-300 pt-3">
             <h3 className="font-heading text-xl font-medium leading-snug text-ink">
-              <Link href={guide.href} className="link-rooted inline-flex min-h-11 items-start gap-2">
-                {guide.title}<ArrowRight className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+              <Link href={guide.href} className="link-rooted inline-block py-2">
+                <ArrowLabel>{guide.title}</ArrowLabel>
               </Link>
             </h3>
-            <p className="mt-3 text-[15px] leading-6 text-ink-soft">{guide.detail}</p>
+            <p className="mt-1.5 text-[15px] leading-6 text-ink-soft">{guide.detail}</p>
             <Link href={guide.serviceHref} className="link-rooted mt-2 inline-flex min-h-11 items-center text-sm">
               {guide.serviceLabel}
             </Link>

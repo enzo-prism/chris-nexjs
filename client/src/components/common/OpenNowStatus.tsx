@@ -116,13 +116,13 @@ const OpenNowStatus = ({ className = "" }: OpenNowStatusProps) => {
       <span className="grid">
         <span
           aria-hidden={!showOpen}
-          className={`col-start-1 row-start-1 whitespace-nowrap ${showOpen ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 ${showOpen ? "" : "invisible"}`}
         >
           Open now — closes {status?.closesAt ?? "5:00 PM"}
         </span>
         <span
           aria-hidden={!showClosed}
-          className={`col-start-1 row-start-1 whitespace-nowrap ${showClosed ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 ${showClosed ? "" : "invisible"}`}
         >
           Closed now — we reply the next business day
         </span>
