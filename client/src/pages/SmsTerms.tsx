@@ -7,6 +7,7 @@ import { officeInfo } from "@/lib/data";
 import {
   SMS_BRAND_NAME,
   SMS_PRIVACY_NO_MARKETING_SHARE,
+  SMS_PRIVACY_NO_SELL_OR_SHARE,
   SMS_PRIVACY_PATH,
   SMS_PRIVACY_SHARING_EXCLUSION,
   SMS_PRIVACY_SUBCONTRACTOR_SHARING,
@@ -31,8 +32,9 @@ const sections: readonly LegalSection[] = [
     title: "How often we text, and rates",
     content: (
       <p>
-        One review invitation. Message and data rates may apply, depending on
-        your mobile carrier and plan.
+        One review invitation, sent once. This is not a recurring message
+        program. Message and data rates may apply, depending on your mobile
+        carrier and plan.
       </p>
     ),
   },
@@ -74,12 +76,15 @@ const sections: readonly LegalSection[] = [
     id: "mobile-numbers",
     title: "How we handle mobile numbers",
     content: (
-      <p>
-        {SMS_PRIVACY_NO_MARKETING_SHARE} {SMS_PRIVACY_SUBCONTRACTOR_SHARING}{" "}
-        {SMS_PRIVACY_SHARING_EXCLUSION} How we collect and protect personal
-        information, including other use case categories, is described in our{" "}
-        <Link href={`${SMS_PRIVACY_PATH}#sharing`}>Privacy Policy</Link>.
-      </p>
+      <>
+        <p>{SMS_PRIVACY_NO_SELL_OR_SHARE}</p>
+        <p>
+          {SMS_PRIVACY_NO_MARKETING_SHARE} {SMS_PRIVACY_SUBCONTRACTOR_SHARING}{" "}
+          {SMS_PRIVACY_SHARING_EXCLUSION} How we collect and protect personal
+          information, including other use case categories, is described in our{" "}
+          <Link href={`${SMS_PRIVACY_PATH}#sharing`}>Privacy Policy</Link>.
+        </p>
+      </>
     ),
   },
   {
@@ -87,7 +92,7 @@ const sections: readonly LegalSection[] = [
     title: "Carrier liability",
     content: (
       <p>
-        Mobile carriers are not liable for delayed or undelivered messages.
+        Carriers are not liable for any delayed or undelivered messages.
       </p>
     ),
   },

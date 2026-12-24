@@ -40,6 +40,53 @@ for (const route of ROUTES) {
   });
 }
 
+// Small phones (iPhone SE and older Androids). The December 2026 sweep found
+// /contact, /services, and /hipaa scrolling sideways here while passing at 390.
+const SMALL_PHONE_WIDTHS = [320, 360] as const;
+const SMALL_PHONE_ROUTES = [
+  "/",
+  "/services",
+  "/schedule",
+  "/contact",
+  "/hipaa",
+  "/crowns-palo-alto",
+  "/office-tour",
+];
+
+for (const width of SMALL_PHONE_WIDTHS) {
+  test(`no horizontal overflow at ${width}px on small-phone routes`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 });
+    for (const route of SMALL_PHONE_ROUTES) {
+      await gotoAndHydrate(page, route);
+      await expect(page.locator("main")).toBeVisible();
+      const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect
+        .soft(scrollWidth, `${route} at ${width}px overflows by ${scrollWidth - clientWidth}px`)
+        .toBeLessThanOrEqual(clientWidth);
+    }
+  });
+}
+
+// "Continue to Contact Details" used to stick out of the form card at 320px.
+// The page itself did not scroll, so the checks above could not see it.
+test("schedule step button stays inside the form card at 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await gotoAndHydrate(page, "/schedule");
+  const button = page.getByRole("button", { name: "Continue to Contact Details", exact: true });
+  await expect(button).toBeVisible();
+  const spill = await button.evaluate((el) => {
+    const form = el.closest("form");
+    if (!form) throw new Error("step button is not inside a form");
+    const inner = el.getBoundingClientRect();
+    const outer = form.getBoundingClientRect();
+    return Math.max(outer.left - inner.left, inner.right - outer.right, el.scrollWidth - el.clientWidth);
+  });
+  expect(spill, "button spills past the form").toBeLessThanOrEqual(1);
+});
+
 // /reviews redirects to /testimonials. A 2px overflow here came from the
 // nowrap "Show more reviews" button, so assert scrollWidth against clientWidth
 // at the QA viewports — no 1px slack.

@@ -40,9 +40,11 @@ export const SMS_OPT_IN_CHECKBOX =
 
 /**
  * Staged review invitation after a documented opt-in. Unused by any form yet.
+ * Uses the full Google link: carriers reject shared short domains, and g.page
+ * is one. No period after the link, so phones do not add it to the address.
  */
 export const SMS_REVIEW_INVITATION =
-  `${STAGED_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: https://g.page/r/CTLUrPkj5V9PEAE/review. Reply STOP to opt out.`;
+  `${STAGED_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: ${officeInfo.reviewUrl} Reply STOP to opt out.`;
 
 /**
  * Staged HELP auto-reply. Unused by any sender yet.

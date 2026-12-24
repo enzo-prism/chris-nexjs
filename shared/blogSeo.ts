@@ -12,6 +12,21 @@ type BlogSeoInput = {
 };
 
 const BLOG_SEO_OVERRIDES: Record<string, BlogSeoOverride> = {
+  "teeth-whitening-sensitivity-what-helps": {
+    pageTitle: "Sensitive Teeth After Whitening? What Helps",
+    description:
+      "Find out why teeth can hurt after whitening, when to pause, what to ask about tray wear and when one painful tooth needs a dental exam.",
+  },
+  "zoom-vs-take-home-whitening-palo-alto": {
+    pageTitle: "ZOOM! vs. Take-Home Whitening in Palo Alto",
+    description:
+      "Compare a 90-minute ZOOM! visit with custom whitening trays at home. See how sensitivity, existing dental work and timing affect your choice.",
+  },
+  "cosmetic-bonding-vs-veneer-for-one-chipped-front-tooth-palo-alto": {
+    pageTitle: "Bonding vs. a Veneer for One Chipped Front Tooth",
+    description:
+      "Is bonding enough for a chipped front tooth? Compare enamel changes, repairs and what Dr. Wong checks about your bite before recommending a veneer.",
+  },
   "emergency-dental-care-palo-alto": {
     pageTitle: "What Counts as a Dental Emergency? A Palo Alto Guide",
     description:

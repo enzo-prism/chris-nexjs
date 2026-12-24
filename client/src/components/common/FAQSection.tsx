@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { keepTogether } from "@/lib/keepTogether";
 import type { FAQEntry } from "@/lib/structuredData";
 
 export type FAQSectionProps = {
@@ -28,13 +29,13 @@ function renderAnswer(answer: string): React.ReactNode {
       return (
         <ul key={blockIndex} className="list-disc space-y-1 pl-5">
           {bullets.map((bullet) => (
-            <li key={bullet}>{bullet}</li>
+            <li key={bullet}>{keepTogether(bullet)}</li>
           ))}
         </ul>
       );
     }
 
-    return <p key={blockIndex}>{block}</p>;
+    return <p key={blockIndex}>{keepTogether(block)}</p>;
   });
 }
 

@@ -7,6 +7,7 @@ import { officeInfo } from "@/lib/data";
 import {
   SMS_BRAND_NAME,
   SMS_PRIVACY_NO_MARKETING_SHARE,
+  SMS_PRIVACY_NO_SELL_OR_SHARE,
   SMS_PRIVACY_SHARING_CATEGORIES,
   SMS_PRIVACY_SHARING_CATEGORIES_INTRO,
   SMS_PRIVACY_SHARING_EXCLUSION,
@@ -157,7 +158,7 @@ const sections: readonly LegalSection[] = [
         <p>
           {SMS_BRAND_NAME} offers one optional text inviting an honest Google review after a visit.
           To opt in, check the box and sign and date the paper form at checkout.
-          The office keeps your signed form. One review invitation.
+          The office keeps your signed form. One review invitation, sent once.
           Message and data rates may apply.
         </p>
         <p>
@@ -169,6 +170,7 @@ const sections: readonly LegalSection[] = [
         <p>
           Consent to receive text messages is not required to receive care.
         </p>
+        <p>{SMS_PRIVACY_NO_SELL_OR_SHARE}</p>
         <p>
           {SMS_PRIVACY_NO_MARKETING_SHARE} {SMS_PRIVACY_SUBCONTRACTOR_SHARING}{" "}
           {SMS_PRIVACY_SHARING_EXCLUSION} The practice's other information-sharing
@@ -176,7 +178,7 @@ const sections: readonly LegalSection[] = [
           <a href="#sharing">Information Sharing and Disclosure</a>.
         </p>
         <p>
-          Mobile carriers are not liable for delayed or undelivered messages.
+          Carriers are not liable for any delayed or undelivered messages.
           The full program terms are in our{" "}
           <Link href={SMS_TERMS_PATH}>SMS Terms</Link>.
         </p>

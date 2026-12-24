@@ -360,8 +360,9 @@ const OfficeTour = () => {
               sizes="(max-width: 1024px) 100vw, 60vw"
               className="aspect-[4/3] h-auto w-full object-cover object-[52%_45%] sm:aspect-[16/9]"
             />
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-evergreen-950/75 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-cream-50 sm:flex-row sm:items-end sm:justify-between sm:p-7">
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-gradient-to-t from-evergreen-950/75 to-transparent sm:block" />
+            {/* Phones: a solid panel under the photo so the caption never covers faces. */}
+            <figcaption className="flex flex-col gap-3 bg-evergreen-900 p-5 text-cream-50 sm:absolute sm:inset-x-0 sm:bottom-0 sm:flex-row sm:items-end sm:justify-between sm:bg-transparent sm:p-7">
               <span>
                 <span className="block font-heading text-2xl leading-tight">
                   Who you’ll meet <em className="text-gold-300">at the door</em>
@@ -394,7 +395,7 @@ const OfficeTour = () => {
                   <MapPin aria-hidden="true" />
                   Open in Maps
                 </a>
-                <Link href="/contact" className="btn btn-ghost btn-sm" data-analytics-context="office-tour-visit-contact">
+                <Link href="/contact" className="btn btn-ghost btn-sm max-sm:px-0" data-analytics-context="office-tour-visit-contact">
                   Contact & hours
                   <ArrowRight aria-hidden="true" />
                 </Link>

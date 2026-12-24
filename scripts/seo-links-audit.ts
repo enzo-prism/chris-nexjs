@@ -20,11 +20,13 @@ const REDIRECT_STATUSES = new Set([301, 302, 307, 308]);
 
 function extractHrefValues(html: string): string[] {
   const hrefValues: string[] = [];
+  // Hydration payloads are not navigable links.
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const regex = /<a\b[^>]*\bhref=["']([^"']+)["'][^>]*>/gi;
-  let match: RegExpExecArray | null = regex.exec(html);
+  let match: RegExpExecArray | null = regex.exec(markup);
   while (match) {
     if (match[1]) hrefValues.push(match[1]);
-    match = regex.exec(html);
+    match = regex.exec(markup);
   }
   return hrefValues;
 }
@@ -64,7 +66,6 @@ async function fetchHtml(path: string): Promise<{ status: number; html: string }
 async function fetchLinksForPath(
   path: string,
   cache: Map<string, Set<string>>,
-  _indexableSet: Set<string>,
   failures: Failure[],
 ): Promise<Set<string>> {
   const cached = cache.get(path);
@@ -125,17 +126,20 @@ async function checkRedirectHop(path: string, failures: Failure[]): Promise<void
   const secondResponse = await fetch(redirectedUrl.toString(), {
     redirect: "manual",
   });
-  if (REDIRECT_STATUSES.has(secondResponse.status)) {
+  if (secondResponse.status !== 200) {
     failures.push({
       path,
-      message: `Expected one redirect hop but target still redirects with ${secondResponse.status}`,
+      message: `Expected HTTP 200 after one redirect, got ${secondResponse.status}`,
     });
   }
 }
 
 async function main(): Promise<void> {
   const failures: Failure[] = [];
-  const indexablePaths = getIndexablePaths();
+  const storage = await getStorage();
+  const blogPosts = await storage.getBlogPosts();
+  const articlePaths = blogPosts.map((post) => `/blog/${post.slug}`);
+  const indexablePaths = [...new Set([...getIndexablePaths(), ...articlePaths])];
   const indexableSet = new Set(indexablePaths);
   const inboundCount = new Map<string, number>(indexablePaths.map((path) => [path, 0]));
   const linksCache = new Map<string, Set<string>>();
@@ -149,7 +153,7 @@ async function main(): Promise<void> {
     if (!current || visited.has(current)) continue;
     visited.add(current);
 
-    const links = await fetchLinksForPath(current, linksCache, indexableSet, failures);
+    const links = await fetchLinksForPath(current, linksCache, failures);
     for (const link of links) {
       if (getLegacyRedirectPath(link)) {
         const sources = redirectingLinks.get(link) ?? new Set<string>();
@@ -195,7 +199,7 @@ async function main(): Promise<void> {
   const locationSet = new Set(locationPaths);
 
   for (const path of servicePaths) {
-    const links = await fetchLinksForPath(path, linksCache, indexableSet, failures);
+    const links = await fetchLinksForPath(path, linksCache, failures);
     const clusterLinks = [...links].filter(
       (link) =>
         link !== path && (serviceSet.has(link) || locationSet.has(link)),
@@ -209,7 +213,7 @@ async function main(): Promise<void> {
   }
 
   for (const path of locationPaths) {
-    const links = await fetchLinksForPath(path, linksCache, indexableSet, failures);
+    const links = await fetchLinksForPath(path, linksCache, failures);
     const serviceLinks = [...links].filter((link) => serviceSet.has(link));
     if (serviceLinks.length < LOCATION_MIN_SERVICE_LINKS) {
       failures.push({
@@ -218,17 +222,15 @@ async function main(): Promise<void> {
       });
     }
   }
-  const storage = await getStorage();
-  const blogPosts = await storage.getBlogPosts();
-
-  for (const post of blogPosts) {
-    const blogPath = `/blog/${post.slug}`;
-    const links = await fetchLinksForPath(blogPath, linksCache, indexableSet, failures);
-    const { html } = await fetchHtml(blogPath);
-    const isClientRenderedBlog = html.includes("BAILOUT_TO_CLIENT_SIDE_RENDERING");
+  const hubLinks = linksCache.get("/blog");
+  for (const blogPath of articlePaths) {
+    if (!hubLinks?.has(blogPath)) {
+      failures.push({ path: blogPath, message: "Missing crawlable link from the blog index" });
+    }
+    const links = await fetchLinksForPath(blogPath, linksCache, failures);
     const hasServiceLink = [...links].some((link) => serviceSet.has(link));
     const hasRelatedPostLink = [...links].some(
-      (link) => link.startsWith("/blog/") && link !== blogPath,
+      (link) => link.startsWith("/blog/") && indexableSet.has(link) && link !== blogPath,
     );
 
     if (!hasServiceLink) {
@@ -237,17 +239,10 @@ async function main(): Promise<void> {
         message: "Blog post is missing a link to at least one service page",
       });
     }
-    if (!hasRelatedPostLink && !isClientRenderedBlog) {
+    if (!hasRelatedPostLink && articlePaths.length > 1) {
       failures.push({
         path: blogPath,
         message: "Blog post is missing a link to at least one related blog post",
-      });
-    }
-    if (isClientRenderedBlog && blogPosts.length < 2) {
-      failures.push({
-        path: blogPath,
-        message:
-          "Client-rendered blog template requires at least two posts in storage for related-post linking",
       });
     }
   }

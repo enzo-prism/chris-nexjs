@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { keepTogether } from "@/lib/keepTogether";
 
 export type FaqItem = {
   readonly question: string;
@@ -32,7 +33,7 @@ export function FaqList({
               +
             </span>
           </summary>
-          <div className="prose-rooted px-5 pb-6 sm:px-7">{item.answer}</div>
+          <div className="prose-rooted px-5 pb-6 sm:px-7">{typeof item.answer === "string" ? keepTogether(item.answer) : item.answer}</div>
         </details>
       ))}
     </div>

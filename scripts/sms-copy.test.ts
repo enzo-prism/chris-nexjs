@@ -12,6 +12,7 @@ import { CANONICAL_HOST } from "../shared/robots";
 import {
   SMS_BRAND_NAME,
   SMS_PRIVACY_NO_MARKETING_SHARE,
+  SMS_PRIVACY_NO_SELL_OR_SHARE,
   SMS_PRIVACY_PATH,
   SMS_PRIVACY_SHARING_CATEGORIES,
   SMS_PRIVACY_SHARING_CATEGORIES_INTRO,
@@ -491,7 +492,7 @@ assert.match(SMS_OPT_IN_CHECKBOX, new RegExp(`SMS Terms: https://${CANONICAL_HOS
 
 assert.equal(
   SMS_REVIEW_INVITATION,
-  `${SMS_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: https://g.page/r/CTLUrPkj5V9PEAE/review. Reply STOP to opt out.`,
+  `${SMS_BRAND_NAME}: Thank you for visiting. If you'd like to share your experience, you can leave an honest Google review here: https://search.google.com/local/writereview?placeid=ChIJfT983OW6j4ARMtSs-SPlX08 Reply STOP to opt out.`,
 );
 
 assert.equal(
@@ -520,6 +521,13 @@ assert.equal(
   SMS_PRIVACY_NO_MARKETING_SHARE,
   "No mobile information will be shared with third parties/affiliates for marketing/promotional purposes.",
 );
+assert.equal(
+  SMS_PRIVACY_NO_SELL_OR_SHARE,
+  "We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.",
+);
+for (const page of ["client/src/pages/PrivacyPolicy.tsx", "client/src/pages/SmsTerms.tsx"]) {
+  assert.match(readWorkspace(page), /<p>\{SMS_PRIVACY_NO_SELL_OR_SHARE\}<\/p>/);
+}
 assert.equal(
   SMS_PRIVACY_SUBCONTRACTOR_SHARING,
   "Information sharing to subcontractors in support services, such as customer service is permitted.",

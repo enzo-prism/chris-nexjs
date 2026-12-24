@@ -27,6 +27,7 @@ const staticLegacyRedirects: Record<string, string> = {
   // page, so this stays a single hop.
   "/whitening": "/teeth-whitening-palo-alto",
   "/teeth-whitening": "/teeth-whitening-palo-alto",
+  "/dental-cleaning-palo-alto-2": "/dental-cleaning-palo-alto",
   "/dental-cleaning": "/dental-cleaning-palo-alto",
   "/cavity-fillings": "/cavity-fillings-palo-alto",
   "/crowns": "/crowns-palo-alto",
@@ -69,6 +70,7 @@ const serviceSlugRedirects: Record<string, string> = {
   "invisalign": "/invisalign",
   "zoom-whitening": "/teeth-whitening-palo-alto",
   "dental-implants": "/dental-implants",
+  "cosmetic-dentistry": "/cosmetic-dentistry",
   "dental-veneers": "/dental-veneers",
   "emergency-dental": "/emergency-dental",
 } as const;

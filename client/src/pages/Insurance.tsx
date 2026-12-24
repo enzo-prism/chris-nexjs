@@ -127,7 +127,7 @@ const Insurance = () => {
         chips={["PPO benefits checked first", "Visa · MasterCard · FSA/HSA"]}
         media={
           <figure className="relative mx-auto w-full max-w-xl overflow-hidden rounded-[2rem] bg-cream-200 shadow-lift lg:ml-auto lg:max-w-md">
-            <div className="relative aspect-[16/11] sm:aspect-[4/3] lg:aspect-[4/5]">
+            <div className="relative aspect-[5/4] sm:aspect-[4/3] lg:aspect-[4/5]">
               <Image
                 src="/images/redesign/team-rachel-reception.webp"
                 alt="Rachel, the office’s insurance coordinator, smiling at the reception desk"

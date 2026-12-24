@@ -26,14 +26,18 @@ export function WhoTreats({
           Who you’ll <em>see</em>
         </h2>
         <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-[1.2fr_1fr]">
-          <article className="card grid grid-cols-[6.5rem_1fr] overflow-hidden sm:grid-cols-[13rem_1fr]">
-            <div className="relative min-h-[10rem] bg-evergreen-900 sm:min-h-[16rem]">
-              <Image src={drWong.image} alt="Dr. Christopher B. Wong" fill sizes="(max-width: 640px) 104px, 13rem" className="object-cover object-[50%_25%]" />
+          {/* Phones: a square portrait beside the name (like the teammate cards),
+              with the copy full width below. sm+: a tall portrait column. */}
+          <article className="card grid grid-cols-[6rem_1fr] items-center gap-x-4 overflow-hidden p-5 sm:grid-cols-[13rem_1fr] sm:grid-rows-[auto_1fr] sm:items-start sm:gap-x-0 sm:p-0">
+            <div className="relative h-24 w-24 overflow-hidden rounded-2xl bg-evergreen-900 sm:row-span-2 sm:h-full sm:min-h-[16rem] sm:w-full sm:rounded-none">
+              <Image src={drWong.image} alt="Dr. Christopher B. Wong" fill sizes="(max-width: 639px) 128px, 20rem" className="object-cover object-[50%_25%]" />
             </div>
-            <div className="p-5 sm:p-6">
+            <div className="min-w-0 sm:px-6 sm:pt-6">
               <h3 className="h-card">Dr. Christopher B. Wong</h3>
               <p className="mt-1 text-sm font-semibold text-evergreen-700">{drWong.role}</p>
-              <p className="mt-3 text-[15px] leading-7 text-ink-soft">{intro}</p>
+            </div>
+            <div className="col-span-2 mt-4 sm:col-span-1 sm:col-start-2 sm:mt-3 sm:px-6 sm:pb-6">
+              <p className="text-[15px] leading-7 text-ink-soft">{intro}</p>
               <ul className="mt-4 space-y-2 text-sm text-ink-soft">
                 <li className="flex gap-2">
                   <GraduationCap className="h-4 w-4 shrink-0 text-evergreen-600" aria-hidden="true" />

@@ -24,7 +24,7 @@ describe("patient-guide publication integrity", () => {
       .flatMap((match) => JSON.parse(match[1]));
     const article = schemas.find((schema) => schema["@type"] === "BlogPosting");
     assert.equal(article.datePublished, "2026-03-14T00:00:00-07:00");
-    assert.equal(article.dateModified, "2026-11-06T00:00:00-08:00");
+    assert.equal(article.dateModified, "2026-12-19T00:00:00-08:00");
     assert.equal(article.author["@type"], "Organization");
     assert.equal(article.reviewedBy, undefined);
     assert.ok(article.citation.includes("https://www.invisalign.com/how-it-works"));
@@ -34,7 +34,7 @@ describe("patient-guide publication integrity", () => {
     assert.equal(posts.find((post) => post.slug === slug)?.date, originalDate);
 
     const entries = await getSegmentEntries("blog");
-    assert.equal(entries.find((entry) => entry.url.endsWith(`/${slug}`))?.lastmod, "2026-11-06");
+    assert.equal(entries.find((entry) => entry.url.endsWith(`/${slug}`))?.lastmod, "2026-12-19");
     const meta = await generateMetadata({ params: { slug: ["blog", slug] } });
     assert.equal((meta.openGraph as { modifiedTime?: string }).modifiedTime, article.dateModified);
   });

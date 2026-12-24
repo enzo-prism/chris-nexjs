@@ -66,6 +66,10 @@ Use this file as the central index for project documentation.
   stock imagery removed), SEO consolidations and schema, gate changes, release
   evidence, and the open questions for the practice.
 
+- `release-2026-12-24-design-bug-sweep.md`
+  Sitewide visual audit from 320 to 1920px: holiday-aware "today" hours, small-phone
+  overflow, form errors, contrast, and tap targets, with before/after screenshots.
+
 ## Design
 
 - `design-system.md`

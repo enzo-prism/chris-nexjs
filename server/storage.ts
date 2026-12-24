@@ -3308,7 +3308,7 @@ If your family needs guidance after a dental injury, contact Christopher B. Wong
 At Christopher B. Wong, DDS, we help patients across Palo Alto, Stanford, and Menlo Park choose the whitening approach that fits their smile and their schedule. Here is how the two compare.
 
 ## In-office Zoom whitening: fast and dentist-supervised
-In-office [Zoom whitening](/zoom-whitening) uses a stronger professional gel activated during a single appointment, usually about an hour. Because it is done under dentist supervision, your gums and lips are protected and the results are visible the same day.
+In-office [Zoom whitening](/teeth-whitening-palo-alto) uses a stronger professional gel activated during a single appointment, usually about an hour. Because it is done under dentist supervision, your gums and lips are protected and the results are visible the same day.
 
 Zoom is a good fit if you:
 

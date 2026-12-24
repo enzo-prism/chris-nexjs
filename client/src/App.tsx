@@ -34,6 +34,7 @@ import TermsOfService from "@/pages/TermsOfService";
 import SmsTerms from "@/pages/SmsTerms";
 import HipaaNotice from "@/pages/HipaaNotice";
 import Accessibility from "@/pages/Accessibility";
+import CosmeticDentistry from "@/pages/CosmeticDentistry";
 import DentalVeneers from "@/pages/DentalVeneers";
 import DentalImplants from "@/pages/DentalImplants";
 import Invisalign from "@/pages/Invisalign";
@@ -102,6 +103,7 @@ function Router() {
             <Route path="/sms-terms" component={SmsTerms} />
             <Route path="/hipaa" component={HipaaNotice} />
             <Route path="/accessibility" component={Accessibility} />
+            <Route path="/cosmetic-dentistry" component={CosmeticDentistry} />
             <Route path="/dental-veneers" component={DentalVeneers} />
             <Route path="/dental-implants" component={DentalImplants} />
             <Route path="/preventive-dentistry" component={PreventiveDentistry} />

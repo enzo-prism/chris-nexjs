@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Download, Lock, MapPin, ShieldCheck } from "lucide-react";
 
+import { GuideLinks } from "@/components/services/GuideLinks";
 import StructuredData from "@/components/seo/StructuredData";
 import { PageHero } from "@/components/ds/PageHero";
 import { Section } from "@/components/ds/Section";
@@ -241,6 +242,14 @@ const PatientResources = () => {
           </div>
           <Steps steps={firstVisitSteps} />
         </div>
+        <GuideLinks
+          className="mt-8"
+          title="Planning a visit for your family"
+          guides={[
+            { href: "/blog/choose-family-dentist-near-menlo-park", title: "Choosing a family dentist near Menlo Park" },
+            { href: "/blog/first-dental-visit-for-kids-menlo-park", title: "What to expect at your child’s first dental visit" },
+          ]}
+        />
       </Section>
 
       {/* What to bring + insurance check */}
@@ -276,7 +285,7 @@ const PatientResources = () => {
           <div className="surface-evergreen on-dark relative overflow-hidden rounded-[1.75rem] p-6 shadow-lift sm:p-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-10px] bg-no-repeat opacity-[0.16]"
+              className="roots-fade pointer-events-none absolute inset-x-0 top-0 h-28 bg-[url('/brand/roots-glow.svg')] bg-[length:900px_225px] bg-[position:center_-95px] bg-no-repeat opacity-20"
             />
             <div className="relative">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-gold-300">

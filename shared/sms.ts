@@ -41,6 +41,11 @@ export const SMS_PRIVACY_SHARING_CATEGORIES = [
 export const SMS_PRIVACY_NO_MARKETING_SHARE =
   "No mobile information will be shared with third parties/affiliates for marketing/promotional purposes.";
 
+// Twilio's current campaign requirements ask for this sentence, in addition to
+// the older template block above. Pending Dr. Wong's approval.
+export const SMS_PRIVACY_NO_SELL_OR_SHARE =
+  "We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.";
+
 // Twilio template has no comma after "customer service".
 export const SMS_PRIVACY_SUBCONTRACTOR_SHARING =
   "Information sharing to subcontractors in support services, such as customer service is permitted.";

@@ -31,7 +31,7 @@ function excerptFor(post: BlogCardPost): string {
 
 /** Article card: branded cover with the title, a short excerpt, date and length. */
 const BlogPostCard = ({ post, className, headingLevel = "h3" }: BlogPostCardProps) => {
-  const meta = [post.date, post.readTime ? `${post.readTime} min read` : null].filter(Boolean).join(" · ");
+  const meta = [post.date, post.readTime ? `${post.readTime} min read` : null].filter(Boolean);
 
   return (
     <article
@@ -63,7 +63,14 @@ const BlogPostCard = ({ post, className, headingLevel = "h3" }: BlogPostCardProp
       <div className="flex flex-1 flex-col p-5">
         <p className="line-clamp-3 text-[15px] leading-6 text-ink-soft">{excerptFor(post)}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">{meta}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            {meta.map((part, i) => (
+              <span key={part}>
+                {i > 0 ? " · " : null}
+                <span className="whitespace-nowrap">{part}</span>
+              </span>
+            ))}
+          </p>
           <span
             aria-hidden="true"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-evergreen-50 text-evergreen-700 transition-colors duration-300 group-hover:bg-evergreen-800 group-hover:text-gold-300"

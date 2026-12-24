@@ -1,5 +1,6 @@
 "use client";
 
+import PrismSignature from "./PrismSignature";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarDays, Instagram, Mail, MapPin, Phone, Star } from "lucide-react";
@@ -7,6 +8,7 @@ import { CalendarDays, Instagram, Mail, MapPin, Phone, Star } from "lucide-react
 import { officeInfo } from "@/lib/data";
 import type { ChromeVariant } from "@/lib/chrome";
 import { cn } from "@/lib/utils";
+import { useOfficeToday } from "@/components/patients/useOfficeToday";
 import { LogoMark } from "@/components/ds/LogoMark";
 import { aboutLinks, allServices, patientLinks, reviewLinks } from "@/data/siteNav";
 
@@ -54,9 +56,11 @@ const Footer = ({ variant = "default" }: FooterProps) => {
   const currentYear = new Date().getFullYear();
   const pathname = usePathname() || "/";
   const isActive = (href: string) => pathname === href;
+  // Regular hours below; a holiday closure is called out once the page loads.
+  const today = useOfficeToday();
 
   const linkClass =
-    "inline-flex min-h-10 items-center rounded-md text-[15px] text-evergreen-100/85 transition-colors hover:text-cream-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 aria-[current=page]:text-gold-200";
+    "inline-flex min-h-11 items-center rounded-md text-[15px] lg:min-h-10 text-evergreen-100/85 transition-colors hover:text-cream-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 aria-[current=page]:text-gold-200";
 
   if (variant === "conversion") {
     return (
@@ -84,9 +88,10 @@ const Footer = ({ variant = "default" }: FooterProps) => {
             ))}
           </div>
         </div>
-        <p className="pb-6 text-center text-xs text-ink-muted">
+        <p className="text-center text-xs text-ink-muted">
           &copy; {currentYear} Christopher B. Wong, DDS
         </p>
+        <PrismSignature light />
       </footer>
     );
   }
@@ -99,7 +104,7 @@ const Footer = ({ variant = "default" }: FooterProps) => {
       {/* Redwoods on the footer's top edge with their root network glowing below. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[300px] bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-128px] bg-no-repeat opacity-60 sm:bg-[length:1800px_450px] sm:bg-[position:center_-160px]"
+        className="roots-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[url('/brand/roots-glow.svg')] bg-[length:1440px_360px] bg-[position:center_-128px] bg-no-repeat opacity-60 sm:h-52 sm:bg-[length:1800px_450px] sm:bg-[position:center_-160px]"
       />
       <div className="absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-transparent via-evergreen-900/70 to-evergreen-950" aria-hidden="true" />
 
@@ -148,7 +153,7 @@ const Footer = ({ variant = "default" }: FooterProps) => {
               </a>
               <a
                 href={`mailto:${officeInfo.email}`}
-                className="inline-flex items-center gap-3 rounded-md hover:text-cream-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300"
+                className="inline-flex min-h-11 items-center gap-3 rounded-md hover:text-cream-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300"
               >
                 <Mail className="h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
                 {officeInfo.email}
@@ -163,6 +168,11 @@ const Footer = ({ variant = "default" }: FooterProps) => {
                 </div>
               ))}
             </dl>
+            {today?.closed && today.special ? (
+              <p className="mt-3 text-sm font-semibold text-gold-200">
+                Closed today{today.reopens ? ` · Reopens ${today.reopens}` : ""}
+              </p>
+            ) : null}
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3">
@@ -270,6 +280,7 @@ const Footer = ({ variant = "default" }: FooterProps) => {
         <p className="mt-4 text-xs text-evergreen-100/55">
           &copy; {currentYear} Christopher B. Wong, DDS · Family &amp; cosmetic dentistry in Palo Alto, CA
         </p>
+        <PrismSignature />
       </div>
     </footer>
   );

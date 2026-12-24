@@ -99,6 +99,7 @@ export function getAnalyticsPageCategory(pathname: string): AnalyticsPageCategor
     normalizedPath === "/crowns-palo-alto" ||
     normalizedPath === "/pediatric-dentist-palo-alto" ||
     normalizedPath === "/dental-implants" ||
+    normalizedPath === "/cosmetic-dentistry" ||
     normalizedPath === "/dental-veneers"
   ) {
     return "service";

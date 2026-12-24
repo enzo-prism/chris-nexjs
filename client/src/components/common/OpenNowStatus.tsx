@@ -56,20 +56,14 @@ const getOfficeStatus = (now: Date): OpenStatus => {
     day: "2-digit",
   }).format(now);
 
-  const closedToday = officeInfo.specialOpeningHoursSpecification.some(
-    (entry) =>
-      entry.opens === "00:00" &&
-      entry.closes === "00:00" &&
-      entry.validFrom <= isoDate &&
-      isoDate <= entry.validThrough,
+  const specialHours = officeInfo.specialOpeningHoursSpecification.find(
+    (entry) => entry.validFrom <= isoDate && isoDate <= entry.validThrough,
   );
-  if (closedToday) {
-    return { isOpen: false };
-  }
-
-  for (const spec of officeInfo.openingHoursSpecification) {
+  const periods = specialHours ? [specialHours] : officeInfo.openingHoursSpecification.filter((spec) => {
     const days = Array.isArray(spec.dayOfWeek) ? spec.dayOfWeek : [spec.dayOfWeek];
-    if (!days.includes(weekday as never)) continue;
+    return days.includes(weekday as never);
+  });
+  for (const spec of periods) {
     const opensAt = parseClockMinutes(spec.opens);
     const closesAt = parseClockMinutes(spec.closes);
     if (nowMinutes >= opensAt && nowMinutes < closesAt) {
@@ -122,13 +116,13 @@ const OpenNowStatus = ({ className = "" }: OpenNowStatusProps) => {
       <span className="grid">
         <span
           aria-hidden={!showOpen}
-          className={`col-start-1 row-start-1 whitespace-nowrap ${showOpen ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 ${showOpen ? "" : "invisible"}`}
         >
           Open now — closes {status?.closesAt ?? "5:00 PM"}
         </span>
         <span
           aria-hidden={!showClosed}
-          className={`col-start-1 row-start-1 whitespace-nowrap ${showClosed ? "" : "invisible"}`}
+          className={`col-start-1 row-start-1 ${showClosed ? "" : "invisible"}`}
         >
           Closed now — we reply the next business day
         </span>

@@ -42,7 +42,7 @@ export function HomeHero() {
               </span>
               New patients welcome
             </span>
-            <Link href="/testimonials" className="pill transition-colors hover:border-gold-400 hover:text-ink">
+            <Link href="/testimonials" className="pill transition-colors hover:border-gold-400 hover:text-ink max-sm:min-h-11">
               <GoogleReviewProof surface="home-hero" variant="chip" />
             </Link>
           </div>
@@ -64,14 +64,14 @@ export function HomeHero() {
             before any treatment.
           </p>
 
-          <div className="rise-in rise-in-3 mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            <Link href="/schedule#appointment" className="btn btn-primary btn-lg" data-analytics-context="hero-book">
+          <div className="rise-in rise-in-3 mt-8 grid grid-cols-1 gap-3 min-[360px]:grid-cols-[1.2fr_1fr] min-[400px]:grid-cols-2 sm:flex sm:flex-wrap">
+            <Link href="/schedule#appointment" className="btn btn-primary btn-lg whitespace-nowrap max-[399px]:px-4" data-analytics-context="hero-book">
               <CalendarDays aria-hidden="true" />
               Request a visit
             </Link>
             <a
               href={`tel:${officeInfo.phoneE164}`}
-              className="btn btn-outline btn-lg"
+              className="btn btn-outline btn-lg whitespace-nowrap max-[399px]:px-4"
               data-analytics-context="hero-call"
               aria-label={`Call Dr. Wong's office at ${officeInfo.phone}`}
             >
@@ -85,7 +85,7 @@ export function HomeHero() {
             href="#team"
             className="rise-in rise-in-4 group mt-8 inline-flex items-center gap-3 rounded-full py-1 pr-2 outline-none focus-visible:ring-2 focus-visible:ring-evergreen-500"
           >
-            <span className="flex -space-x-3" aria-hidden="true">
+            <span className="flex shrink-0 -space-x-3" aria-hidden="true">
               {faces.map((m) => (
                 <Image
                   key={m.slug}
@@ -94,7 +94,7 @@ export function HomeHero() {
                   width={88}
                   height={88}
                   sizes="44px"
-                  className="h-11 w-11 rounded-full border-2 border-cream-50 object-cover shadow-sm"
+                  className="h-11 w-11 shrink-0 rounded-full border-2 border-cream-50 object-cover shadow-sm"
                   style={{ objectPosition: m.focus ?? "50% 30%" }}
                 />
               ))}
@@ -146,7 +146,7 @@ export function HomeHero() {
 
           <HeroGarland />
 
-          <figure className="absolute -bottom-8 right-3 z-[3] hidden w-[17.5rem] rounded-[1.4rem] border border-cream-300/80 bg-white/95 p-4 shadow-lift backdrop-blur sm:block lg:-right-6 lg:bottom-10">
+          <figure className="absolute -bottom-8 right-3 z-[3] hidden w-[17.5rem] rounded-[1.4rem] border border-cream-300/80 bg-white/95 p-4 shadow-lift backdrop-blur sm:block lg:-right-6 lg:bottom-24 xl:bottom-10">
             <StarRow size="h-3.5 w-3.5" />
             <blockquote className="mt-2 font-heading text-[1.05rem] leading-snug text-ink">
               <p>“{heroQuote.text}”</p>

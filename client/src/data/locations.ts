@@ -267,7 +267,7 @@ export const stanford: LocationContent = {
   },
   route: {
     origin: "Stanford campus",
-    ways: ["A short drive", "Or an easy bike ride"],
+    ways: ["A short drive", "An easy bike ride"],
     summary: "Realistic between classes, meetings, and hospital shifts",
     modes: ["car", "bike"],
     mapsOrigin: "Stanford University, Stanford, CA",

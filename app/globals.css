@@ -650,6 +650,12 @@
   .btn svg {
     @apply h-[1.1em] w-[1.1em] shrink-0;
   }
+  /* Small phones: a long label wraps instead of pushing the page sideways. */
+  @media (max-width: 399px) {
+    .btn {
+      @apply max-w-full whitespace-normal py-2 text-center leading-tight;
+    }
+  }
   .btn:focus-visible {
     outline: none;
     box-shadow: var(--ui-focus-shadow);
@@ -712,8 +718,13 @@
     background: radial-gradient(circle, #e0b65e 0 35%, transparent 36%),
       radial-gradient(circle, transparent 0 55%, currentColor 56% 70%, transparent 71%);
   }
-  .eyebrow-light {
+  .eyebrow-light,
+  .on-dark .eyebrow {
     @apply text-mint-300;
+  }
+  /* Light cards that sit on a dark band keep the dark eyebrow. */
+  .on-dark .card .eyebrow {
+    @apply text-evergreen-600;
   }
   .h-display {
     @apply font-heading font-medium text-ink;
@@ -812,6 +823,13 @@
   }
   .on-dark .pill {
     @apply border-white/15 bg-white/[0.06] text-cream-100;
+  }
+
+  /* The glowing root art behind dark bands. It must be gone by the time the
+     band's copy starts, so it always dissolves toward the bottom. */
+  .roots-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
   }
 
   /* ---- Marquee (review ribbon) ------------------------------------------ */

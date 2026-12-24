@@ -4,12 +4,20 @@ export const INDEXING_PRIORITY_PATHS = [
   "/invisalign",
   "/emergency-dental",
   "/dental-implants",
+  "/cosmetic-dentistry",
+  "/restorative-dentistry",
   "/dental-veneers",
   "/dental-cleaning-palo-alto",
   "/crowns-palo-alto",
   "/teeth-whitening-palo-alto",
   "/pediatric-dentistry",
+  "/blog",
   "/blog/how-long-does-invisalign-take",
+  "/blog/teeth-whitening-sensitivity-what-helps",
+  "/blog/zoom-vs-take-home-whitening-palo-alto",
+  "/blog/night-guard-teeth-grinding-palo-alto",
+  "/blog/dental-implants-vs-bridge-palo-alto",
+  "/blog/cosmetic-bonding-vs-veneer-for-one-chipped-front-tooth-palo-alto",
 ] as const;
 
 export function checkIndexableResponse({

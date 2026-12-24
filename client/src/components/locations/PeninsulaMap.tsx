@@ -134,7 +134,7 @@ export function PeninsulaMap({ className }: { readonly className?: string }) {
             Our office
           </li>
         </ul>
-        <span className="absolute bottom-2.5 right-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">
+        <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">
           N ↑ · Not to scale
         </span>
       </div>

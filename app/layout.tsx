@@ -4,6 +4,7 @@ import { getSeoForPath } from "@/lib/seo";
 import VercelAnalytics from "@/components/common/VercelAnalytics";
 import { ReviewStatsProvider } from "@/components/reviews/ReviewStatsProvider";
 import { SeasonScript } from "@/components/seasonal/SeasonScript";
+import { StaleMetadataCleanup } from "@/components/seo/StaleMetadataCleanup";
 import { getGoogleReviewStats } from "../server/googlePlaceReviews";
 import {
   ANALYTICS_CONSENT_EVENT,
@@ -14,6 +15,7 @@ import {
   analyticsHostAllowlistGuardSnippet,
 } from "@shared/analyticsHosts";
 import "./globals.css";
+import "../client/src/components/layout/prism-signature.css";
 
 // Bound the HTML lifetime even when Places is unavailable during prerendering.
 // Every route must retry the shared snapshot rather than pin a fallback forever.
@@ -187,6 +189,7 @@ export default async function RootLayout({
         <SeasonScript />
       </head>
       <body className="antialiased">
+        <StaleMetadataCleanup />
         <ReviewStatsProvider value={reviewStats}>{children}</ReviewStatsProvider>
         <VercelAnalytics />
       </body>

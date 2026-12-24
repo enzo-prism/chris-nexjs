@@ -42,6 +42,11 @@ const HERO_IMAGE = "/images/office/operatory-room.png";
 
 const restorativeFaqs: FAQEntry[] = [
   {
+    question: "How does Dr. Wong treat worn teeth and dental erosion?",
+    answer:
+      "At our Palo Alto office, Dr. Wong checks where enamel has worn away and how your teeth meet. Tell him about grinding, reflux or frequent acidic drinks. Depending on the cause and how much tooth remains, you can discuss reducing further wear, monitoring an edge or rebuilding it with a filling or crown.",
+  },
+  {
     question: "What is restorative dentistry?",
     answer:
       "Restorative dentistry focuses on repairing teeth that are decayed, cracked, worn, or missing. The goal is to bring back comfortable chewing, a natural appearance, and long‑term stability.",
@@ -256,6 +261,7 @@ const RestorativeDentistry = () => {
         <JumpNav
           items={[
             { href: "#restorative-overview", label: "Signs" },
+            { href: "#tooth-wear", label: "Tooth wear" },
             { href: "#restorative-treatments", label: "Treatments" },
             { href: "#restorative-visit", label: "Your visit" },
             { href: "#restorative-cost", label: "Cost & insurance" },
@@ -295,6 +301,36 @@ const RestorativeDentistry = () => {
             tooth structure work together.
           </p>
         </FitAndDefinition>
+      </Section>
+
+      <Section id="tooth-wear" tone="white" spacing="tight" labelledBy="tooth-wear-title">
+        <div className="grid gap-7 border-t border-cream-300 pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <SectionHeading
+            id="tooth-wear-title"
+            eyebrow="Worn teeth and dental erosion"
+            title={<>Why are my teeth <em>getting shorter?</em></>}
+            lead="A flatter biting edge or a shallow dip in a back tooth can be a clue. The first step is to find out what’s causing the wear."
+          />
+          <div className="prose-rooted space-y-5">
+            <p>
+              Grinding can wear down the surfaces where teeth meet. Repeated exposure to acid from drinks
+              or reflux can also wear away enamel. Both can happen together. At your exam, tell Dr. Wong
+              when you first noticed the change, whether your teeth feel sensitive and if you already wear a guard.
+            </p>
+            <p>
+              Bring your guard or an older photo of your smile if you have one. Ask which areas can be monitored
+              and how to reduce further wear. For a damaged edge, the amount of tooth left and how your teeth
+              meet help Dr. Wong decide whether to suggest a{" "}
+              <Link className="link-rooted" href="/cavity-fillings-palo-alto">tooth-colored filling</Link> or a{" "}
+              <Link className="link-rooted" href="/crowns-palo-alto">crown</Link>.
+            </p>
+            <p>
+              Read about <Link className="link-rooted" href="/blog/night-guard-teeth-grinding-palo-alto">night guards for grinding</Link>
+              {" "}and the American Dental Association’s{" "}
+              <a className="link-rooted" href="https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion">guide to dental erosion</a>.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <Section id="restorative-treatments" tone="cream" labelledBy="restorative-treatments-title">

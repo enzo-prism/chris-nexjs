@@ -83,13 +83,12 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
   "/": {
     title: "Palo Alto Family Dentist | Christopher B. Wong, DDS",
     description:
-      "Family and cosmetic dentistry on Cambridge Ave, Palo Alto: cleanings, Invisalign, crowns, implant restoration and urgent visits. New patients welcome.",
+      `Looking for a dentist in Palo Alto? Dr. Wong welcomes new patients at ${officeInfo.address.line1} for cleanings, Invisalign and urgent care. Check PPO benefits.`,
     canonicalPath: "/",
     ogImage: "/images/og/reception-area.jpg",
     primaryKeyword: "dentist palo alto",
     secondaryKeywords: [
       "family dentist palo alto",
-      "cosmetic dentist palo alto",
       "new patient dentist palo alto",
       "dentist california ave",
     ],
@@ -131,13 +130,15 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     ],
   },
   "/restorative-dentistry": {
-    title: "Restorative Dentistry, Palo Alto | Christopher B. Wong, DDS",
+    title: "Restorative Dentistry in Palo Alto | Worn & Broken Teeth",
     description:
-      "Fillings, crowns, bridges and implant restorations in Palo Alto, done conservatively so you keep as much natural tooth as possible.",
+      "Worn or broken teeth? See how Dr. Wong checks for grinding and dental erosion in Palo Alto and compares fillings, crowns, bridges and implants.",
     canonicalPath: "/restorative-dentistry",
     ogImage: "/images/og/courtyard-operatory.jpg",
     primaryKeyword: "restorative dentistry palo alto",
     secondaryKeywords: [
+      "tooth wear treatment palo alto",
+      "dental erosion treatment palo alto",
       "broken tooth repair",
       "dental bridge palo alto",
       "replace missing tooth",
@@ -242,7 +243,7 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
   "/invisalign": {
     title: "Invisalign in Palo Alto | Cost & Consultation | Dr. Wong",
     description:
-      "Considering Invisalign in Palo Alto? Review your 3D scan and written treatment estimate with Dr. Wong. Ask about PPO benefits, refinements and retainers.",
+      "Explore Invisalign clear aligners in Palo Alto. See a local patient’s results, check PPO benefits and review a 3D scan and written estimate with Dr. Wong.",
     canonicalPath: "/invisalign",
     ogImage: "/images/og/invisalign-itero-scan.jpg",
     primaryKeyword: "invisalign palo alto",
@@ -271,9 +272,9 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     indexable: false,
   },
   "/emergency-dental": {
-    title: "Emergency Dentist in Palo Alto | Christopher B. Wong, DDS",
+    title: "Emergency Dentist in Palo Alto | Ask About Same-Day Care",
     description:
-      "Toothache, broken tooth or lost crown? Call our Palo Alto office. We hold time for urgent visits and see new patients the same day when we can.",
+      `Toothache, broken tooth or lost crown? Call ${officeInfo.phone} to ask about a same-day visit in Palo Alto. New patients welcome as openings allow.`,
     canonicalPath: "/emergency-dental",
     ogImage: "/images/og/reception-desk.jpg",
     primaryKeyword: "emergency dentist palo alto",
@@ -303,7 +304,7 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     robots: NOINDEX_ROBOTS,
   },
   "/teeth-whitening-palo-alto": {
-    title: "Teeth Whitening in Palo Alto | Christopher B. Wong, DDS",
+    title: "Teeth Whitening in Palo Alto | ZOOM! vs. Take-Home Trays",
     description:
       "Dentist-supervised teeth whitening in Palo Alto: one-visit ZOOM! in-office whitening or custom take-home trays, planned to limit sensitivity.",
     canonicalPath: "/teeth-whitening-palo-alto",
@@ -454,9 +455,9 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
     ogImage: "/images/og/atrium-courtyard.jpg",
   },
   "/dental-implants": {
-    title: "Dental Implants in Palo Alto | Christopher B. Wong, DDS",
+    title: "Dental Implants in Palo Alto | Planning, Crowns & Costs",
     description:
-      "Replace missing teeth with dental implants in Palo Alto. Dr. Wong plans and restores your implant in-office, with trusted surgical partners for placement.",
+      "Compare dental implant costs and steps in Palo Alto. A surgical partner places the implant. Dr. Wong plans your care and fits the final crown.",
     canonicalPath: "/dental-implants",
     ogImage: "/images/og/practice-og.jpg",
     primaryKeyword: "dental implants palo alto",
@@ -467,17 +468,26 @@ const seoByPathSource: Record<string, SeoDefinitionInput> = {
       "implants vs bridge",
     ],
   },
-  "/dental-veneers": {
-    title: "Porcelain Veneers in Palo Alto | Christopher B. Wong, DDS",
+  "/cosmetic-dentistry": {
+    title: "Cosmetic Dentist in Palo Alto | Christopher B. Wong, DDS",
     description:
-      "Porcelain and composite veneers in Palo Alto, planned conservatively to keep healthy enamel. See options, steps, care and cost factors before you decide.",
+      "Compare whitening, bonding, veneers and Invisalign with Dr. Wong in Palo Alto. See one patient’s treatment steps and what to ask about visits and costs.",
+    canonicalPath: "/cosmetic-dentistry",
+    ogImage: "/images/og/dr-wong-portrait-2.jpg",
+    primaryKeyword: "cosmetic dentist palo alto",
+    secondaryKeywords: ["cosmetic dentistry palo alto", "dental bonding palo alto"],
+  },
+  "/dental-veneers": {
+    title: "Dental Veneers in Palo Alto | Porcelain vs. Composite",
+    description:
+      "Can composite veneers take one visit? Compare porcelain and no-prep options in Palo Alto and see what Dr. Wong checks for worn or chipped teeth.",
     canonicalPath: "/dental-veneers",
     ogImage: "/images/og/practice-og.jpg",
     primaryKeyword: "veneers palo alto",
     secondaryKeywords: [
       "porcelain veneers palo alto",
       "veneers cost palo alto",
-      "cosmetic dentist palo alto",
+      "no prep veneers palo alto",
     ],
   },
   "/accessibility": {
@@ -575,33 +585,34 @@ const CHANGEFREQ_OVERRIDES: Partial<
 // lastmod — they never appear in a sitemap.
 const REDESIGN_LAUNCH_DATE = "2026-10-16";
 const LASTMOD_OVERRIDES: Partial<Record<string, string>> = {
-  "/": "2026-11-25",
+  "/": "2026-12-19",
   "/about": "2026-10-28",
-  "/services": "2026-11-25",
+  "/services": "2026-12-19",
   "/preventive-dentistry": "2026-11-25",
-  "/restorative-dentistry": "2026-11-25",
+  "/restorative-dentistry": "2026-12-19",
   "/pediatric-dentistry": "2026-11-25",
-  "/patient-resources": "2026-11-25",
+  "/patient-resources": "2026-12-19",
   "/insurance": "2026-11-25",
   "/testimonials": "2026-11-03",
   "/patient-stories": REDESIGN_LAUNCH_DATE,
   "/blog": REDESIGN_LAUNCH_DATE,
   "/gallery": "2026-10-26",
   "/office-tour": "2026-10-26",
-  "/contact": "2026-11-25",
-  "/schedule": REDESIGN_LAUNCH_DATE,
-  "/invisalign": "2026-11-25",
-  "/emergency-dental": "2026-11-25",
-  "/teeth-whitening-palo-alto": "2026-11-25",
-  "/dental-cleaning-palo-alto": "2026-11-25",
+  "/contact": "2026-12-10",
+  "/schedule": "2026-12-10",
+  "/invisalign": "2026-12-19",
+  "/emergency-dental": "2026-12-19",
+  "/teeth-whitening-palo-alto": "2026-12-12",
+  "/dental-cleaning-palo-alto": "2026-12-19",
   "/cavity-fillings-palo-alto": "2026-11-25",
-  "/crowns-palo-alto": "2026-11-25",
+  "/crowns-palo-alto": "2026-12-19",
   "/dentist-menlo-park": "2026-10-26",
   "/dentist-stanford": REDESIGN_LAUNCH_DATE,
   "/dentist-mountain-view": REDESIGN_LAUNCH_DATE,
   "/locations": REDESIGN_LAUNCH_DATE,
-  "/dental-implants": "2026-11-25",
-  "/dental-veneers": "2026-11-25",
+  "/dental-implants": "2026-12-19",
+  "/cosmetic-dentistry": "2026-12-12",
+  "/dental-veneers": "2026-12-19",
   "/accessibility": REDESIGN_LAUNCH_DATE,
   "/hipaa": REDESIGN_LAUNCH_DATE,
   // Pending Dr. Wong's approval of SMS copy: do not stamp today's date.

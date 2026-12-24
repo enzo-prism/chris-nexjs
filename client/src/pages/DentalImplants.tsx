@@ -157,6 +157,11 @@ const costFactors = [
 
 const faqs: FAQEntry[] = [
   {
+    question: "Can I get an implant and a tooth on the same day?",
+    answer:
+      "An immediate implant refers to placing the implant at the extraction visit. The tooth you see when you leave may be temporary. Ask the surgical partner about placement and Dr. Wong about a temporary tooth and the final crown. Same-day placement and a same-day crown cannot be guaranteed.",
+  },
+  {
     question: "Who places the implant and who restores my tooth?",
     answer:
       "Dr. Wong plans your implant treatment and restores the final crown at our Palo Alto office. Trusted surgical partners perform implant placement. Your plan should identify the surgical provider, the restoration steps, and follow-up responsibilities before treatment begins.",
@@ -257,7 +262,7 @@ const DentalImplants = () => {
             Dental implants in <em>Palo Alto</em>
           </>
         }
-        lead="Missing one or more teeth? Dr. Christopher B. Wong plans your implant and restores it in our office, with trusted surgical partners for placement, so your new tooth looks and works like the rest of your smile."
+        lead="Replacing a missing tooth? Dr. Christopher B. Wong plans your treatment and fits the final crown in Palo Alto. A surgical partner places the implant. Ask for both estimates so you can compare the full cost."
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="implants-hero"
         chips={["Final crown restored in-office"]}
@@ -344,7 +349,7 @@ const DentalImplants = () => {
                   Placed by a trusted surgical partner
                 </h3>
                 <p className="mt-1 text-[15px] leading-6 text-ink-soft">
-                  When surgical placement is needed, we coordinate it with trusted surgical partners.
+                  A surgical partner places the implant and advises when it can support a restoration.
                 </p>
               </div>
               <div className="card p-5">
@@ -379,10 +384,10 @@ const DentalImplants = () => {
           eyebrow="Your visits, step by step"
           title={
             <>
-              The dental implant process <em>with Dr. Wong</em>
+              Can I get a new tooth <em>the same day?</em>
             </>
           }
-          lead="Implant care is a multi-step process tailored to your needs. Dr. Wong plans your treatment, coordinates surgical placement with trusted partners when needed, and restores the final crown in our Palo Alto office."
+          lead="Sometimes a temporary tooth is possible. Placing an implant on the day of an extraction and fitting a final crown are separate decisions. The surgical partner assesses when to place the implant. Dr. Wong plans what you can wear during healing and when to fit the final crown."
         />
         <StepList steps={procedureSteps} columns={3} className="mt-8" />
         <div className="mt-6 grid gap-3 lg:grid-cols-2 lg:items-end lg:gap-4">

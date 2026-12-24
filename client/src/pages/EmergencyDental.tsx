@@ -41,6 +41,10 @@ const ENTRANCE_IMAGE = "/images/redesign/office-entrance-dr-wong.webp";
 
 const emergencyFaqs: FAQEntry[] = [
   {
+    question: "Can a new patient see an emergency dentist in Palo Alto today?",
+    answer: `New and returning patients can call ${officeInfo.phone} to check today’s openings at ${officeInfo.address.line1}, Palo Alto. Tell us what happened, when it started and whether you have swelling or bleeding. Same-day care depends on availability. Please confirm a time before traveling to the office.`,
+  },
+  {
     question: "Does an online request confirm a same-day emergency appointment?",
     answer: `No. An online form sends a request; the office must confirm the visit time. For urgent dental care, call ${officeInfo.phone} first. Same-day appointments depend on availability. Do not wait for an online reply if you have uncontrolled bleeding, trouble breathing, or rapidly worsening facial swelling; seek emergency medical care right away.`,
   },
@@ -54,23 +58,9 @@ const emergencyFaqs: FAQEntry[] = [
       "A dental emergency is any problem that causes significant pain, bleeding, swelling, or risk of losing a tooth. Examples include severe toothaches, a knocked‑out tooth, a broken tooth, facial swelling from infection, or trauma to the mouth. If you’re unsure, it’s always safer to call and ask.",
   },
   {
-    question: "Can I get urgent dental care at your Palo Alto office?",
-    answer: `Yes. If you're in pain or dealing with a broken tooth, call ${officeInfo.phone} right away. We prioritize same-day urgent visits whenever possible and will guide you on the next best steps.`,
-  },
-  {
-    question: "Can you see me the same day?",
-    answer:
-      "We prioritize urgent cases and often can see patients the same day. The sooner you contact us, the more likely we can reserve a time to diagnose the issue and relieve pain quickly.",
-  },
-  {
     question: "What should I do if I knock out a permanent tooth?",
     answer:
       "Handle the tooth by the crown (not the root), gently rinse it if dirty, and keep it moist—either in milk or against your cheek. Time matters, so seek care right away. Prompt treatment can sometimes save the tooth.",
-  },
-  {
-    question: "Do you treat emergencies for new patients?",
-    answer:
-      "Yes. If you’re new to our practice and have a sudden dental problem, we’ll do our best to help you promptly. We’ll focus on getting you comfortable and explaining the next steps clearly.",
   },
   {
     question: "How much does an emergency visit cost?",
@@ -148,9 +138,9 @@ const firstAid: readonly FirstAidItem[] = [
 
 const callSteps: readonly Step[] = [
   {
-    title: "Call us right away",
+    title: "What to say when you call",
     meta: "Same day when possible",
-    body: `Call ${officeInfo.phone}. We prioritize same-day emergency visits whenever possible and will guide you on next steps.`,
+    body: `Call ${officeInfo.phone}. Tell us which tooth hurts, when it started and whether you have swelling, bleeding or an injury. Confirm a time before coming in.`,
   },
   {
     title: "Follow first aid on the way",
@@ -243,7 +233,7 @@ const EmergencyDental = () => {
             Emergency dentist in <em>Palo Alto</em>
           </>
         }
-        lead="New and returning patients can call for a toothache, swelling or a broken tooth. The front desk checks the next available visit and confirms whether Dr. Wong can see you today."
+        lead={`Toothache, swelling or a broken tooth? Call to check same-day openings at ${officeInfo.address.line1}. We welcome new and returning patients by appointment.`}
         callFirst
         scheduleHref={SCHEDULE_HREF}
         analyticsContext="emergency-hero"

@@ -54,7 +54,7 @@ export function MapFacade({ className, analyticsContext = "map" }: MapFacadeProp
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-evergreen-950/85 via-evergreen-950/30 to-evergreen-950/0"
+            className="absolute inset-0 bg-gradient-to-t from-evergreen-950/85 via-evergreen-950/60 sm:via-evergreen-950/30 to-evergreen-950/0"
           />
           <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-cream-50">
