@@ -17,6 +17,7 @@ import {
 
 import { officeInfo } from "@/lib/data";
 import { GoogleReviewProof } from "@/components/reviews/GoogleReviewProof";
+import { PausableRibbon } from "@/components/home/PausableRibbon";
 import { Section } from "@/components/ds/Section";
 import { SectionHeading } from "@/components/ds/SectionHeading";
 import { ServiceIcon } from "@/components/ds/ServiceIcon";
@@ -81,15 +82,17 @@ export function ReviewRibbon() {
           <ArrowRight aria-hidden="true" />
         </Link>
       </div>
-      <div className="mt-8 space-y-4">
-        <ReviewMarquee reviews={homeRibbonQuotes.slice(0, half)} duration={95} label="Patient reviews, row one" />
-        <ReviewMarquee
-          reviews={homeRibbonQuotes.slice(half)}
-          duration={110}
-          reverse
-          label="Patient reviews, row two"
-          className="hidden md:block"
-        />
+      <div className="mt-8">
+        <PausableRibbon>
+          <ReviewMarquee reviews={homeRibbonQuotes.slice(0, half)} duration={95} label="Patient reviews, row one" />
+          <ReviewMarquee
+            reviews={homeRibbonQuotes.slice(half)}
+            duration={110}
+            reverse
+            label="Patient reviews, row two"
+            className="hidden md:block"
+          />
+        </PausableRibbon>
       </div>
     </section>
   );
@@ -265,7 +268,7 @@ export function TeamSection() {
       </article>
 
       <div className="relative mt-6 -mx-4 sm:mx-0">
-        <ul className="snap-rail px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="snap-rail rail-room px-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-4">
           {team.map((member) => (
             <li key={member.slug} className="w-[78vw] max-w-[20rem] sm:w-auto sm:max-w-none">
               <TeamCard member={member} />
@@ -558,7 +561,7 @@ export function FeaturedQuote() {
     <Section tone="white" spacing="tight" label="A patient’s words">
       <figure className="reveal mx-auto max-w-4xl text-center">
         <StarRow className="justify-center" size="h-5 w-5" />
-        <blockquote className="mt-5 font-heading text-[1.7rem] leading-[1.35] text-ink sm:text-[2.3rem]">
+        <blockquote className="mt-5 text-balance font-heading text-[1.7rem] leading-[1.35] text-ink sm:text-[2.3rem]">
           <p>“{featuredQuote.text}”</p>
         </blockquote>
         <figcaption className="mt-5 text-[15px] font-semibold text-ink-muted">

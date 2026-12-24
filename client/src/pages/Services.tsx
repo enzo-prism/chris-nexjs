@@ -211,7 +211,7 @@ const Services = (_props: ServicesProps) => {
                     {group.title}
                   </h2>
                 </div>
-                <p className="max-w-md text-[15px] leading-7 text-ink-muted md:text-right">{group.blurb}</p>
+                <p className="max-w-md text-balance text-[15px] leading-7 text-ink-muted md:text-right">{group.blurb}</p>
               </div>
               <div className="reveal-stagger mt-6 grid gap-4 sm:mt-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                 {group.services.map((service) => (
@@ -305,7 +305,7 @@ const Services = (_props: ServicesProps) => {
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
-        <ul className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+        <ul className="rail-room-md -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
           {hubQuotes.map((quote) => (
             <li key={quote.name} className="w-[85%] max-w-[22rem] shrink-0 snap-start md:w-auto md:max-w-none">
               <ReviewCard review={quote} />

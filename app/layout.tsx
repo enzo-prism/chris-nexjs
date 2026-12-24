@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Newsreader } from "next/font/google";
 import { getSeoForPath } from "@/lib/seo";
 import VercelAnalytics from "@/components/common/VercelAnalytics";
@@ -137,6 +137,13 @@ ${GOOGLE_ADS_ID ? `  gtag('config', '${GOOGLE_ADS_ID}');` : ""}
   })();
 `;
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Browser toolbar matches the cream header.
+  themeColor: "#FDFBF7",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.chriswongdds.com"),
   title: getSeoForPath("/").title,
@@ -155,6 +162,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/favicon/apple-touch-icon.png" }],
   },
   manifest: "/site.webmanifest",
+  // Our own tel: and map links cover these. iOS otherwise turns plain text into
+  // blue links that ignore the page's colors.
+  formatDetection: { telephone: false, date: false, address: false, email: false },
   robots: {
     index: true,
     follow: true,

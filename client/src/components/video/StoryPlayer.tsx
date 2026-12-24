@@ -769,7 +769,7 @@ export function StoryPlayer({
       ) : null}
 
       {/* Control bar */}
-      {started ? (
+      {started && !failed ? (
         <div
           className={cn(
             "absolute inset-x-0 bottom-0 z-40 px-3 pb-3 pt-10 transition-opacity duration-300 sm:px-5 sm:pb-4",
@@ -858,7 +858,7 @@ export function StoryPlayer({
             <PlayerButton label={muted ? "Unmute" : "Mute"} onClick={toggleMute}>
               {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
             </PlayerButton>
-            <p className="ml-1 text-[13px] font-semibold tabular-nums text-cream-100 sm:text-sm" aria-hidden="true">
+            <p className="ml-1 whitespace-nowrap text-[13px] font-semibold tabular-nums text-cream-100 sm:text-sm" aria-hidden="true">
               {formatClock(time)} <span className="text-cream-50/50">/ {formatClock(duration)}</span>
             </p>
             {activeChapter && !isPortrait ? (

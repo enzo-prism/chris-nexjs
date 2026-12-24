@@ -533,7 +533,7 @@ const BlogPost = ({ params, initialPosts = [] }: BlogPostPageProps) => {
         </header>
 
         <div className="bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,68ch)_18rem] lg:justify-between lg:gap-16">
+          <div className="mx-auto grid max-w-[76rem] gap-10 lg:grid-cols-[minmax(0,68ch)_20rem] lg:justify-between lg:gap-16">
             <div className="min-w-0">
               {summary ? (
                 <aside aria-label="Quick answer" className="mb-8 rounded-[1.5rem] border border-cream-300 bg-cream-50 p-6 sm:p-8">

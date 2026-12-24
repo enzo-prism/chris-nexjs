@@ -129,6 +129,14 @@ Runtime SEO scripts use `SEO_AUDIT_BASE_URL`. `test:seo:all` no longer falls thr
     sent.
   - Navigate through `gotoAndHydrate` in `tests/mobile/_helpers.ts`. It asserts the response is `200` before anything else, and that assertion is load-bearing: the 404 page renders a `main` element, has one `h1`, and never overflows, so a spec naming a route that does not exist will otherwise pass while testing nothing. `overflow.spec.ts` asserted against `/dentist-palo-alto` — a route the site has never had — for exactly this reason. Whenever you add a route to a spec's list, the guard is what tells you the route is real.
 
+### Firefox and Safari's engine
+
+The suite drives Chromium only. For a layout or navigation change, also look at
+the page in Firefox and Safari. Without a Mac, WebKitGTK (`MiniBrowser` with
+`WebKitWebDriver`, both in Debian/Ubuntu packages) runs Safari's engine and
+catches most of its layout and focus differences. It is not iOS Safari: check
+the address bar, safe areas, and native pickers on a real iPhone.
+
 ### Performance checks
 
 - `pnpm run test:bundle`

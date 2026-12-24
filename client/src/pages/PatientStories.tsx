@@ -309,7 +309,7 @@ const PatientStories = () => {
           </Link>
         </div>
         <div className="-mx-4 mt-10 md:mx-0">
-          <ul className="snap-rail px-4 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-4">
+          <ul className="snap-rail rail-room-md px-4 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-4">
             {generationQuotes.map((q) => (
               <li key={q.name} className="w-[82vw] max-w-[22rem] md:w-auto md:max-w-none">
                 <ReviewCard review={q} />

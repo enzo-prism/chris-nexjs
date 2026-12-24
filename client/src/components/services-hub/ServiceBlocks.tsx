@@ -16,7 +16,7 @@ import { ServiceIcon, type ServiceIconName } from "@/components/ds/ServiceIcon";
 /* Phones: a swipeable row (keeps pages short). sm+: a grid. Utilities only,
    because the global .snap-rail rule is unlayered and would beat sm:grid. */
 const railList =
-  "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:grid sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0";
+  "rail-room -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:grid sm:snap-none sm:overflow-visible sm:px-0 sm:pb-0";
 const railItem = "w-[82%] max-w-[21rem] shrink-0 snap-start sm:w-auto sm:max-w-none";
 
 function RailHint({ show, count }: { readonly show: boolean; readonly count: number }) {

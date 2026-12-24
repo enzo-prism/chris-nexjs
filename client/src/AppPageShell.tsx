@@ -47,10 +47,46 @@ type AppPageShellProps = {
   readonly children?: ReactNode;
 };
 
+// The page Back or Forward just landed on. Module scope, because every page
+// mounts its own shell and a ref would be gone by the time the effect runs.
+let restoredPath: string | null = null;
+
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", () => {
+    restoredPath = window.location.pathname;
+  });
+
+  // Glide to a section on the same page. This is switched on per click, not in
+  // CSS, because Firefox would also animate its own Back-button restoration
+  // and stop partway down the page.
+  let resetTimer = 0;
+  document.addEventListener(
+    "click",
+    (event) => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href*='#']") : null;
+      if (!link || link.pathname !== window.location.pathname || !link.hash) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const root = document.documentElement;
+      root.style.scrollBehavior = "smooth";
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        root.style.scrollBehavior = "";
+      }, 1000);
+    },
+    { capture: true },
+  );
+}
+
 function ScrollToTop() {
   const pathname = usePathname() || "/";
 
   useEffect(() => {
+    // Back and Forward return to where the visitor was; the browser restores
+    // that position, and scrolling here as well would fight it.
+    const restored = restoredPath === pathname;
+    restoredPath = null;
+    if (restored) return;
+
     // Respect hash deep links (e.g. /schedule#appointment): scrolling to the
     // top here would override the browser/router anchor scroll and dump the
     // visitor at the top of the page instead of the requested section.
@@ -58,11 +94,11 @@ function ScrollToTop() {
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        target.scrollIntoView();
+        target.scrollIntoView({ behavior: "instant" });
         return;
       }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;
@@ -101,10 +137,13 @@ export function AppPageShell({
         data-cw-quiet={QUIET_PATHS.test(pathname) || undefined}
       >
         {children}
-        {/* The date-aware notice mounts after hydration. Keep it after the
-            page content so it cannot shift the hero or booking entry point. */}
-        {chromeVariant === "default" ? <HolidayHoursNotice /> : null}
         {chromeVariant === "default" ? <SupplementalContent /> : null}
+        {/* The date-aware notice mounts after hydration. Keep it after the
+            page content so it cannot shift the hero or booking entry point.
+            /contact already shows the full notice beside the hours. */}
+        {chromeVariant === "default" && !/^\/contact\/?$/.test(pathname) ? (
+          <HolidayHoursNotice />
+        ) : null}
       </main>
       <Footer variant={chromeVariant} />
       {chromeVariant === "default" ? (

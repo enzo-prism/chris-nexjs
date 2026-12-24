@@ -115,7 +115,7 @@ export function PeninsulaMap({ className }: { readonly className?: string }) {
             <li
               key={place.name}
               className={cn(
-                "absolute whitespace-nowrap text-[11.5px] leading-none sm:text-[13px]",
+                "absolute whitespace-nowrap text-[11.5px] leading-none max-[19.99rem]:text-[9px] sm:text-[13px]",
                 place.primary ? primaryLabelPosition[place.side] : labelPosition[place.side],
                 place.primary ? "font-bold text-evergreen-800" : "font-medium text-ink-muted",
               )}
@@ -134,7 +134,7 @@ export function PeninsulaMap({ className }: { readonly className?: string }) {
             Our office
           </li>
         </ul>
-        <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">
+        <span className="absolute bottom-2.5 left-3 max-[19.99rem]:hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">
           N ↑ · Not to scale
         </span>
       </div>

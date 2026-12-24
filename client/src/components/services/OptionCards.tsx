@@ -38,7 +38,7 @@ export function OptionCards({
     <ul
       className={cn(
         rail
-          ? "snap-rail -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 md:pb-0"
+          ? "snap-rail rail-room-md -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 md:pb-0"
           : "reveal-stagger grid gap-4 sm:gap-5",
         colsClass[columns],
         className,

@@ -37,14 +37,14 @@ export function TeamCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-evergreen-950/80 via-evergreen-950/25 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,rgb(6_26_20/0.92),rgb(6_26_20/0.64)_50%,rgb(6_26_20/0.2)_80%,transparent)]"
         />
         {member.since ? (
-          <span className="absolute left-3 top-3 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-bold text-evergreen-800 backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-cream-50/90 px-3 py-1 text-xs font-bold text-evergreen-800 ring-1 ring-evergreen-900/10 backdrop-blur">
             Here since {member.since}
           </span>
         ) : null}
-        <div className="absolute inset-x-0 bottom-0 p-4 text-cream-50">
+        <div className="print-label absolute inset-x-0 bottom-0 p-4 text-cream-50">
           <h3 className="font-heading text-2xl font-medium leading-tight">{member.name}</h3>
           <p className="mt-0.5 text-sm font-medium text-cream-100/90">{member.role}</p>
         </div>

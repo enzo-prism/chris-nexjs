@@ -69,6 +69,10 @@ Use this file as the central index for project documentation.
 - `release-2026-12-24-design-bug-sweep.md`
   Sitewide visual audit from 320 to 1920px: holiday-aware "today" hours, small-phone
   overflow, form errors, contrast, and tap targets, with before/after screenshots.
+- `release-2026-12-24-cross-browser-pass.md`
+  Second audit in Firefox and Safari's engine, from 280 to 2560px, sideways and
+  folded phones, enlarged text, print, and high contrast, plus the design flaws
+  found by eye. Lists what was not tested on real hardware.
 
 ## Design
 

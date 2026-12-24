@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { keepTogether } from "@/lib/keepTogether";
 import { cn } from "@/lib/utils";
 
 export type Step = {
@@ -28,7 +29,9 @@ export function Steps({ steps, className }: { readonly steps: readonly Step[]; r
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-evergreen-600">{step.meta}</span>
               ) : null}
             </div>
-            <div className="mt-2 text-[15px] leading-7 text-ink-soft">{step.body}</div>
+            <div className="mt-2 text-[15px] leading-7 text-ink-soft">
+              {typeof step.body === "string" ? keepTogether(step.body) : step.body}
+            </div>
           </div>
         </li>
       ))}

@@ -65,6 +65,7 @@ import {
   readScheduleRequestResult,
 } from "@shared/scheduleRequestPolicy";
 import { FeatureIcon } from "@/components/common/FeatureIcon";
+import { revealFocused } from "@/lib/revealFocused";
 import { cn } from "@/lib/utils";
 
 const EMERGENCY_APPOINTMENT_TYPE = "Emergency Visit";
@@ -304,11 +305,11 @@ const getDeviceType = (): "mobile" | "tablet" | "desktop" | "unknown" => {
     return "unknown";
   }
 
-  if (window.matchMedia("(max-width: 767px)").matches) {
+  if (!window.matchMedia("(min-width: 48rem)").matches) {
     return "mobile";
   }
 
-  if (window.matchMedia("(max-width: 1023px)").matches) {
+  if (!window.matchMedia("(min-width: 64rem)").matches) {
     return "tablet";
   }
 
@@ -817,7 +818,7 @@ const ContactStep = ({
 }: ContactStepProps) => {
   return (
     <div className={cn(presentation === "funnel" ? "space-y-6" : "space-y-6")}>
-      <p className="rounded-xl bg-primary/[0.05] px-4 py-3 text-sm leading-6 text-ink-soft">
+      <p className="rounded-xl bg-cream-100 px-4 py-3 text-sm leading-6 text-ink-soft">
         Choose the best way to reach you. Your preferred method is required,
         and the second option is only there if you want to add a backup.
       </p>
@@ -1228,7 +1229,10 @@ const AppointmentForm = ({
       return;
     }
     shouldFocusHeadingRef.current = false;
-    window.setTimeout(() => headingRef.current?.focus(), 80);
+    window.setTimeout(() => {
+      headingRef.current?.focus();
+      revealFocused();
+    }, 80);
   }, [activeStep]);
 
   useEffect(() => {
@@ -1237,7 +1241,10 @@ const AppointmentForm = ({
       return;
     }
     pendingFocusFieldRef.current = null;
-    window.requestAnimationFrame(() => setFocus(field));
+    window.requestAnimationFrame(() => {
+      setFocus(field);
+      revealFocused();
+    });
   }, [activeStep, setFocus]);
 
   useEffect(() => {
@@ -1350,6 +1357,7 @@ const AppointmentForm = ({
       trackFieldErrors(errors);
       if (errors[0]) {
         setFocus(errors[0].field);
+        window.requestAnimationFrame(revealFocused);
       }
       return;
     }
@@ -1442,7 +1450,10 @@ const AppointmentForm = ({
         ...analyticsContext,
       });
       setStatus("error");
-      window.requestAnimationFrame(() => errorAlertRef.current?.focus());
+      window.requestAnimationFrame(() => {
+        errorAlertRef.current?.focus();
+        revealFocused();
+      });
       return;
     }
 
@@ -1593,7 +1604,10 @@ const AppointmentForm = ({
         ...analyticsContext,
       });
       setStatus("error");
-      window.requestAnimationFrame(() => errorAlertRef.current?.focus());
+      window.requestAnimationFrame(() => {
+        errorAlertRef.current?.focus();
+        revealFocused();
+      });
     } finally {
       window.clearTimeout(timeoutId);
       submitInFlightRef.current = false;
@@ -1616,6 +1630,7 @@ const AppointmentForm = ({
         setStep(invalidStepIndex + 1);
       } else {
         setFocus(errors[0].field);
+        window.requestAnimationFrame(revealFocused);
       }
     }
   };
@@ -1924,7 +1939,10 @@ const AppointmentForm = ({
                     type="button"
                     variant="link"
                     className="h-auto justify-start whitespace-normal p-0 text-left underline underline-offset-2 hover:text-amber-950"
-                    onClick={() => setFocus(item.field)}
+                    onClick={() => {
+                      setFocus(item.field);
+                      revealFocused();
+                    }}
                   >
                     {item.message}
                   </Button>
@@ -1963,12 +1981,12 @@ const AppointmentForm = ({
                 ? "Your request is not booked until our team confirms it."
                 : "Most patients finish in under a minute."}
             </p>
-            <div className="order-1 flex flex-col-reverse gap-2 min-[480px]:flex-row sm:order-2 sm:min-w-[300px] sm:justify-end">
+            <div className="order-1 flex flex-col-reverse gap-2 min-[30rem]:flex-row sm:order-2 sm:min-w-[300px] sm:justify-end">
               {activeStep > 1 ? (
                 <Button
                   type="button"
                   variant="outline"
-                  className="ui-focus-premium min-h-12 rounded-full px-5 min-[480px]:flex-none"
+                  className="ui-focus-premium min-h-12 rounded-full px-5 min-[30rem]:flex-none"
                   onClick={goToPreviousStep}
                   disabled={submitInFlight}
                 >
@@ -1979,7 +1997,7 @@ const AppointmentForm = ({
               {isFinalStep ? (
                 <Button
                   type="submit"
-                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[480px]:flex-1 sm:min-w-[200px]"
+                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[30rem]:flex-1 sm:min-w-[200px]"
                   disabled={submitDisabled}
                 >
                   {isSubmitting || status === "submitting"
@@ -1991,7 +2009,7 @@ const AppointmentForm = ({
               ) : (
                 <Button
                   type="button"
-                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[480px]:flex-1 sm:min-w-[180px]"
+                  className="ui-btn-primary min-h-12 rounded-full px-6 text-base font-semibold min-[30rem]:flex-1 sm:min-w-[180px]"
                   onClick={(event) => {
                     event.preventDefault();
                     goToNextStep();

@@ -63,7 +63,7 @@ export function WhoTreats({
                     width={128}
                     height={128}
                     sizes="64px"
-                    className="h-16 w-16 shrink-0 rounded-2xl object-cover"
+                    className="h-16 w-16 shrink-0 rounded-2xl bg-cream-200 object-cover ring-1 ring-evergreen-900/10"
                     style={{ objectPosition: m.focus ?? "50% 30%" }}
                   />
                   <div>

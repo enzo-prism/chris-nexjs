@@ -115,7 +115,7 @@ export function HeroSantaTooth({ placement }: { readonly placement: "photo" | "c
       </div>
     </div>
   ) : (
-    <div aria-hidden="true" className="cw-season-only pointer-events-none absolute -right-1 -top-5 z-[12] w-11 min-[380px]:w-16 sm:-top-6 sm:w-20">
+    <div aria-hidden="true" className="cw-season-only pointer-events-none absolute -right-1 -top-5 z-[12] w-11 min-[23.75rem]:w-16 sm:-top-6 sm:w-20">
       <div className="lg:hidden">
         <span className="cw-mascot cw-mascot-note cw-mascot-note-left" data-cw-tap="wave">
           <span className="cw-art cw-art-santa cw-mascot-peek block w-full" />
@@ -245,7 +245,7 @@ const holidayTips = [
  *  string of lights. */
 export function HolidayTipsSection() {
   return (
-    <section aria-labelledby="holiday-tips-title" className="cw-season-only bg-cream-100 pb-4 pt-16 sm:pt-20">
+    <section aria-labelledby="holiday-tips-title" className="cw-season-only bg-cream-100 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SeasonPlay className="cw-table relative overflow-hidden rounded-[2rem] bg-evergreen-950 px-6 pb-6 pt-14 text-cream-100 shadow-lift sm:px-8 sm:pb-8 sm:pt-16 lg:px-10 lg:pb-10 lg:pt-16">
           <div
@@ -279,7 +279,7 @@ export function HolidayTipsSection() {
                 href="/dental-cleaning-palo-alto"
                 className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-candle underline decoration-gold-400/60 underline-offset-4 hover:decoration-candle"
               >
-                Book a cleaning before the new year
+                Request a cleaning for the new year
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

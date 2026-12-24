@@ -59,6 +59,8 @@ const HolidayHoursNotice = ({
 
   const noticeLabel =
     notice.hasClosed || notice.hasVaries ? "Schedule Update" : "Hours Update";
+  // Keep each date whole, so a line never ends "December" and starts "22".
+  const title = notice.title.replace(/([A-Z][a-z]+) (\d{1,2}),/g, "$1\u00a0$2,");
   const displayEntries = notice.entries.map((entry) => ({
     ...entry,
     isClosed: entry.status === "closed",
@@ -81,7 +83,7 @@ const HolidayHoursNotice = ({
             </div>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">{noticeLabel}</p>
-              <p className="h-card text-balance text-[1.3rem]">{notice.title}</p>
+              <p className="h-card text-balance text-[1.3rem]">{title}</p>
             </div>
           </div>
 
@@ -179,7 +181,7 @@ const HolidayHoursNotice = ({
         // sibling that pulls itself up by the header height to extend its
         // gradient behind the fixed header, and without a higher stacking
         // position here it paints over the bottom of this notice.
-        "relative z-10 border-b border-cream-300/80 bg-cream-50 text-ink",
+        "relative z-10 border-y border-cream-300/80 bg-cream-50 text-ink",
         className,
       )}
       aria-label={noticeLabel}
@@ -216,7 +218,7 @@ const HolidayHoursNotice = ({
                     {noticeLabel}
                   </p>
                   <h2 className="mt-1 text-balance font-heading text-lg font-medium leading-snug text-ink sm:text-xl sm:leading-tight">
-                    {notice.title}
+                    {title}
                   </h2>
                   <p className="mt-1.5 max-w-2xl text-pretty text-sm leading-5 text-ink-soft sm:mt-2 sm:leading-6">
                     {notice.summary}
@@ -242,7 +244,7 @@ const HolidayHoursNotice = ({
                       onClick={() => setShowDetails((current) => !current)}
                       aria-expanded={showDetails}
                       aria-controls="holiday-hours-details"
-                      className="min-h-11 rounded-full px-3 text-sm font-semibold text-ink-soft hover:bg-cream-200 hover:text-ink lg:hidden"
+                      className="-ml-3 min-h-11 rounded-full px-3 text-sm sm:ml-0 font-semibold text-ink-soft hover:bg-cream-200 hover:text-ink lg:hidden"
                     >
                       <span>{showDetails ? "Hide schedule" : "View schedule"}</span>
                       <ChevronDown

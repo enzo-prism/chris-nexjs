@@ -81,7 +81,7 @@ export default function InsuranceInfoSection({
             ))}
             <li className="pill border-dashed text-ink-muted">And more PPO plans</li>
           </ul>
-          <Link href="/insurance" className="btn btn-outline mt-8 w-full sm:w-auto">
+          <Link href="/insurance" className="btn btn-outline mt-8 w-full px-4 sm:w-auto sm:px-6">
             How insurance and payment work
             <ArrowRight aria-hidden="true" />
           </Link>

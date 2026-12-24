@@ -129,7 +129,7 @@ export default function Changelog() {
 
           {changelogEntries.length > ITEMS_PER_PAGE ? (
             <nav aria-label="Changelog pagination" className="mt-10 grid gap-4">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   className="btn btn-outline btn-sm disabled:cursor-not-allowed disabled:opacity-40"

@@ -39,7 +39,7 @@ and chips, hairline `border-cream-300/80`, `shadow-soft` / `shadow-lift`.
 - Type: `eyebrow` (+ `eyebrow-light`), `h-display`, `h-section`, `h-card`, `lead`, `prose-rooted`, `link-rooted`.
 - Surfaces: `card`, `card-lift`, `paper`, `surface-evergreen` (+ `on-dark` wrapper restyles headings, lead, and eyebrows; a light `card` inside it switches back), `pill`, `roots-fade` (put it on any root-art layer so the art is gone before the copy starts).
 - Motion: `reveal`, `reveal-fade`, `reveal-stagger`, `reveal-draw` (CSS scroll-driven, progressive enhancement), `rise-in` (one-shot, never on H1/LCP), `draw-path`, `glow-node`, `ring-ripple`, `icon-draw` (hover redraw), `marquee`.
-- Misc: `faq-item`/`faq-plus` (native `<details>`), `snap-rail` (horizontal scroll-snap).
+- Misc: `faq-item`/`faq-plus` (native `<details>`), `snap-rail` (horizontal scroll-snap). Add `rail-room` (or `rail-room-md` when the row becomes a grid at `md`) to a swipe row of cards, or it clips their shadows into a hard line.
 
 ## React primitives (`client/src/components/ds/`)
 
@@ -108,6 +108,13 @@ mobile menu, footer, homepage care finder).
 - Contrast AA: `ink-muted` is the lightest small text on cream; on evergreen-900 use cream/evergreen-100; gold-300 text only on dark.
 - No raw `<button|input|select|textarea>` in `components/{common,forms,layout,sections}` — use `@/components/ui/*`.
 - Internal links use `next/link` (a wouter `<Link>` on a dedicated Next route changes the URL but not the page).
+- Breakpoints are in rem (`sm` = 40rem), including one-offs like `min-[25rem]:`. A reader with larger browser text then gets the roomier layout. Never add a px width breakpoint.
+- Hover styles apply only on devices that hover (`hoverOnlyWhenSupported`); in `globals.css`, wrap hover rules in `@media (hover: hover)`.
+- No page-wide `scroll-behavior: smooth`: Firefox then animates Back and stops short. `AppPageShell` glides same-page links per click and leaves Back to the browser.
+- After moving focus to an error or a new step, call `revealFocused()`; Safari does not scroll to it by itself.
+- `keepTogether()` turns the office number into a call link, so don't use it inside another link or a `<summary>`. iOS number detection is off site-wide.
+- White text over a photo needs its own dark gradient, strong enough for a white coat behind it.
+- A new decorative layer or dark band also needs a look in print and in `forced-colors` (both blocks are at the end of `globals.css`).
 - The mobile quick-action bar slides in after 280px of scroll so it never covers hero buttons.
 
 ## Content rules (see AGENTS.md)

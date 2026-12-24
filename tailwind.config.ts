@@ -3,7 +3,21 @@ import type { Config } from "tailwindcss";
 export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
+  // `hover:` only applies where there is a real pointer. On a touch screen a
+  // tap would otherwise leave the hover look stuck until the next tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
+    // Tailwind's default breakpoints, in rem. Same widths at normal text size;
+    // someone who sets larger text in their browser gets the roomier phone or
+    // tablet layout instead of a desktop bar that no longer fits. Keep every
+    // `min-[…]:` / `max-[…]:` variant in rem too: Tailwind can't sort mixed units.
+    screens: {
+      sm: "40rem",
+      md: "48rem",
+      lg: "64rem",
+      xl: "80rem",
+      "2xl": "96rem",
+    },
     extend: {
       fontFamily: {
         // var(--font-sans) / var(--font-heading) are set by next/font in
