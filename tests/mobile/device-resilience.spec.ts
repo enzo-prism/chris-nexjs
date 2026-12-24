@@ -46,6 +46,28 @@ test("folded phones never scroll sideways", async ({ page }) => {
   }
 });
 
+test("a page that finishes loading late does not pull the reader back to the top", async ({ page }) => {
+  // Hold the scripts so the visitor scrolls before the page has started up.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(/\/_next\/static\/chunks\//, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.locator("footer").waitFor({ state: "attached" });
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  release();
+  // React marks elements it has taken over.
+  await page.waitForFunction(() =>
+    Object.keys(document.querySelector("header a") ?? {}).some((key) => key.startsWith("__reactProps")),
+  );
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1200);
+});
+
 test("Back returns to the place the visitor left", async ({ page }) => {
   await gotoAndHydrate(page, "/services");
   await consent(page);

@@ -27,6 +27,8 @@ moved.
 **Every browser**
 
 - Back jumped to the top of the page instead of the place the visitor left.
+- On a slow connection, the page jumped to the top once it finished loading, so
+  a visitor lost their place and an early tap missed its link.
 - Dropdown menus stayed open after the keyboard moved past them.
 - The keyboard focus ring was too faint to see.
 - Larger browser text squeezed the desktop layout instead of switching to the
@@ -72,7 +74,7 @@ See [design-system.md](design-system.md) for the rules that came out of this.
 ## Regression coverage
 
 - `tests/mobile/device-resilience.spec.ts`: header name on eight widths, folded
-  phone, Back, form errors, sideways gallery, tablet rotation, dropdown
+  phone, late loading, Back, form errors, sideways gallery, tablet rotation, dropdown
   keyboard, single holiday notice, footer greeting.
 - `scripts/mobile-ux-source.test.mjs`: rem breakpoints, hover only where
   supported, no page-wide smooth scrolling, print and high-contrast styles.
@@ -88,7 +90,7 @@ simulated. Photos hosted on Cloudinary could not load where this was tested.
 | Gate | Result |
 | --- | --- |
 | `check`, production build, `test:routes`, `test:seo:all` | Passed |
-| Mobile and conversion browser suite | 91 passed; submissions intercepted |
+| Mobile and conversion browser suite | 92 passed; submissions intercepted |
 | Design system, seasonal, reviews, gallery, blog index, bundle, Invisalign media, analytics, source guards | Passed |
 | `test:api` | Passed except the Lighthouse Chrome-cleanup case, which cannot run in the cloud container |
 | `test:images` | Cloudinary is blocked from the container, so CI is the check for those |

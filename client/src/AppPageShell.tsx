@@ -51,7 +51,12 @@ type AppPageShellProps = {
 // mounts its own shell and a ref would be gone by the time the effect runs.
 let restoredPath: string | null = null;
 
+// The page this document loaded with, until its shell has mounted once.
+let landingPath: string | null = null;
+
 if (typeof window !== "undefined") {
+  landingPath = window.location.pathname;
+
   window.addEventListener("popstate", () => {
     restoredPath = window.location.pathname;
   });
@@ -85,6 +90,8 @@ function ScrollToTop() {
     // that position, and scrolling here as well would fight it.
     const restored = restoredPath === pathname;
     restoredPath = null;
+    const landed = landingPath === pathname;
+    landingPath = null;
     if (restored) return;
 
     // Respect hash deep links (e.g. /schedule#appointment): scrolling to the
@@ -98,6 +105,10 @@ function ScrollToTop() {
         return;
       }
     }
+    // On a slow phone the visitor can be reading, or mid-tap, before the page
+    // finishes starting up. Moving them to the top then would lose their place
+    // and make the tap miss.
+    if (landed) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
